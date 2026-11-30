@@ -9,21 +9,21 @@ export type OrderState =
       message: string;
       fieldErrors: Record<string, string>;
     }
-  | {
-      status: "success";
-      reference: string;
-      service: Service;
-      firstName: string;
-      email: string;
-    };
+  | { status: "draft"; emailUrl: string };
 
-const COMMON_REQUIRED: Record<string, string> = {
-  fullName: "Please tell us your name.",
-  email: "We need an email to send your confirmation.",
-  street: "Please add your street address.",
-  city: "Please add your city.",
-  state: "Please add your state.",
-  zip: "Please add your ZIP code.",
+const QUOTE_RECIPIENT = "hello@memoryframe.com";
+const SERVICE_LABELS = { frame: "Photo frame", flowers: "Flower preservation" };
+const REQUEST_FIELDS: Record<Service, Record<string, string>> = {
+  frame: {
+    frameSize: "Frame size", finish: "Finish", quantity: "Quantity",
+    mat: "Mat", glass: "Glazing", engraving: "Engraving", gift: "Gift options",
+    giftMessage: "Gift message", photoStory: "About the photo",
+  },
+  flowers: {
+    occasion: "Occasion", eventDate: "Event date", arrangementSize: "Arrangement size",
+    flowerDescription: "About the flowers", style: "Keepsake style",
+    extras: "Extras", arrival: "Preferred delivery method",
+  },
 };
 
 const SERVICE_REQUIRED: Record<Service, Record<string, string>> = {
@@ -47,12 +47,7 @@ function text(formData: FormData, name: string) {
   return typeof value === "string" ? value.trim().slice(0, MAX_FIELD_LENGTH) : "";
 }
 
-function makeReference() {
-  const random = crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase();
-  return `MF-${random.padStart(6, "0").slice(0, 6)}`;
-}
-
-export async function submitOrder(
+export async function prepareQuote(
   _prev: OrderState,
   formData: FormData,
 ): Promise<OrderState> {
@@ -66,14 +61,9 @@ export async function submitOrder(
   }
 
   const fieldErrors: Record<string, string> = {};
-  const required = { ...SERVICE_REQUIRED[service], ...COMMON_REQUIRED };
+  const required = SERVICE_REQUIRED[service];
   for (const [name, message] of Object.entries(required)) {
     if (!text(formData, name)) fieldErrors[name] = message;
-  }
-
-  const email = text(formData, "email");
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    fieldErrors.email = "That email doesn't look quite right.";
   }
 
   if (service === "frame") {
@@ -91,22 +81,24 @@ export async function submitOrder(
     };
   }
 
-  const order = Object.fromEntries(
-    [...formData.entries()]
-      .filter(([key, value]) => !key.startsWith("$ACTION") && typeof value === "string")
-      .map(([key]) => [key, formData.getAll(key).map(String).join(", ")]),
-  );
-  const reference = makeReference();
+  const details = Object.entries(REQUEST_FIELDS[service]).flatMap(([name, label]) => {
+    const value = formData.getAll(name)
+      .filter((entry): entry is string => typeof entry === "string")
+      .map((entry) => entry.trim().slice(0, MAX_FIELD_LENGTH))
+      .filter(Boolean)
+      .join(", ");
+    return value ? [`${label}: ${value}`] : [];
+  });
+  const subject = encodeURIComponent(`Quote request: ${SERVICE_LABELS[service]}`);
+  const body = encodeURIComponent([
+    "Hi Magic Memory Crafts,",
+    "",
+    `I’d like a quote for this keepsake: ${SERVICE_LABELS[service]}.`,
+    "",
+    ...details,
+    "",
+    "Please let me know the price, timing, and what you need from me. Thank you!",
+  ].join("\r\n"));
 
-  // TODO: persist the order (database / CRM), upload photos to storage and
-  // send the confirmation email. For now we only log it on the server.
-  console.info("[order] new request", reference, order);
-
-  return {
-    status: "success",
-    reference,
-    service,
-    firstName: text(formData, "fullName").split(/\s+/)[0] ?? "",
-    email,
-  };
+  return { status: "draft", emailUrl: `mailto:${QUOTE_RECIPIENT}?subject=${subject}&body=${body}` };
 }

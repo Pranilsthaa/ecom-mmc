@@ -1,20 +1,17 @@
 "use client";
 
-import { submitOrder, type OrderState, type Service } from "@/app/order/actions";
+import { prepareQuote, type OrderState, type Service } from "@/app/order/actions";
 import { motion } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
   Check,
-  CircleCheck,
   LoaderCircle,
   Mail,
   Pencil,
   type LucideIcon,
 } from "lucide-react";
-import Link from "next/link";
 import { startTransition, useActionState, useEffect, useRef, useState, type ReactNode } from "react";
-import ContactStep from "./contact-step";
 import { FieldErrorsContext } from "./fields";
 
 export type WizardStep = {
@@ -55,12 +52,11 @@ type OrderWizardProps = {
   serviceLabel: string;
   icon: LucideIcon;
   steps: WizardStep[];
-  /** What happens after they submit, shown on the success screen. */
-  nextSteps: string[];
 };
 
-export default function OrderWizard({ service, serviceLabel, icon: Icon, steps: serviceSteps, nextSteps }: OrderWizardProps) {
-  const [state, formAction, pending] = useActionState(submitOrder, initialState);
+export default function OrderWizard({ service, serviceLabel, icon: Icon, steps }: OrderWizardProps) {
+  const [state, formAction, pending] = useActionState(prepareQuote, initialState);
+  const [draftVisible, setDraftVisible] = useState(false);
   const [current, setCurrent] = useState(0);
   const [summary, setSummary] = useState<SummaryGroup[]>([]);
   const formRef = useRef<HTMLFormElement>(null);
@@ -68,19 +64,12 @@ export default function OrderWizard({ service, serviceLabel, icon: Icon, steps: 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const hasNavigated = useRef(false);
 
-  const steps: WizardStep[] = [
-    ...serviceSteps,
-    {
-      title: "Where should we send it?",
-      description: "Your contact details and delivery address.",
-      content: <ContactStep />,
-    },
-  ];
   const reviewIndex = steps.length;
-  const titles = [...steps.map((s) => s.title), "Review your order"];
+  const titles = [...steps.map((s) => s.title), "Review your request"];
   const fieldErrors = state.status === "error" ? state.fieldErrors : {};
 
   function goTo(index: number) {
+    setDraftVisible(false);
     if (index === reviewIndex) setSummary(buildSummary(stepRefs.current, titles));
     hasNavigated.current = true;
     setCurrent(index);
@@ -122,18 +111,6 @@ export default function OrderWizard({ service, serviceLabel, icon: Icon, steps: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
 
-  if (state.status === "success") {
-    return (
-      <SuccessCard
-        reference={state.reference}
-        firstName={state.firstName}
-        email={state.email}
-        serviceLabel={serviceLabel}
-        nextSteps={nextSteps}
-      />
-    );
-  }
-
   const isReview = current === reviewIndex;
   const progress = ((current + 1) / titles.length) * 100;
 
@@ -158,6 +135,7 @@ export default function OrderWizard({ service, serviceLabel, icon: Icon, steps: 
           // Submitting manually (instead of <form action>) stops React from
           // clearing every field when the server sends back an error.
           const formData = new FormData(event.currentTarget);
+          setDraftVisible(true);
           startTransition(() => formAction(formData));
         }}
         className="scroll-mt-28 overflow-hidden rounded-3xl border border-border bg-surface/80 shadow-xl backdrop-blur-sm"
@@ -251,6 +229,19 @@ export default function OrderWizard({ service, serviceLabel, icon: Icon, steps: 
             </p>
           )}
 
+          {isReview && draftVisible && !pending && state.status === "draft" && (
+            <div className="mt-6 rounded-xl border border-border bg-background p-5">
+              <p role="status" className="font-semibold">Your email draft is ready.</p>
+              <p className="mt-2 text-muted">
+                Open it in your email app and send it when you’re ready. If you want to share photos, attach them there.
+              </p>
+              <a href={state.emailUrl} className="shop-button mt-4">
+                <Mail className="mr-2 size-4" aria-hidden="true" />
+                Open email draft
+              </a>
+            </div>
+          )}
+
           {/* Navigation */}
           <div className="mt-10 flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
             {current > 0 ? (
@@ -267,22 +258,22 @@ export default function OrderWizard({ service, serviceLabel, icon: Icon, steps: 
             )}
 
             {/* Distinct keys matter: if React reused one <button> and flipped its type
-                mid-click, clicking "Review order" would submit the form instantly. */}
+                mid-click, clicking "Review request" would submit the form instantly. */}
             {isReview ? (
               <button
                 key="submit"
                 type="submit"
                 disabled={pending}
-                className="flex items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-rose-500 to-orange-500 px-8 py-4 text-lg font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl disabled:translate-y-0 disabled:opacity-70"
+                className="flex items-center justify-center gap-2 rounded-2xl bg-shop-accent px-8 py-4 text-lg font-semibold text-shop-on-accent transition-opacity hover:opacity-90 disabled:opacity-70"
               >
                 {pending ? (
                   <>
                     <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />
-                    Sending…
+                    Preparing…
                   </>
                 ) : (
                   <>
-                    Place my order
+                    Prepare quote email
                     <ArrowRight className="size-5" aria-hidden="true" />
                   </>
                 )}
@@ -292,16 +283,16 @@ export default function OrderWizard({ service, serviceLabel, icon: Icon, steps: 
                 key="next"
                 type="button"
                 onClick={next}
-                className="group flex items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-rose-500 to-orange-500 px-8 py-4 font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl"
+                className="group flex items-center justify-center gap-2 rounded-2xl bg-shop-accent px-8 py-4 font-semibold text-shop-on-accent transition-opacity hover:opacity-90"
               >
-                {current === reviewIndex - 1 ? "Review order" : "Continue"}
+                {current === reviewIndex - 1 ? "Review request" : "Continue"}
                 <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </button>
             )}
           </div>
           {isReview && (
             <p className="mt-4 text-center text-sm text-muted sm:text-right">
-              No payment today. We&apos;ll confirm details and pricing by email first.
+              The request goes to Magic Memory Crafts when you send it from your email app.
             </p>
           )}
         </div>
@@ -341,73 +332,5 @@ function ReviewList({ summary, onEdit }: { summary: SummaryGroup[]; onEdit: (ste
         </section>
       ))}
     </div>
-  );
-}
-
-function SuccessCard({
-  reference,
-  firstName,
-  email,
-  serviceLabel,
-  nextSteps,
-}: {
-  reference: string;
-  firstName: string;
-  email: string;
-  serviceLabel: string;
-  nextSteps: string[];
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.96 }}
-      animate={{ opacity: 1, scale: 1 }}
-      className="rounded-3xl border border-border bg-surface/80 p-8 text-center shadow-xl sm:p-12"
-    >
-      <motion.span
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ type: "spring", stiffness: 200, damping: 12, delay: 0.15 }}
-        className="mx-auto flex size-16 items-center justify-center rounded-full bg-linear-to-br from-rose-500 to-orange-500 text-white shadow-lg"
-      >
-        <CircleCheck className="size-8" aria-hidden="true" />
-      </motion.span>
-      <h2 className="mt-6 text-3xl font-bold tracking-tight" role="status">
-        Thank you{firstName ? `, ${firstName}` : ""}!
-      </h2>
-      <p className="mx-auto mt-3 max-w-md text-muted">
-        Your {serviceLabel.toLowerCase()} order is in. We&apos;ll email a confirmation to{" "}
-        <span className="font-medium text-foreground">{email}</span>.
-      </p>
-      <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-background px-4 py-2 font-mono text-sm">
-        Order reference <span className="font-bold text-rose-600 dark:text-rose-400">{reference}</span>
-      </p>
-
-      <div className="mx-auto mt-10 max-w-md text-left">
-        <h3 className="font-semibold">What happens next</h3>
-        <ol className="mt-4 space-y-4">
-          {nextSteps.map((stepText, i) => (
-            <li key={stepText} className="flex gap-3">
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-rose-100 text-sm font-bold text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">
-                {i + 1}
-              </span>
-              <span className="pt-0.5 text-sm leading-relaxed text-muted">{stepText}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-        <Link href="/" className="rounded-2xl border border-border px-6 py-3 font-semibold transition-colors hover:bg-background">
-          Back to home
-        </Link>
-        <a
-          href="mailto:hello@memoryframe.com"
-          className="flex items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-rose-500 to-orange-500 px-6 py-3 font-semibold text-white shadow-md"
-        >
-          <Mail className="size-4" aria-hidden="true" />
-          Questions? Email us
-        </a>
-      </div>
-    </motion.div>
   );
 }

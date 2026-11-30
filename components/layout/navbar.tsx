@@ -1,15 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { Frame, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useRef, useState } from "react";
 import ThemeToggle from "@/components/theme/theme-toggle";
 
 const links = [
-  { href: "/#features", label: "Why MemoryFrame" },
+  { href: "/#gallery", label: "Keepsakes" },
   { href: "/#how-it-works", label: "How it works" },
-  { href: "/#gallery", label: "Gallery" },
-  { href: "/#testimonials", label: "Reviews" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -17,10 +17,10 @@ export default function Navbar() {
   const menuButton = useRef<HTMLButtonElement>(null);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
       <nav
         aria-label="Main navigation"
-        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+        className="shop-wrap"
         onKeyDown={(event) => {
           if (event.key === "Escape" && open) {
             setOpen(false);
@@ -28,23 +28,27 @@ export default function Navbar() {
           }
         }}
       >
-        <div className="flex h-20 items-center justify-between gap-3">
-          <Link href="/#home" onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-2 sm:gap-3" aria-label="MemoryFrame home">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-orange-500 text-white shadow-sm">
-              <Frame className="size-5" aria-hidden="true" />
-            </span>
-            <span className="text-lg font-bold tracking-tight sm:text-2xl">MemoryFrame</span>
+        <div className="flex h-16 sm:h-[4.5rem] items-center justify-between gap-3">
+          <Link href="/#home" onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-2 sm:gap-3" aria-label="Magic Memory Crafts home">
+            <Image
+              src="/images/IMG_1649.JPG"
+              alt=""
+              width={44}
+              height={44}
+              className="shop-logo"
+            />
+            <span className="shop-wordmark">Magic Memory Crafts</span>
           </Link>
           <div className="hidden items-center gap-6 lg:flex">
             {links.map((link) => (
-              <Link key={link.href} href={link.href} className="text-sm font-medium text-muted transition-colors hover:text-rose-600 dark:hover:text-rose-400">
+              <Link key={link.href} href={link.href} className="text-sm font-medium text-muted transition-colors hover:text-shop-link">
                 {link.label}
               </Link>
             ))}
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
-            <Link href="/#contact" className="hidden rounded-full bg-gradient-to-r from-rose-500 to-orange-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-opacity hover:opacity-90 sm:block">
-              Get in touch
+            <Link href="/order" className="shop-button hidden sm:inline-flex">
+              Start a keepsake
             </Link>
             <ThemeToggle />
             <button
@@ -62,11 +66,11 @@ export default function Navbar() {
         </div>
         <div id="mobile-navigation" className={`${open ? "flex lg:hidden" : "hidden"} flex-col gap-1 border-t border-border py-4`}>
           {links.map((link) => (
-            <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 font-medium text-muted hover:bg-surface hover:text-rose-600 dark:hover:text-rose-400">
+            <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 font-medium text-muted hover:bg-surface hover:text-shop-link">
               {link.label}
             </Link>
           ))}
-          <Link href="/#contact" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 font-semibold text-rose-600 dark:text-rose-400">Get in touch</Link>
+          <Link href="/order" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 font-semibold text-shop-link">Start a keepsake</Link>
         </div>
       </nav>
     </header>

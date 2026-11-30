@@ -23,18 +23,18 @@ const SERVICES: ServiceOption[] = [
   {
     id: "frame",
     title: "Photo Frame",
-    tagline: "Turn a favorite photo into a handcrafted wood keepsake.",
+    tagline: "Frame a photo that means something to you.",
     icon: Frame,
-    points: ["Upload photos in seconds", "4 sizes · 4 wood finishes", "Ships in 7–10 days"],
+    points: ["Choose a size and finish", "Add an engraving or gift note"],
     accent: "from-rose-500 to-orange-500",
     spot: "#f43f5e",
   },
   {
     id: "flowers",
     title: "Flower Preservation",
-    tagline: "Keep your wedding, memorial or special-day flowers forever.",
+    tagline: "Preserve flowers from a wedding, memorial, or special occasion.",
     icon: Flower2,
-    points: ["Free shipping kit for your blooms", "Pressed, resin, shadow box & more", "Lovingly crafted by hand"],
+    points: ["Choose a keepsake style", "Tell us how you’d like to send your flowers"],
     accent: "from-amber-500 to-rose-500",
     spot: "#f59e0b",
   },
@@ -177,7 +177,7 @@ export default function OrderFlow() {
       <div id="order-form" className="scroll-mt-28">
         {!selected && (
           <p className="text-center text-muted">
-            Pick an option above to get started. It only takes about 3 minutes.
+            Pick a keepsake to start your quote request.
           </p>
         )}
         {opened.includes("frame") && (

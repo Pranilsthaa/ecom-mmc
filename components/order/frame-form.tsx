@@ -108,7 +108,7 @@ function PhotoUploader() {
       <p className="text-sm text-muted" aria-live="polite">
         {photos.length > 0
           ? `${photos.length} photo${photos.length > 1 ? "s" : ""} ready.`
-          : "No photos handy? No problem. You can email them to us after ordering."}
+          : "You can attach photos when you send the quote email."}
       </p>
     </div>
   );
@@ -126,7 +126,7 @@ function GiftOptions() {
           {
             value: "Gift wrap + hide prices",
             label: "Yes, wrap it up",
-            description: "Free gift wrapping and no prices on the packing slip.",
+            description: "Ask about gift wrapping and hiding prices.",
             icon: Gift,
           },
         ]}
@@ -145,11 +145,6 @@ export default function FrameForm() {
       service="frame"
       serviceLabel="Photo Frame"
       icon={Frame}
-      nextSteps={[
-        "We review your photos and check they'll print beautifully at your chosen size.",
-        "You get a digital proof and final price by email within 1 business day.",
-        "Once you approve, we handcraft your frame and ship it free in 7–10 days.",
-      ]}
       steps={[
         {
           title: "Your photos",
@@ -179,7 +174,7 @@ export default function FrameForm() {
                 defaultValue="8 × 10 in"
                 options={[
                   { value: "5 × 7 in", label: "5 × 7", description: "Desk & shelf" },
-                  { value: "8 × 10 in", label: "8 × 10", description: "Most loved", badge: "Popular" },
+                  { value: "8 × 10 in", label: "8 × 10", description: "A mid-size print" },
                   { value: "11 × 14 in", label: "11 × 14", description: "Statement" },
                   { value: "16 × 20 in", label: "16 × 20", description: "Wall hero" },
                 ]}
@@ -229,7 +224,7 @@ export default function FrameForm() {
                 />
               </div>
               <GiftOptions />
-              <Tip icon={Info}>Not sure? Stick with the defaults. We&apos;ll send a proof before anything is made.</Tip>
+              <Tip icon={Info}>Not sure? Keep the defaults and ask about your options in the email.</Tip>
             </>
           ),
         },

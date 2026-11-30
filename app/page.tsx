@@ -3,12 +3,11 @@ import Features from "@/components/home/features";
 import Gallery from "@/components/home/gallery";
 import Hero from "@/components/home/hero";
 import HowItWorks from "@/components/home/how-it-works";
-import Testimonials from "@/components/home/testimonials";
 import type { Metadata } from "next";
 
-const title = "MemoryFrame | Handcrafted Frames for Your Favorite Memories";
+const title = "Magic Memory Crafts | Photo Frames & Flower Keepsakes";
 const description =
-  "Preserve your favorite photos in handcrafted wood frames. Explore MemoryFrame, our process, and the stories behind every keepsake.";
+  "Frame a favorite photo or preserve flowers from a day worth keeping. Browse the pieces and start a custom keepsake request.";
 
 export const metadata: Metadata = {
   title,
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    siteName: "MemoryFrame",
+    siteName: "Magic Memory Crafts",
     title,
     description,
     url: "/",
@@ -29,9 +28,8 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "MemoryFrame",
+  name: "Magic Memory Crafts",
   description,
-  foundingDate: "2023",
 };
 
 export default function Home() {
@@ -46,10 +44,9 @@ export default function Home() {
       />
       <main id="main-content" tabIndex={-1} className="outline-none">
         <Hero />
-        <Features />
-        <HowItWorks />
         <Gallery />
-        <Testimonials />
+        <HowItWorks />
+        <Features />
         <CTA />
       </main>
     </>

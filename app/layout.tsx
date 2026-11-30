@@ -16,9 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MemoryFrame | Handcrafted Frames for Your Favorite Memories",
+  title: "Magic Memory Crafts | Handcrafted Frames for Your Favorite Memories",
   description:
-    "Preserve your favorite photos in handcrafted wood frames. Explore MemoryFrame, our process, and the stories behind every keepsake.",
+    "Preserve your favorite photos in handcrafted wood frames. Explore Magic Memory Crafts, our process, and the stories behind every keepsake.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

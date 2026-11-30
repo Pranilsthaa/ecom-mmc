@@ -26,7 +26,7 @@ function FreshnessTip({ eventDate }: { eventDate: string }) {
     return (
       <Tip icon={Clock}>
         <strong>Timing matters.</strong> Flowers preserve best when they reach us within 3–5 days of your event, so
-        order before the big day if you can.
+        ask about timing before the big day if you can.
       </Tip>
     );
   }
@@ -37,21 +37,21 @@ function FreshnessTip({ eventDate }: { eventDate: string }) {
   if (days > 0) {
     return (
       <Tip icon={CalendarDays}>
-        Perfect, you&apos;re ahead of time! We&apos;ll ship your free preservation kit so it arrives before your event.
+        Tell us your event date when you request a quote so we can discuss timing.
       </Tip>
     );
   }
   if (days >= -5) {
     return (
       <Tip icon={Sparkles}>
-        Great timing. Keep the flowers in cool water away from sunlight, and we&apos;ll send shipping instructions right away.
+        Ask for care and shipping instructions before you send your flowers.
       </Tip>
     );
   }
   return (
     <Tip icon={Clock} tone="warn">
       Flowers older than about 5 days may have started to wilt. We&apos;ll still do our very best. Mention their
-      condition in the notes and we&apos;ll be in touch.
+      condition in the quote request.
     </Tip>
   );
 }
@@ -111,11 +111,6 @@ export default function FlowerForm() {
       service="flowers"
       serviceLabel="Flower Preservation"
       icon={Flower2}
-      nextSteps={[
-        "We email you within 1 business day with your quote and flower-care tips.",
-        "Your flowers come to us via the method you picked. Shipping kits are free.",
-        "We send a design preview, then gently preserve and craft your keepsake (usually 6–10 weeks).",
-      ]}
       steps={[
         {
           title: "Your flowers",
@@ -132,7 +127,7 @@ export default function FlowerForm() {
                 legend="Keepsake style"
                 required
                 options={[
-                  { value: "Pressed flower frame", label: "Pressed & framed", description: "Flat, delicate art in a wood frame", icon: Frame, badge: "Popular" },
+                  { value: "Pressed flower frame", label: "Pressed & framed", description: "Flat, delicate art in a wood frame", icon: Frame },
                   { value: "Resin block", label: "Resin keepsake", description: "Crystal-clear block, perfect for a shelf", icon: Gem },
                   { value: "3D shadow box", label: "Shadow box", description: "Dried blooms kept in full 3D shape", icon: Box },
                   { value: "Glass dome", label: "Glass dome", description: "A preserved mini bouquet under glass", icon: Sparkles },
@@ -144,7 +139,7 @@ export default function FlowerForm() {
                 type="checkbox"
                 hint="Pick as many as you like."
                 options={[
-                  { value: "Include a photo", label: "Include a photo", description: "We'll set a favorite photo alongside the flowers" },
+                  { value: "Include a photo", label: "Include a photo", description: "Ask about adding a photo alongside the flowers" },
                   { value: "Include invitation or card", label: "Invitation or card", description: "Preserve a wedding invite, program or note" },
                   { value: "Keep the ribbon / wrap", label: "Ribbon or wrap", description: "Keep the original bouquet wrapping" },
                   { value: "Name & date engraving", label: "Name & date", description: "A small engraved plate" },
@@ -154,9 +149,9 @@ export default function FlowerForm() {
                 name="arrival"
                 legend="How will your flowers get to us?"
                 required
-                defaultValue="Ship with free kit"
+                defaultValue="Ship flowers"
                 options={[
-                  { value: "Ship with free kit", label: "Ship them", description: "We send a free, prepaid kit with instructions", icon: Package },
+                  { value: "Ship flowers", label: "Ship them", description: "Ask for packing and shipping instructions", icon: Package },
                   { value: "Drop off at studio", label: "Drop off", description: "Bring them to our studio in person", icon: Store },
                   { value: "Local pickup", label: "Local pickup", description: "We collect them (local area only)", icon: Truck },
                 ]}
