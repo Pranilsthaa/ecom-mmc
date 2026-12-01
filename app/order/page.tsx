@@ -10,26 +10,19 @@ export const metadata: Metadata = {
   alternates: { canonical: "/order" },
 };
 
-function PickerSkeleton() {
-  return (
-    <div className="grid gap-5 md:grid-cols-2" aria-hidden="true">
-      {[0, 1].map((i) => (
-        <div key={i} className="h-80 animate-pulse rounded-3xl border-2 border-border bg-surface" />
-      ))}
-    </div>
-  );
+function FormSkeleton() {
+  return <div className="h-48 rounded-3xl border border-border bg-surface" aria-hidden="true" />;
 }
 
 export default function OrderPage() {
   return (
-    <main id="main-content" tabIndex={-1} className="relative overflow-hidden outline-none">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[32rem] bg-linear-to-b from-rose-100/60 via-amber-50/40 to-transparent dark:from-rose-500/10 dark:via-amber-500/5" />
+    <main id="main-content" tabIndex={-1} className="outline-none">
 
-      <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:py-20">
+      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14 lg:py-16">
         <OrderHeader />
 
-        <div className="mt-12">
-          <Suspense fallback={<PickerSkeleton />}>
+        <div className="mt-7 sm:mt-9">
+          <Suspense fallback={<FormSkeleton />}>
             <OrderFlow />
           </Suspense>
         </div>

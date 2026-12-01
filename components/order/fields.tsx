@@ -1,8 +1,9 @@
 "use client";
 
 import { useLanguage } from "@/components/i18n/use-language";
-import { Check, type LucideIcon } from "lucide-react";
-import { createContext, useContext, useId, type ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
+import Image from "next/image";
+import { createContext, useContext, useId, type ComponentPropsWithRef, type ReactNode } from "react";
 
 /** Server-side field errors, keyed by input name. */
 export const FieldErrorsContext = createContext<Record<string, string>>({});
@@ -12,7 +13,7 @@ function useFieldError(name: string) {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-border bg-surface px-4 py-3 text-base text-foreground shadow-sm transition-colors placeholder:text-gray-400 hover:border-rose-300 focus:border-rose-400 focus:outline-none focus:ring-4 focus:ring-rose-500/15 aria-[invalid=true]:border-rose-500 dark:placeholder:text-gray-500";
+  "block w-full min-w-0 rounded-lg border border-muted/50 bg-background px-3 py-2.5 text-base text-foreground aria-[invalid=true]:border-rose-600 dark:aria-[invalid=true]:border-rose-400";
 
 type FieldShellProps = {
   id: string;
@@ -38,7 +39,7 @@ function FieldShell({ id, label, hint, error, optional, children }: FieldShellPr
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="text-sm font-medium text-rose-600 dark:text-rose-400">
+        <p id={`${id}-error`} className="text-sm font-semibold text-rose-600 dark:text-rose-400">
           {error}
         </p>
       )}
@@ -46,7 +47,7 @@ function FieldShell({ id, label, hint, error, optional, children }: FieldShellPr
   );
 }
 
-type TextFieldProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "name"> & {
+type TextFieldProps = Omit<ComponentPropsWithRef<"input">, "name"> & {
   name: string;
   label: string;
   hint?: string;
@@ -102,9 +103,7 @@ export type ChoiceOption = {
   label: string;
   description?: string;
   icon?: LucideIcon;
-  /** CSS color for a round swatch (e.g. wood finishes). */
-  swatch?: string;
-  badge?: string;
+  image?: string;
 };
 
 type ChoiceGroupProps = {
@@ -116,6 +115,7 @@ type ChoiceGroupProps = {
   type?: "radio" | "checkbox";
   required?: boolean;
   defaultValue?: string | string[];
+  value?: string;
   columns?: 2 | 3 | 4;
   onValueChange?: (value: string, checked: boolean) => void;
 };
@@ -126,7 +126,7 @@ const gridCols = {
   4: "grid-cols-2 sm:grid-cols-4",
 };
 
-/** Big, tappable cards backed by real radio / checkbox inputs. */
+/** Compact, tappable rows with native radio and checkbox inputs. */
 export function ChoiceGroup({
   name,
   legend,
@@ -135,17 +135,19 @@ export function ChoiceGroup({
   type = "radio",
   required,
   defaultValue,
+  value,
   columns = 2,
   onValueChange,
 }: ChoiceGroupProps) {
   const { t } = useLanguage();
   const id = useId();
   const error = useFieldError(name);
+  const hasImages = options.some((option) => option.image);
   const defaults = Array.isArray(defaultValue) ? defaultValue : defaultValue ? [defaultValue] : [];
 
   return (
     <fieldset
-      className="space-y-3"
+      className="min-w-0 space-y-2"
       aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined}
     >
       <legend className="flex w-full items-baseline justify-between gap-2 text-sm font-semibold text-foreground">
@@ -157,61 +159,52 @@ export function ChoiceGroup({
           {hint}
         </p>
       )}
-      <div className={`grid gap-3 ${gridCols[columns]}`}>
+      <div className={`grid gap-2 ${hasImages ? "grid-cols-2" : gridCols[columns]}`}>
         {options.map((option) => {
           const Icon = option.icon;
           return (
             <label
               key={option.value}
-              className="group relative flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-border bg-surface p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-rose-300 hover:shadow-md has-[:checked]:border-rose-500 has-[:checked]:bg-rose-50/70 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-rose-500/25 dark:has-[:checked]:bg-rose-500/10"
+              className="block min-h-11 cursor-pointer overflow-hidden rounded-lg border border-border bg-background hover:border-shop-link has-[:checked]:border-shop-link"
             >
-              <input
-                type={type}
-                name={name}
-                value={option.value}
-                required={type === "radio" ? required : undefined}
-                defaultChecked={defaults.includes(option.value)}
-                data-label={legend}
-                onChange={(event) => onValueChange?.(option.value, event.currentTarget.checked)}
-                className="peer sr-only"
-              />
-              {option.swatch && (
-                <span
-                  aria-hidden="true"
-                  className="mt-0.5 size-8 shrink-0 rounded-full border border-black/10 shadow-inner"
-                  style={{ background: option.swatch }}
+              {option.image && (
+                <Image
+                  src={option.image}
+                  alt=""
+                  width={360}
+                  height={240}
+                  sizes="(max-width: 639px) 42vw, 320px"
+                  className="aspect-[4/3] max-h-48 w-full object-cover"
                 />
               )}
-              {Icon && (
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-rose-100 to-amber-100 text-rose-600 dark:from-rose-500/20 dark:to-amber-500/20 dark:text-rose-300">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-              )}
-              <span className="min-w-0 flex-1">
-                <span className="flex flex-wrap items-center gap-2 font-semibold text-foreground">
-                  {option.label}
-                  {option.badge && (
-                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-500/20 dark:text-amber-200">
-                      {option.badge}
-                    </span>
+              <span className="flex min-w-0 items-start gap-2.5 px-3 py-2.5">
+                <input
+                  type={type}
+                  name={name}
+                  value={option.value}
+                  required={type === "radio" ? required : undefined}
+                  {...(value === undefined
+                    ? { defaultChecked: defaults.includes(option.value) }
+                    : { checked: value === option.value })}
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={error ? `${id}-error` : undefined}
+                  onChange={(event) => onValueChange?.(option.value, event.currentTarget.checked)}
+                  className="mt-0.5 size-4 shrink-0 accent-shop-accent"
+                />
+                {Icon && <Icon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />}
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold leading-snug">{option.label}</span>
+                  {option.description && (
+                    <span className="mt-1 block text-sm leading-snug text-muted">{option.description}</span>
                   )}
                 </span>
-                {option.description && (
-                  <span className="mt-0.5 block text-sm leading-snug text-muted">{option.description}</span>
-                )}
-              </span>
-              <span
-                aria-hidden="true"
-                className={`flex size-5 shrink-0 items-center justify-center border-2 border-border text-white transition-colors peer-checked:border-rose-500 peer-checked:bg-rose-500 [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100 ${type === "radio" ? "rounded-full" : "rounded-md"}`}
-              >
-                <Check className="size-3" strokeWidth={3} />
               </span>
             </label>
           );
         })}
       </div>
       {error && (
-        <p id={`${id}-error`} className="text-sm font-medium text-rose-600 dark:text-rose-400">
+        <p id={`${id}-error`} className="text-sm font-semibold text-rose-600 dark:text-rose-400">
           {error}
         </p>
       )}

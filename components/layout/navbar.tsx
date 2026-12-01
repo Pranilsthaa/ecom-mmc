@@ -32,7 +32,7 @@ export default function Navbar() {
         }}
       >
         <div className="flex h-16 sm:h-[4.5rem] items-center justify-between gap-3">
-          <Link href="/#home" onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-2 sm:gap-3" aria-label={t.nav.homeAriaLabel}>
+          <Link href="/#home" onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label={t.nav.homeAriaLabel}>
             <Image
               src="/images/IMG_1649.JPG"
               alt=""
@@ -40,7 +40,7 @@ export default function Navbar() {
               height={44}
               className="shop-logo"
             />
-            <span className="shop-wordmark">{t.common.brandName}</span>
+            <span className="shop-wordmark max-sm:text-sm max-sm:leading-tight">{t.common.brandName}</span>
           </Link>
           <div className="hidden items-center gap-6 lg:flex">
             {links.map((link) => (
@@ -49,7 +49,7 @@ export default function Navbar() {
               </Link>
             ))}
           </div>
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link href="/order" className="shop-button hidden sm:inline-flex">
               {t.nav.startKeepsake}
             </Link>
