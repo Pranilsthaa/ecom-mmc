@@ -4,6 +4,10 @@ export const photoExtensions: Readonly<Record<string, string>> = {
   "image/webp": "webp",
 };
 
+export function isValidPhoto(photo: File) {
+  return Object.hasOwn(photoExtensions, photo.type) && photo.size > 0 && photo.size <= 5 * 1024 * 1024;
+}
+
 function encodeText(value: string) {
   const bytes = new TextEncoder().encode(value);
   return btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(""));

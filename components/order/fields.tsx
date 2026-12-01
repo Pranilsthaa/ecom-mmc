@@ -3,9 +3,10 @@
 import { useLanguage } from "@/components/i18n/use-language";
 import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
+import type { UseFormRegisterReturn } from "react-hook-form";
 import { createContext, useContext, useId, type ComponentPropsWithRef, type ReactNode } from "react";
 
-/** Server-side field errors, keyed by input name. */
+/** Validation messages keyed by input name. */
 export const FieldErrorsContext = createContext<Record<string, string>>({});
 
 function useFieldError(name: string) {
@@ -72,7 +73,7 @@ export function TextField({ name, label, hint, required, className, ...rest }: T
   );
 }
 
-type TextAreaFieldProps = Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "name"> & {
+type TextAreaFieldProps = Omit<ComponentPropsWithRef<"textarea">, "name"> & {
   name: string;
   label: string;
   hint?: string;
@@ -118,6 +119,7 @@ type ChoiceGroupProps = {
   value?: string;
   columns?: 2 | 3 | 4;
   onValueChange?: (value: string, checked: boolean) => void;
+  registration?: UseFormRegisterReturn;
 };
 
 const gridCols = {
@@ -138,6 +140,7 @@ export function ChoiceGroup({
   value,
   columns = 2,
   onValueChange,
+  registration,
 }: ChoiceGroupProps) {
   const { t } = useLanguage();
   const id = useId();
@@ -180,6 +183,7 @@ export function ChoiceGroup({
               <span className="flex min-w-0 items-start gap-2.5 px-3 py-2.5">
                 <input
                   type={type}
+                  {...registration}
                   name={name}
                   value={option.value}
                   required={type === "radio" ? required : undefined}
@@ -188,7 +192,10 @@ export function ChoiceGroup({
                     : { checked: value === option.value })}
                   aria-invalid={error ? true : undefined}
                   aria-describedby={error ? `${id}-error` : undefined}
-                  onChange={(event) => onValueChange?.(option.value, event.currentTarget.checked)}
+                  onChange={(event) => {
+                    onValueChange?.(option.value, event.currentTarget.checked);
+                    void registration?.onChange(event);
+                  }}
                   className="mt-0.5 size-4 shrink-0 accent-shop-accent"
                 />
                 {Icon && <Icon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />}

@@ -183,6 +183,8 @@ const en = {
     photoDraftError: "The download didn’t start. Open the email draft and attach your photo there.",
     openEmailDraft: "Open email draft",
     preparing: "Preparing…",
+    prepareError: "Couldn’t prepare the email draft. Please try again.",
+    notifications: "Quote notifications",
     prepareQuoteEmail: "Prepare quote email",
     emailNote: "The request goes to Magic Memory Crafts when you send it from your email app.",
   },
@@ -233,7 +235,7 @@ const en = {
   quoteAction: {
     chooseServiceError: "Please choose a photo frame or flower preservation first.",
     quantityRangeError: "Choose between 1 and 50 frames.",
-    formError: "A few details need a second look.",
+    formError: "Check the highlighted fields and try again.",
     serviceLabels: {
       frame: "Photo frame",
       flowers: "Flower preservation",
@@ -463,6 +465,8 @@ const ne: Translations = {
     photoDraftError: "डाउनलोड सुरु भएन। इमेल ड्राफ्ट खोलेर तस्बिर संलग्न गर्नुहोस्।",
     openEmailDraft: "इमेल ड्राफ्ट खोल्नुहोस्",
     preparing: "तयार हुँदैछ…",
+    prepareError: "इमेल ड्राफ्ट तयार गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।",
+    notifications: "मूल्य अनुरोधका सूचनाहरू",
     prepareQuoteEmail: "मूल्य अनुरोध इमेल तयार पार्नुहोस्",
     emailNote: "आफ्नो इमेल एपबाट पठाएपछि यो अनुरोध Magic Memory Crafts मा पुग्छ।",
   },
