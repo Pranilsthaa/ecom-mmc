@@ -1,10 +1,11 @@
 "use client";
 
 import { useLanguage } from "@/components/i18n/use-language";
+import { useReducedMotion } from "@/components/providers/use-reduced-motion";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { motion, type Transition } from "motion/react";
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const PHOTO_COUNT = 4;
 
@@ -39,21 +40,6 @@ function turnPhoto({ index }: Slide, direction: number): Slide {
 }
 
 const PHOTO_INTERVAL = 2800;
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-
-function subscribeToReducedMotion(onChange: () => void) {
-  const preference = window.matchMedia(REDUCED_MOTION_QUERY);
-  preference.addEventListener("change", onChange);
-  return () => preference.removeEventListener("change", onChange);
-}
-
-function prefersReducedMotion() {
-  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
-}
-
-function getServerSnapshot() {
-  return true;
-}
 
 export default function HeroPhotoStack() {
   const { t } = useLanguage();
@@ -66,11 +52,7 @@ export default function HeroPhotoStack() {
   const [playbackOverride, setPlaybackOverride] = useState<boolean | null>(
     null,
   );
-  const reducedMotion = useSyncExternalStore(
-    subscribeToReducedMotion,
-    prefersReducedMotion,
-    getServerSnapshot,
-  );
+  const reducedMotion = useReducedMotion();
   const rotationEnabled = playbackOverride ?? !reducedMotion;
   const stackRef = useRef<HTMLElement>(null);
 

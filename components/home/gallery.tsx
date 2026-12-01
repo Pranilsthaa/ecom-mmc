@@ -3,6 +3,7 @@
 import { useLanguage } from "@/components/i18n/use-language";
 import Image from "next/image";
 import Link from "next/link";
+import KeepsakePreview from "./keepsake-preview";
 
 export default function Gallery() {
   const { t } = useLanguage();
@@ -32,14 +33,7 @@ export default function Gallery() {
           </figcaption>
         </figure>
         <figure className="shop-product shop-product-small">
-          <div className="shop-product-image">
-            <Image
-              src="/images/f5.jpg"
-              alt={t.gallery.photoFramesAlt}
-              fill
-              sizes="(min-width: 1280px) 460px, (min-width: 768px) 38vw, 94vw"
-            />
-          </div>
+          <KeepsakePreview alt={t.gallery.photoFramesAlt} labels={t.gallery.modelViewer} />
           <figcaption className="shop-product-caption">
             <span>{t.gallery.photoFramesTitle}</span>
             <Link className="shop-text-link" href="/order?type=frame">

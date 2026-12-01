@@ -234,6 +234,44 @@ html[lang="ne"] .shop-idea h3 {
 .shop-product-small .shop-product-image { aspect-ratio: 1.05; }
 .shop-product-image img, .shop-detail-image img { object-fit: cover; }
 .shop-product-small .shop-product-image img { object-position: center 57%; }
+.shop-keepsake-preview { background: #405256; }
+.shop-keepsake-preview img[hidden] { display: none; }
+.shop-keepsake-viewer, .shop-keepsake-surface, .shop-keepsake-canvas { position: absolute; inset: 0; }
+.shop-keepsake-viewer { background: radial-gradient(ellipse at 45% 37%, #526569, #3b4a4e 85%); }
+.shop-keepsake-viewer[data-ready="false"] { opacity: 0; }
+.shop-keepsake-surface { cursor: grab; touch-action: pan-y pinch-zoom; }
+.shop-keepsake-surface:active { cursor: grabbing; }
+.shop-keepsake-surface:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+.shop-keepsake-canvas { pointer-events: none; }
+.shop-keepsake-hint, .shop-keepsake-reset {
+  position: absolute;
+  bottom: .65rem;
+  border-radius: 100vmax;
+  background: #202f33;
+  color: #fff;
+}
+.shop-keepsake-hint {
+  inset-inline-start: .65rem;
+  padding: .36rem .65rem;
+  font-size: .75rem;
+  line-height: 1.3;
+  pointer-events: none;
+}
+.shop-keepsake-reset {
+  inset-inline-end: .65rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+}
+.shop-keepsake-reset:hover { background: #314348; }
+.shop-keepsake-reset:focus-visible { outline-color: #fff; }
+.shop-keepsake-pointer-hint { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .shop-keepsake-viewer[data-reduced-motion="false"] .shop-keepsake-pointer-hint { display: inline; }
+  .shop-keepsake-viewer[data-reduced-motion="false"] .shop-keepsake-drag-hint { display: none; }
+}
 .shop-product-caption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 .8rem; margin-top: .6rem; }
 .shop-product-caption > span { font-size: clamp(1.35rem, 2.1vw, 2rem); font-weight: 600; letter-spacing: -.045em; }
 .shop-photo-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.25rem); margin-top: clamp(2rem, 5vw, 4.5rem); }

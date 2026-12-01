@@ -64,8 +64,15 @@ const en = {
     preservedFlowersAlt: "Round keepsakes with red, white, and purple flowers preserved in resin",
     preservedFlowersLink: "Choose a flower keepsake",
     photoFramesTitle: "Photo frames",
-    photoFramesAlt: "Scalloped family photo frame with decorative flowers and a gold stand",
+    photoFramesAlt: "Blue and gold scalloped resin plaque with family photographs",
     photoFramesLink: "Choose a photo frame",
+    modelViewer: {
+      label: "3D keepsake viewer",
+      pointerHint: "Hover to tilt · Drag to rotate",
+      dragHint: "Drag to rotate",
+      keyboardHint: "Use the arrow keys to rotate. Press Home to reset the view.",
+      reset: "Reset view",
+    },
     details: [
       {
         src: "/images/f6.jpg",
@@ -346,8 +353,15 @@ const ne: Translations = {
     preservedFlowersAlt: "रातो, सेतो र बैजनी फूलहरू रेजिनमा सुरक्षित गरिएका गोलाकार सम्झनाका वस्तुहरू",
     preservedFlowersLink: "फूलको सम्झना छान्नुहोस्",
     photoFramesTitle: "फोटो फ्रेमहरू",
-    photoFramesAlt: "सजावटी फूल र सुनौलो स्ट्यान्डसहितको बुट्टेदार पारिवारिक फोटो फ्रेम",
+    photoFramesAlt: "पारिवारिक तस्बिरहरू भएको नीलो र सुनौलो बुट्टेदार रेजिन फ्रेम",
     photoFramesLink: "फोटो फ्रेम छान्नुहोस्",
+    modelViewer: {
+      label: "सम्झनाको ३डी दृश्य",
+      pointerHint: "कर्सर सारेर ढल्काउनुहोस् · तानेर घुमाउनुहोस्",
+      dragHint: "तानेर घुमाउनुहोस्",
+      keyboardHint: "घुमाउन एरो कुञ्जीहरू प्रयोग गर्नुहोस्। सुरुको दृश्यमा फर्कन Home थिच्नुहोस्।",
+      reset: "सुरुको दृश्यमा फर्कनुहोस्",
+    },
     details: [
       {
         src: "/images/f6.jpg",
