@@ -1,4 +1,3 @@
-import CTA from "@/components/home/cta";
 import Features from "@/components/home/features";
 import Gallery from "@/components/home/gallery";
 import Hero from "@/components/home/hero";
@@ -47,7 +46,6 @@ export default function Home() {
         <Gallery />
         <HowItWorks />
         <Features />
-        <CTA />
       </main>
     </>
   );
