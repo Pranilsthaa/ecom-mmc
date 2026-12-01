@@ -134,7 +134,7 @@ html[lang="ne"] {
   --shop-body: var(--font-nepali-sans), var(--font-geist-sans), Arial, Helvetica, sans-serif;
   --font-sans: var(--font-nepali-sans);
 }
-[lang="ne"] {
+:not(html)[lang="ne"] {
   font-family: var(--font-nepali-sans), var(--font-geist-sans), sans-serif;
 }
 html[lang="ne"] .shop-hero h1,
