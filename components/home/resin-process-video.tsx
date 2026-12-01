@@ -1,8 +1,10 @@
 "use client";
 
+import { useLanguage } from "@/components/i18n/use-language";
 import { useEffect, useRef } from "react";
 
 export default function ResinProcessVideo() {
+  const { t } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -40,7 +42,7 @@ export default function ResinProcessVideo() {
   return (
     <video
       ref={videoRef}
-      aria-label="How a resin photo keepsake is made"
+      aria-label={t.howItWorks.videoAriaLabel}
       aria-describedby="resin-process-description"
       loop
       muted

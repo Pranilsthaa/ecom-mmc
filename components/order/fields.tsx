@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/i18n/use-language";
 import { Check, type LucideIcon } from "lucide-react";
 import { createContext, useContext, useId, type ReactNode } from "react";
 
@@ -23,11 +24,12 @@ type FieldShellProps = {
 };
 
 function FieldShell({ id, label, hint, error, optional, children }: FieldShellProps) {
+  const { t } = useLanguage();
   return (
     <div className="space-y-2">
       <label htmlFor={id} className="flex items-baseline justify-between gap-2 text-sm font-semibold text-foreground">
         <span>{label}</span>
-        {optional && <span className="text-xs font-normal text-muted">Optional</span>}
+        {optional && <span className="text-xs font-normal text-muted">{t.common.optional}</span>}
       </label>
       {children}
       {hint && !error && (
@@ -136,6 +138,7 @@ export function ChoiceGroup({
   columns = 2,
   onValueChange,
 }: ChoiceGroupProps) {
+  const { t } = useLanguage();
   const id = useId();
   const error = useFieldError(name);
   const defaults = Array.isArray(defaultValue) ? defaultValue : defaultValue ? [defaultValue] : [];
@@ -147,7 +150,7 @@ export function ChoiceGroup({
     >
       <legend className="flex w-full items-baseline justify-between gap-2 text-sm font-semibold text-foreground">
         <span>{legend}</span>
-        {!required && <span className="text-xs font-normal text-muted">Optional</span>}
+        {!required && <span className="text-xs font-normal text-muted">{t.common.optional}</span>}
       </legend>
       {hint && !error && (
         <p id={`${id}-hint`} className="-mt-1 text-sm text-muted">

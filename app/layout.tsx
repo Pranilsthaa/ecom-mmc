@@ -1,8 +1,9 @@
 import Footer from "@/components/layout/footer";
 import Navbar from "@/components/layout/navbar";
+import SkipLink from "@/components/layout/skip-link";
 import MotionProvider from "@/components/providers/motion-provider";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Mukta, Noto_Serif_Devanagari } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,6 +14,18 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const nepaliSans = Mukta({
+  variable: "--font-nepali-sans",
+  subsets: ["devanagari", "latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const nepaliSerif = Noto_Serif_Devanagari({
+  variable: "--font-nepali-serif",
+  subsets: ["devanagari", "latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -26,19 +39,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${nepaliSans.variable} ${nepaliSerif.variable} h-full antialiased`}
     >
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var theme;try{theme=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=theme==='light'||theme==='dark'?theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()`,
+            __html: `(function(){var theme,locale;try{theme=localStorage.getItem('theme');locale=localStorage.getItem('locale')}catch(e){}document.documentElement.dataset.theme=theme==='light'||theme==='dark'?theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(locale==='ne'||locale==='en'){document.documentElement.lang=locale}})()`,
           }}
         />
       </head>
       <body className="min-h-full flex flex-col">
-        <a href="#main-content" className="skip-link">
-          Skip to content
-        </a>
+        <SkipLink />
         <MotionProvider>
           <Navbar />
           {children}

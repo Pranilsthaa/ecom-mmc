@@ -1,15 +1,22 @@
-import HeroPhotoStack from "./hero-photo-stack";
+"use client";
+
+import { useLanguage } from "@/components/i18n/use-language";
 import Link from "next/link";
+import HeroPhotoStack from "./hero-photo-stack";
 
 export default function Hero() {
+  const { t } = useLanguage();
+
   return (
     <section id="home" className="shop-wrap shop-hero">
       <div className="shop-hero-copy">
-        <h1>Keep the <span>good things.</span></h1>
-        <p>Turn your favorite photos and flowers into keepsakes you can hold.</p>
+        <h1>
+          {t.hero.titleStart} <span>{t.hero.titleHighlight}</span>
+        </h1>
+        <p>{t.hero.subtitle}</p>
         <div className="shop-actions">
-          <Link href="/order" className="shop-button">Start a keepsake</Link>
-          <a href="#gallery" className="shop-text-link">See the pieces</a>
+          <Link href="/order" className="shop-button">{t.hero.primaryCta}</Link>
+          <a href="#gallery" className="shop-text-link">{t.hero.secondaryCta}</a>
         </div>
       </div>
 

@@ -1,17 +1,22 @@
+"use client";
+
+import { useLanguage } from "@/components/i18n/use-language";
 import Link from "next/link";
 
 export default function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer id="contact" className="shop-footer">
       <div className="shop-wrap shop-footer-inner">
         <div>
-          <Link href="/" className="shop-wordmark">Magic Memory Crafts</Link>
-          <p>Photo frames and flower keepsakes.</p>
+          <Link href="/" className="shop-wordmark">{t.common.brandName}</Link>
+          <p>{t.footer.tagline}</p>
         </div>
-        <nav aria-label="Footer">
-          <Link href="/#gallery">Keepsakes</Link>
-          <Link href="/#how-it-works">How it works</Link>
-          <a href="mailto:hello@memoryframe.com">Email Magic Memory Crafts</a>
+        <nav aria-label={t.footer.ariaLabel}>
+          <Link href="/#gallery">{t.footer.keepsakes}</Link>
+          <Link href="/#how-it-works">{t.footer.howItWorks}</Link>
+          <a href="mailto:hello@memoryframe.com">{t.footer.emailLink}</a>
         </nav>
       </div>
     </footer>

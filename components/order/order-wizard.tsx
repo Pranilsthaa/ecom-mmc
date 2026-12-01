@@ -1,6 +1,7 @@
 "use client";
 
 import { prepareQuote, type OrderState, type Service } from "@/app/order/actions";
+import { useLanguage } from "@/components/i18n/use-language";
 import { motion } from "motion/react";
 import {
   ArrowLeft,
@@ -55,6 +56,7 @@ type OrderWizardProps = {
 };
 
 export default function OrderWizard({ service, serviceLabel, icon: Icon, steps }: OrderWizardProps) {
+  const { locale, t } = useLanguage();
   const [state, formAction, pending] = useActionState(prepareQuote, initialState);
   const [draftVisible, setDraftVisible] = useState(false);
   const [current, setCurrent] = useState(0);
@@ -65,7 +67,7 @@ export default function OrderWizard({ service, serviceLabel, icon: Icon, steps }
   const hasNavigated = useRef(false);
 
   const reviewIndex = steps.length;
-  const titles = [...steps.map((s) => s.title), "Review your request"];
+  const titles = [...steps.map((s) => s.title), t.wizard.reviewTitle];
   const fieldErrors = state.status === "error" ? state.fieldErrors : {};
 
   function goTo(index: number) {
@@ -141,6 +143,7 @@ export default function OrderWizard({ service, serviceLabel, icon: Icon, steps }
         className="scroll-mt-28 overflow-hidden rounded-3xl border border-border bg-surface/80 shadow-xl backdrop-blur-sm"
       >
         <input type="hidden" name="service" value={service} />
+        <input type="hidden" name="locale" value={locale} />
 
         {/* Progress header */}
         <div className="border-b border-border bg-linear-to-r from-rose-50/80 to-amber-50/80 px-5 py-5 sm:px-8 dark:from-rose-500/10 dark:to-amber-500/5">
@@ -150,7 +153,7 @@ export default function OrderWizard({ service, serviceLabel, icon: Icon, steps }
               {serviceLabel}
             </span>
             <span className="text-muted" aria-live="polite">
-              Step {current + 1} of {titles.length}
+              {t.wizard.stepOf(current + 1, titles.length)}
             </span>
           </div>
           <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/80 dark:bg-white/10" aria-hidden="true">
@@ -163,7 +166,7 @@ export default function OrderWizard({ service, serviceLabel, icon: Icon, steps }
           </div>
           <ol className="mt-4 hidden gap-2 sm:flex">
             {titles.map((title, i) => (
-              <li key={title} className="flex-1">
+              <li key={i} className="flex-1">
                 <button
                   type="button"
                   disabled={i > current}
@@ -194,14 +197,14 @@ export default function OrderWizard({ service, serviceLabel, icon: Icon, steps }
             {titles[current]}
           </h2>
           <p className="mt-1 text-muted">
-            {isReview ? "Take a quick look. You can edit anything before sending." : steps[current].description}
+            {isReview ? t.wizard.reviewDescription : steps[current].description}
           </p>
 
           <div className="mt-8">
             {/* Every step stays mounted so nothing typed is lost; only the current one is shown. */}
             {steps.map((step, i) => (
               <fieldset
-                key={step.title}
+                key={i}
                 ref={(el) => {
                   stepRefs.current[i] = el;
                 }}
@@ -220,7 +223,7 @@ export default function OrderWizard({ service, serviceLabel, icon: Icon, steps }
               </fieldset>
             ))}
 
-            {isReview && <ReviewList summary={summary} onEdit={goTo} />}
+            {isReview && <ReviewList summary={summary} onEdit={goTo} editLabel={t.wizard.edit} emptyLabel={t.wizard.nothingAdded} />}
           </div>
 
           {state.status === "error" && (
@@ -231,13 +234,13 @@ export default function OrderWizard({ service, serviceLabel, icon: Icon, steps }
 
           {isReview && draftVisible && !pending && state.status === "draft" && (
             <div className="mt-6 rounded-xl border border-border bg-background p-5">
-              <p role="status" className="font-semibold">Your email draft is ready.</p>
+              <p role="status" className="font-semibold">{t.wizard.draftReadyTitle}</p>
               <p className="mt-2 text-muted">
-                Open it in your email app and send it when you’re ready. If you want to share photos, attach them there.
+                {t.wizard.draftReadyBody}
               </p>
               <a href={state.emailUrl} className="shop-button mt-4">
                 <Mail className="mr-2 size-4" aria-hidden="true" />
-                Open email draft
+                {t.wizard.openEmailDraft}
               </a>
             </div>
           )}
@@ -251,7 +254,7 @@ export default function OrderWizard({ service, serviceLabel, icon: Icon, steps }
                 className="flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold text-muted transition-colors hover:bg-background hover:text-foreground"
               >
                 <ArrowLeft className="size-4" aria-hidden="true" />
-                Back
+                {t.wizard.back}
               </button>
             ) : (
               <span />
@@ -269,11 +272,11 @@ export default function OrderWizard({ service, serviceLabel, icon: Icon, steps }
                 {pending ? (
                   <>
                     <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />
-                    Preparing…
+                    {t.wizard.preparing}
                   </>
                 ) : (
                   <>
-                    Prepare quote email
+                    {t.wizard.prepareQuoteEmail}
                     <ArrowRight className="size-5" aria-hidden="true" />
                   </>
                 )}
@@ -285,14 +288,14 @@ export default function OrderWizard({ service, serviceLabel, icon: Icon, steps }
                 onClick={next}
                 className="group flex items-center justify-center gap-2 rounded-2xl bg-shop-accent px-8 py-4 font-semibold text-shop-on-accent transition-opacity hover:opacity-90"
               >
-                {current === reviewIndex - 1 ? "Review request" : "Continue"}
+                {current === reviewIndex - 1 ? t.wizard.reviewRequest : t.wizard.continue}
                 <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </button>
             )}
           </div>
           {isReview && (
             <p className="mt-4 text-center text-sm text-muted sm:text-right">
-              The request goes to Magic Memory Crafts when you send it from your email app.
+              {t.wizard.emailNote}
             </p>
           )}
         </div>
@@ -301,7 +304,17 @@ export default function OrderWizard({ service, serviceLabel, icon: Icon, steps }
   );
 }
 
-function ReviewList({ summary, onEdit }: { summary: SummaryGroup[]; onEdit: (step: number) => void }) {
+function ReviewList({
+  summary,
+  onEdit,
+  editLabel,
+  emptyLabel,
+}: {
+  summary: SummaryGroup[];
+  onEdit: (step: number) => void;
+  editLabel: string;
+  emptyLabel: string;
+}) {
   return (
     <div className="space-y-4">
       {summary.map((group) => (
@@ -314,7 +327,7 @@ function ReviewList({ summary, onEdit }: { summary: SummaryGroup[]; onEdit: (ste
               className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10"
             >
               <Pencil className="size-3.5" aria-hidden="true" />
-              Edit
+              {editLabel}
             </button>
           </div>
           {group.rows.length > 0 ? (
@@ -327,7 +340,7 @@ function ReviewList({ summary, onEdit }: { summary: SummaryGroup[]; onEdit: (ste
               ))}
             </dl>
           ) : (
-            <p className="mt-2 text-sm text-muted">Nothing added.</p>
+            <p className="mt-2 text-sm text-muted">{emptyLabel}</p>
           )}
         </section>
       ))}

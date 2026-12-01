@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/i18n/use-language";
 import { Frame, Gift, ImagePlus, Info, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ChoiceGroup, TextAreaField, TextField, Tip } from "./fields";
@@ -7,9 +8,18 @@ import OrderWizard from "./order-wizard";
 
 const MAX_PHOTOS = 10;
 
+const FINISH_SWATCHES = [
+  "linear-gradient(135deg,#e6c79c,#c9a06b)",
+  "linear-gradient(135deg,#7a4e2d,#4e2f1a)",
+  "linear-gradient(135deg,#3a3a3a,#111)",
+  "linear-gradient(135deg,#f5f1ea,#ddd5c8)",
+];
+
 type Photo = { id: string; file: File; url: string };
 
 function PhotoUploader() {
+  const { t } = useLanguage();
+  const f = t.frameForm;
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -42,7 +52,7 @@ function PhotoUploader() {
 
   return (
     <div className="space-y-3">
-      <p className="text-sm font-semibold">Upload your photos</p>
+      <p className="text-sm font-semibold">{f.uploadTitle}</p>
       <button
         type="button"
         onClick={() => inputRef.current?.click()}
@@ -66,9 +76,9 @@ function PhotoUploader() {
           <ImagePlus className="size-7" aria-hidden="true" />
         </span>
         <span className="font-semibold">
-          Drag photos here or <span className="text-rose-600 underline underline-offset-4 dark:text-rose-400">browse</span>
+          {f.dragPrefix}<span className="text-rose-600 underline underline-offset-4 dark:text-rose-400">{f.browse}</span>
         </span>
-        <span className="text-sm text-muted">JPG, PNG or HEIC · up to {MAX_PHOTOS} photos</span>
+        <span className="text-sm text-muted">{f.uploadHint(MAX_PHOTOS)}</span>
       </button>
       <input
         ref={inputRef}
@@ -77,7 +87,7 @@ function PhotoUploader() {
         multiple
         className="sr-only"
         tabIndex={-1}
-        aria-label="Upload photos"
+        aria-label={f.uploadAriaLabel}
         onChange={(e) => {
           addFiles(e.currentTarget.files);
           e.currentTarget.value = "";
@@ -93,7 +103,7 @@ function PhotoUploader() {
               <button
                 type="button"
                 onClick={() => remove(photo.id)}
-                aria-label={`Remove ${photo.file.name}`}
+                aria-label={f.removePhoto(photo.file.name)}
                 className="absolute right-1.5 top-1.5 flex size-7 items-center justify-center rounded-full bg-black/60 text-white opacity-100 transition-opacity hover:bg-black/80 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
               >
                 <X className="size-4" aria-hidden="true" />
@@ -104,127 +114,123 @@ function PhotoUploader() {
       )}
 
       {/* Photo files are not sent yet (no storage hooked up); we pass their names so the order is complete. */}
-      <input type="hidden" name="photos" data-label="Photos" value={photos.map((p) => p.file.name).join(", ")} />
+      <input type="hidden" name="photos" data-label={f.photosLabel} value={photos.map((p) => p.file.name).join(", ")} />
       <p className="text-sm text-muted" aria-live="polite">
-        {photos.length > 0
-          ? `${photos.length} photo${photos.length > 1 ? "s" : ""} ready.`
-          : "You can attach photos when you send the quote email."}
+        {photos.length > 0 ? f.photosReady(photos.length) : f.photosAttachHint}
       </p>
     </div>
   );
 }
 
 function GiftOptions() {
+  const { t } = useLanguage();
+  const f = t.frameForm;
   const [isGift, setIsGift] = useState(false);
   return (
     <div className="space-y-4">
       <ChoiceGroup
         name="gift"
-        legend="Is this a gift?"
+        legend={f.giftLegend}
         type="checkbox"
         options={[
           {
             value: "Gift wrap + hide prices",
-            label: "Yes, wrap it up",
-            description: "Ask about gift wrapping and hiding prices.",
+            label: f.giftWrapLabel,
+            description: f.giftWrapDesc,
             icon: Gift,
           },
         ]}
         onValueChange={(_, checked) => setIsGift(checked)}
       />
       {isGift && (
-        <TextAreaField name="giftMessage" label="Gift message" placeholder="Happy anniversary! Love, Sam" maxLength={250} />
+        <TextAreaField
+          name="giftMessage"
+          label={f.giftMessageLabel}
+          placeholder={f.giftMessagePlaceholder}
+          maxLength={250}
+        />
       )}
     </div>
   );
 }
 
 export default function FrameForm() {
+  const { t } = useLanguage();
+  const f = t.frameForm;
+
   return (
     <OrderWizard
       service="frame"
-      serviceLabel="Photo Frame"
+      serviceLabel={f.serviceLabel}
       icon={Frame}
       steps={[
         {
-          title: "Your photos",
-          description: "Share the memory you'd like framed.",
+          title: f.stepPhotosTitle,
+          description: f.stepPhotosDesc,
           content: (
             <>
               <PhotoUploader />
               <TextAreaField
                 name="photoStory"
-                label="Tell us about the photo"
-                hint="Helps us get the colors and crop just right."
-                placeholder="Our wedding day in 2019, the one by the lake…"
+                label={f.photoStoryLabel}
+                hint={f.photoStoryHint}
+                placeholder={f.photoStoryPlaceholder}
               />
             </>
           ),
         },
         {
-          title: "Design your frame",
-          description: "Pick the size and finish. You can't go wrong.",
+          title: f.stepDesignTitle,
+          description: f.stepDesignDesc,
           content: (
             <>
               <ChoiceGroup
                 name="frameSize"
-                legend="Frame size"
+                legend={f.frameSizeLegend}
                 required
                 columns={4}
                 defaultValue="8 × 10 in"
-                options={[
-                  { value: "5 × 7 in", label: "5 × 7", description: "Desk & shelf" },
-                  { value: "8 × 10 in", label: "8 × 10", description: "A mid-size print" },
-                  { value: "11 × 14 in", label: "11 × 14", description: "Statement" },
-                  { value: "16 × 20 in", label: "16 × 20", description: "Wall hero" },
-                ]}
+                options={f.sizes}
               />
               <ChoiceGroup
                 name="finish"
-                legend="Wood finish"
+                legend={f.finishLegend}
                 required
                 defaultValue="Natural Oak"
-                options={[
-                  { value: "Natural Oak", label: "Natural Oak", description: "Light and warm", swatch: "linear-gradient(135deg,#e6c79c,#c9a06b)" },
-                  { value: "Rich Walnut", label: "Rich Walnut", description: "Deep, classic brown", swatch: "linear-gradient(135deg,#7a4e2d,#4e2f1a)" },
-                  { value: "Ebony", label: "Ebony", description: "Bold and modern", swatch: "linear-gradient(135deg,#3a3a3a,#111)" },
-                  { value: "Whitewash", label: "Whitewash", description: "Soft farmhouse feel", swatch: "linear-gradient(135deg,#f5f1ea,#ddd5c8)" },
-                ]}
+                options={f.finishes.map((finish, index) => ({
+                  ...finish,
+                  swatch: FINISH_SWATCHES[index],
+                }))}
               />
               <ChoiceGroup
                 name="mat"
-                legend="Mat border"
-                hint="A mat adds breathing room around your photo."
+                legend={f.matLegend}
+                hint={f.matHint}
                 columns={4}
                 defaultValue="White mat"
-                options={[
-                  { value: "No mat", label: "None" },
-                  { value: "White mat", label: "White" },
-                  { value: "Cream mat", label: "Cream" },
-                  { value: "Black mat", label: "Black" },
-                ]}
+                options={f.mats}
               />
               <ChoiceGroup
                 name="glass"
-                legend="Glass"
+                legend={f.glassLegend}
                 defaultValue="Standard glass"
-                options={[
-                  { value: "Standard glass", label: "Standard", description: "Clear and crisp" },
-                  { value: "UV-protective museum glass", label: "Museum glass", description: "Stops fading in sunny rooms", icon: Sun },
-                ]}
+                options={f.glassOptions.map((option, index) => ({
+                  ...option,
+                  icon: index === 1 ? Sun : undefined,
+                }))}
               />
               <div className="grid gap-5 sm:grid-cols-[10rem_1fr]">
-                <TextField name="quantity" label="How many?" type="number" min={1} max={50} defaultValue={1} inputMode="numeric" required />
+                <TextField name="quantity" label={f.quantityLabel} type="number" min={1} max={50} defaultValue={1} inputMode="numeric" required />
                 <TextField
                   name="engraving"
-                  label="Engraving"
+                  label={f.engravingLabel}
                   maxLength={40}
-                  placeholder="The Millers · Est. 2019"
-                  hint="Up to 40 characters, engraved on a small plate."
+                  placeholder={f.engravingPlaceholder}
+                  hint={f.engravingHint}
                 />
               </div>
               <GiftOptions />
-              <Tip icon={Info}>Not sure? Keep the defaults and ask about your options in the email.</Tip>
+              <Tip icon={Info}>{f.notSureTip}</Tip>
             </>
           ),
         },

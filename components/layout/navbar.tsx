@@ -1,25 +1,28 @@
 "use client";
 
+import LanguageToggle from "@/components/i18n/language-toggle";
+import { useLanguage } from "@/components/i18n/use-language";
+import ThemeToggle from "@/components/theme/theme-toggle";
+import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
 import { useRef, useState } from "react";
-import ThemeToggle from "@/components/theme/theme-toggle";
-
-const links = [
-  { href: "/#gallery", label: "Keepsakes" },
-  { href: "/#how-it-works", label: "How it works" },
-  { href: "/#contact", label: "Contact" },
-];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const { t } = useLanguage();
+
+  const links = [
+    { href: "/#gallery", label: t.nav.keepsakes },
+    { href: "/#how-it-works", label: t.nav.howItWorks },
+    { href: "/#contact", label: t.nav.contact },
+  ];
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background">
       <nav
-        aria-label="Main navigation"
+        aria-label={t.nav.ariaLabel}
         className="shop-wrap"
         onKeyDown={(event) => {
           if (event.key === "Escape" && open) {
@@ -29,7 +32,7 @@ export default function Navbar() {
         }}
       >
         <div className="flex h-16 sm:h-[4.5rem] items-center justify-between gap-3">
-          <Link href="/#home" onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-2 sm:gap-3" aria-label="Magic Memory Crafts home">
+          <Link href="/#home" onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-2 sm:gap-3" aria-label={t.nav.homeAriaLabel}>
             <Image
               src="/images/IMG_1649.JPG"
               alt=""
@@ -37,7 +40,7 @@ export default function Navbar() {
               height={44}
               className="shop-logo"
             />
-            <span className="shop-wordmark">Magic Memory Crafts</span>
+            <span className="shop-wordmark">{t.common.brandName}</span>
           </Link>
           <div className="hidden items-center gap-6 lg:flex">
             {links.map((link) => (
@@ -48,13 +51,14 @@ export default function Navbar() {
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
             <Link href="/order" className="shop-button hidden sm:inline-flex">
-              Start a keepsake
+              {t.nav.startKeepsake}
             </Link>
+            <LanguageToggle />
             <ThemeToggle />
             <button
               ref={menuButton}
               type="button"
-              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+              aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={open}
               aria-controls="mobile-navigation"
               onClick={() => setOpen(!open)}
@@ -70,7 +74,9 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Link href="/order" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 font-semibold text-shop-link">Start a keepsake</Link>
+          <Link href="/order" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 font-semibold text-shop-link">
+            {t.nav.startKeepsake}
+          </Link>
         </div>
       </nav>
     </header>

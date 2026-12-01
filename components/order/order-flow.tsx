@@ -1,10 +1,11 @@
 "use client";
 
+import type { Service } from "@/app/order/actions";
+import { useLanguage } from "@/components/i18n/use-language";
 import { motion } from "motion/react";
 import { ArrowRight, Check, Flower2, Frame, type LucideIcon } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import type { Service } from "@/app/order/actions";
 import FlowerForm from "./flower-form";
 import FrameForm from "./frame-form";
 
@@ -18,27 +19,6 @@ type ServiceOption = {
   /** Spotlight color that follows the cursor. */
   spot: string;
 };
-
-const SERVICES: ServiceOption[] = [
-  {
-    id: "frame",
-    title: "Photo Frame",
-    tagline: "Frame a photo that means something to you.",
-    icon: Frame,
-    points: ["Choose a size and finish", "Add an engraving or gift note"],
-    accent: "from-rose-500 to-orange-500",
-    spot: "#f43f5e",
-  },
-  {
-    id: "flowers",
-    title: "Flower Preservation",
-    tagline: "Preserve flowers from a wedding, memorial, or special occasion.",
-    icon: Flower2,
-    points: ["Choose a keepsake style", "Tell us how you’d like to send your flowers"],
-    accent: "from-amber-500 to-rose-500",
-    spot: "#f59e0b",
-  },
-];
 
 const spotlightFill: React.CSSProperties = {
   background:
@@ -82,11 +62,33 @@ function isService(value: string | null): value is Service {
 }
 
 export default function OrderFlow() {
+  const { t } = useLanguage();
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
   const typeParam = searchParams.get("type");
   const selected = isService(typeParam) ? typeParam : null;
+
+  const services: ServiceOption[] = [
+    {
+      id: "frame",
+      title: t.orderFlow.frameTitle,
+      tagline: t.orderFlow.frameTagline,
+      icon: Frame,
+      points: t.orderFlow.framePoints,
+      accent: "from-rose-500 to-orange-500",
+      spot: "#f43f5e",
+    },
+    {
+      id: "flowers",
+      title: t.orderFlow.flowersTitle,
+      tagline: t.orderFlow.flowersTagline,
+      icon: Flower2,
+      points: t.orderFlow.flowersPoints,
+      accent: "from-amber-500 to-rose-500",
+      spot: "#f59e0b",
+    },
+  ];
 
   // Keep a form mounted once it's been opened, so switching back and forth never loses what was typed.
   const trackSpotlight = useSpotlight();
@@ -102,8 +104,8 @@ export default function OrderFlow() {
 
   return (
     <div className="space-y-12">
-      <div role="group" aria-label="What would you like to order?" className="grid gap-5 md:grid-cols-2">
-        {SERVICES.map((service, i) => {
+      <div role="group" aria-label={t.orderFlow.groupAriaLabel} className="grid gap-5 md:grid-cols-2">
+        {services.map((service, i) => {
           const Icon = service.icon;
           const active = selected === service.id;
           return (
@@ -166,7 +168,7 @@ export default function OrderFlow() {
                 ))}
               </ul>
               <span className="relative mt-6 inline-flex items-center gap-1.5 font-semibold text-rose-600 dark:text-rose-400">
-                {active ? "Selected" : selected ? "Switch to this" : "Start here"}
+                {active ? t.orderFlow.selected : selected ? t.orderFlow.switchToThis : t.orderFlow.startHere}
                 {!active && <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />}
               </span>
             </motion.button>
@@ -177,7 +179,7 @@ export default function OrderFlow() {
       <div id="order-form" className="scroll-mt-28">
         {!selected && (
           <p className="text-center text-muted">
-            Pick a keepsake to start your quote request.
+            {t.orderFlow.pickPrompt}
           </p>
         )}
         {opened.includes("frame") && (

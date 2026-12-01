@@ -1,32 +1,12 @@
 "use client";
 
+import { useLanguage } from "@/components/i18n/use-language";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { motion, type Transition } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-const photos = [
-  {
-    src: "/images/f1.webp",
-    alt: "Family photo displayed in a scalloped resin frame beside purple flowers",
-    caption: "Family photo frame",
-  },
-  {
-    src: "/images/f5.jpg",
-    alt: "Family photo displayed in a scalloped resin frame beside purple flowers",
-    caption: "Family photo frame",
-  },
-  {
-    src: "/images/f4.webp",
-    alt: "Round resin keepsakes with red, white, and purple preserved flowers",
-    caption: "Pressed flower keepsakes",
-  },
-  {
-    src: "/images/f6.jpg",
-    alt: "A pink flower preserved in a clear resin sphere",
-    caption: "A bloom in resin",
-  },
-];
+const PHOTO_COUNT = 4;
 
 const photoLayers = [
   { x: "-2%", y: "1%", rotate: -4, scale: 1, opacity: 1 },
@@ -52,7 +32,7 @@ type Slide = { index: number; outgoing: number | null; direction: number };
 
 function turnPhoto({ index }: Slide, direction: number): Slide {
   return {
-    index: (index + direction + photos.length) % photos.length,
+    index: (index + direction + PHOTO_COUNT) % PHOTO_COUNT,
     outgoing: index,
     direction,
   };
@@ -76,6 +56,8 @@ function getServerSnapshot() {
 }
 
 export default function HeroPhotoStack() {
+  const { t } = useLanguage();
+  const photos = t.hero.photos;
   const [{ index: active, outgoing, direction }, setSlide] = useState<Slide>({
     index: 0,
     outgoing: null,
@@ -131,7 +113,7 @@ export default function HeroPhotoStack() {
     <figure
       ref={stackRef}
       className="shop-hero-stack"
-      aria-label="Featured keepsakes"
+      aria-label={t.hero.stackAriaLabel}
     >
       <div className="shop-stack-photos">
         {photos.map((photo, index) => {
@@ -183,7 +165,7 @@ export default function HeroPhotoStack() {
         <span className="shop-stack-controls">
           <button
             type="button"
-            aria-label="Previous photo"
+            aria-label={t.hero.previousPhoto}
             onFocus={() => setPlaybackOverride(false)}
             onClick={() => step(-1)}
           >
@@ -192,7 +174,7 @@ export default function HeroPhotoStack() {
           <button
             type="button"
             className="shop-stack-play"
-            aria-label={rotationEnabled ? "Pause slideshow" : "Play slideshow"}
+            aria-label={rotationEnabled ? t.hero.pauseSlideshow : t.hero.playSlideshow}
             onClick={() => setPlaybackOverride(!rotationEnabled)}
           >
             {rotationEnabled ? (
@@ -203,7 +185,7 @@ export default function HeroPhotoStack() {
           </button>
           <button
             type="button"
-            aria-label="Next photo"
+            aria-label={t.hero.nextPhoto}
             onFocus={() => setPlaybackOverride(false)}
             onClick={() => step(1)}
           >

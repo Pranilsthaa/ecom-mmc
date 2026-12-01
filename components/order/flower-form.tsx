@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/i18n/use-language";
 import {
   Box,
   CalendarDays,
@@ -19,14 +20,20 @@ import { ChoiceGroup, TextAreaField, TextField, Tip } from "./fields";
 import OrderWizard from "./order-wizard";
 
 const DAY = 24 * 60 * 60 * 1000;
+const OCCASION_ICONS = [Heart, Leaf, Gem, Flower2];
+const STYLE_ICONS = [Frame, Gem, Box, Sparkles];
+const ARRIVAL_ICONS = [Package, Store, Truck];
 
 /** Friendly guidance based on how fresh the flowers are. */
 function FreshnessTip({ eventDate }: { eventDate: string }) {
+  const { t } = useLanguage();
+  const f = t.flowerForm;
+
   if (!eventDate) {
     return (
       <Tip icon={Clock}>
-        <strong>Timing matters.</strong> Flowers preserve best when they reach us within 3–5 days of your event, so
-        ask about timing before the big day if you can.
+        <strong>{f.timingStrong}</strong>
+        {f.timingDefault}
       </Tip>
     );
   }
@@ -35,46 +42,37 @@ function FreshnessTip({ eventDate }: { eventDate: string }) {
   const days = Math.round((new Date(`${eventDate}T00:00`).getTime() - today.getTime()) / DAY);
 
   if (days > 0) {
-    return (
-      <Tip icon={CalendarDays}>
-        Tell us your event date when you request a quote so we can discuss timing.
-      </Tip>
-    );
+    return <Tip icon={CalendarDays}>{f.timingFuture}</Tip>;
   }
   if (days >= -5) {
-    return (
-      <Tip icon={Sparkles}>
-        Ask for care and shipping instructions before you send your flowers.
-      </Tip>
-    );
+    return <Tip icon={Sparkles}>{f.timingRecent}</Tip>;
   }
   return (
     <Tip icon={Clock} tone="warn">
-      Flowers older than about 5 days may have started to wilt. We&apos;ll still do our very best. Mention their
-      condition in the quote request.
+      {f.timingOld}
     </Tip>
   );
 }
 
 function EventDetails() {
+  const { t } = useLanguage();
+  const f = t.flowerForm;
   const [eventDate, setEventDate] = useState("");
   return (
     <>
       <ChoiceGroup
         name="occasion"
-        legend="What are the flowers from?"
+        legend={f.occasionLegend}
         required
-        options={[
-          { value: "Wedding bouquet", label: "Wedding", description: "Bridal or bridesmaid bouquets", icon: Heart },
-          { value: "Memorial / funeral", label: "Memorial", description: "Honoring someone you love", icon: Leaf },
-          { value: "Anniversary / special occasion", label: "Special occasion", description: "Anniversary, prom, graduation…", icon: Gem },
-          { value: "Other", label: "Something else", description: "Every bloom has a story", icon: Flower2 },
-        ]}
+        options={f.occasions.map((option, index) => ({
+          ...option,
+          icon: OCCASION_ICONS[index],
+        }))}
       />
       <div className="space-y-4">
         <TextField
           name="eventDate"
-          label="Date of your event"
+          label={f.eventDateLabel}
           type="date"
           required
           value={eventDate}
@@ -85,76 +83,66 @@ function EventDetails() {
       </div>
       <ChoiceGroup
         name="arrangementSize"
-        legend="How big is the arrangement?"
+        legend={f.arrangementLegend}
         columns={4}
         defaultValue="Medium"
-        options={[
-          { value: "Small", label: "Small", description: "Boutonniere, corsage" },
-          { value: "Medium", label: "Medium", description: "Bridesmaid bouquet" },
-          { value: "Large", label: "Large", description: "Bridal bouquet" },
-          { value: "Multiple arrangements", label: "Several", description: "More than one piece" },
-        ]}
+        options={f.arrangements}
       />
       <TextAreaField
         name="flowerDescription"
-        label="Tell us about your flowers"
-        hint="Types and colors help us plan, but don't worry if you're not sure."
-        placeholder="Blush peonies, white roses, eucalyptus…"
+        label={f.flowerDescLabel}
+        hint={f.flowerDescHint}
+        placeholder={f.flowerDescPlaceholder}
       />
     </>
   );
 }
 
 export default function FlowerForm() {
+  const { t } = useLanguage();
+  const f = t.flowerForm;
+
   return (
     <OrderWizard
       service="flowers"
-      serviceLabel="Flower Preservation"
+      serviceLabel={f.serviceLabel}
       icon={Flower2}
       steps={[
         {
-          title: "Your flowers",
-          description: "Tell us a little about your blooms and the moment behind them.",
+          title: f.stepFlowersTitle,
+          description: f.stepFlowersDesc,
           content: <EventDetails />,
         },
         {
-          title: "Choose your keepsake",
-          description: "How would you like to remember them?",
+          title: f.stepKeepsakeTitle,
+          description: f.stepKeepsakeDesc,
           content: (
             <>
               <ChoiceGroup
                 name="style"
-                legend="Keepsake style"
+                legend={f.styleLegend}
                 required
-                options={[
-                  { value: "Pressed flower frame", label: "Pressed & framed", description: "Flat, delicate art in a wood frame", icon: Frame },
-                  { value: "Resin block", label: "Resin keepsake", description: "Crystal-clear block, perfect for a shelf", icon: Gem },
-                  { value: "3D shadow box", label: "Shadow box", description: "Dried blooms kept in full 3D shape", icon: Box },
-                  { value: "Glass dome", label: "Glass dome", description: "A preserved mini bouquet under glass", icon: Sparkles },
-                ]}
+                options={f.styles.map((option, index) => ({
+                  ...option,
+                  icon: STYLE_ICONS[index],
+                }))}
               />
               <ChoiceGroup
                 name="extras"
-                legend="Add something special"
+                legend={f.extrasLegend}
                 type="checkbox"
-                hint="Pick as many as you like."
-                options={[
-                  { value: "Include a photo", label: "Include a photo", description: "Ask about adding a photo alongside the flowers" },
-                  { value: "Include invitation or card", label: "Invitation or card", description: "Preserve a wedding invite, program or note" },
-                  { value: "Keep the ribbon / wrap", label: "Ribbon or wrap", description: "Keep the original bouquet wrapping" },
-                  { value: "Name & date engraving", label: "Name & date", description: "A small engraved plate" },
-                ]}
+                hint={f.extrasHint}
+                options={f.extras}
               />
               <ChoiceGroup
                 name="arrival"
-                legend="How will your flowers get to us?"
+                legend={f.arrivalLegend}
                 required
                 defaultValue="Ship flowers"
-                options={[
-                  { value: "Ship flowers", label: "Ship them", description: "Ask for packing and shipping instructions", icon: Package },
-                  { value: "Drop off at studio", label: "Drop off", description: "Bring them to our studio in person", icon: Store },
-                  { value: "Local pickup", label: "Local pickup", description: "We collect them (local area only)", icon: Truck },
-                ]}
+                options={f.arrivals.map((option, index) => ({
+                  ...option,
+                  icon: ARRIVAL_ICONS[index],
+                }))}
               />
             </>
           ),

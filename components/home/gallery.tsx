@@ -1,30 +1,17 @@
+"use client";
+
+import { useLanguage } from "@/components/i18n/use-language";
 import Image from "next/image";
 import Link from "next/link";
 
-const details = [
-  {
-    src: "/images/f6.jpg",
-    alt: "Pink flower petals set in a clear resin sphere",
-    title: "A bloom you can hold",
-  },
-  {
-    src: "/images/f2.webp",
-    alt: "Small keepsake with purple flowers beside a thank-you tag",
-    title: "A little thank-you",
-  },
-  {
-    src: "/images/f3.webp",
-    alt: "Round resin piece with blue waves, white foam, and a shell-lined shore",
-    title: "A little piece of the coast",
-  },
-];
-
 export default function Gallery() {
+  const { t } = useLanguage();
+
   return (
     <section id="gallery" className="shop-wrap shop-section">
       <div className="shop-section-head">
-        <h2>Find your keepsake</h2>
-        <p>Explore examples, then choose what you’d like to make.</p>
+        <h2>{t.gallery.heading}</h2>
+        <p>{t.gallery.subtitle}</p>
       </div>
 
       <div className="shop-collection">
@@ -32,15 +19,15 @@ export default function Gallery() {
           <div className="shop-product-image">
             <Image
               src="/images/f4.webp"
-              alt="Round keepsakes with red, white, and purple flowers preserved in resin"
+              alt={t.gallery.preservedFlowersAlt}
               fill
               sizes="(min-width: 1280px) 720px, (min-width: 768px) 56vw, 94vw"
             />
           </div>
           <figcaption className="shop-product-caption">
-            <span>Preserved flowers</span>
+            <span>{t.gallery.preservedFlowersTitle}</span>
             <Link className="shop-text-link" href="/order?type=flowers">
-              Choose a flower keepsake
+              {t.gallery.preservedFlowersLink}
             </Link>
           </figcaption>
         </figure>
@@ -48,22 +35,22 @@ export default function Gallery() {
           <div className="shop-product-image">
             <Image
               src="/images/f5.jpg"
-              alt="Scalloped family photo frame with decorative flowers and a gold stand"
+              alt={t.gallery.photoFramesAlt}
               fill
               sizes="(min-width: 1280px) 460px, (min-width: 768px) 38vw, 94vw"
             />
           </div>
           <figcaption className="shop-product-caption">
-            <span>Photo frames</span>
+            <span>{t.gallery.photoFramesTitle}</span>
             <Link className="shop-text-link" href="/order?type=frame">
-              Choose a photo frame
+              {t.gallery.photoFramesLink}
             </Link>
           </figcaption>
         </figure>
       </div>
 
       <div className="shop-photo-strip">
-        {details.map((piece) => (
+        {t.gallery.details.map((piece) => (
           <figure key={piece.src}>
             <div className="shop-detail-image">
               <Image
