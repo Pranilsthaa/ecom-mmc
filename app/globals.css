@@ -168,17 +168,22 @@ body { font-family: var(--shop-body); }
 }
 .shop-stack-print {
   position: absolute;
+  z-index: 0;
   inset: 4% 10% 7% 9%;
   padding: clamp(.32rem, .9vw, .75rem);
   padding-bottom: clamp(.75rem, 1.35vw, 1.25rem);
   border-radius: .35rem;
   background: var(--shop-print);
   box-shadow: 0 .6rem 1.8rem var(--shop-stack-shadow);
-  transition: transform .76s cubic-bezier(.22, 1, .36, 1), opacity .55s ease;
+  /* Change depth and paper color while the outgoing print is out of view. */
+  transition: z-index 0s .34s, background-color 0s .34s;
 }
-.shop-stack-print[data-layer="0"] { z-index: 3; transform: translate(-2%, 1%) rotate(-4deg); }
-.shop-stack-print[data-layer="1"] { z-index: 2; transform: translate(10%, 2%) rotate(11deg) scale(.94); opacity: .93; }
-.shop-stack-print[data-layer="2"] { z-index: 1; transform: translate(4%, -6%) rotate(3deg) scale(.9); opacity: .84; background: var(--shop-rose); }
+.shop-stack-print[data-layer="0"] { z-index: 3; }
+.shop-stack-print[data-layer="1"] { z-index: 2; }
+.shop-stack-print[data-layer="2"] { z-index: 1; background: var(--shop-rose); }
+@media (prefers-reduced-motion: reduce) {
+  .shop-stack-print { transition: none !important; }
+}
 .shop-stack-image { position: relative; height: 100%; overflow: clip; background: var(--shop-photo); }
 .shop-stack-image img { object-fit: cover; object-position: center 57%; }
 .shop-stack-caption {
@@ -202,9 +207,6 @@ body { font-family: var(--shop-body); }
   transition: background-color .2s, color .2s;
 }
 .shop-stack-controls button:hover, .shop-stack-controls button:active { background: var(--shop-champagne); color: var(--shop-hero); }
-@media (prefers-reduced-motion: reduce) {
-  .shop-stack-play { display: none !important; }
-}
 .shop-section, .shop-ideas { padding-block: clamp(3.5rem, 7vw, 7rem); }
 .shop-section-head { margin-block-end: clamp(1.35rem, 3vw, 2.5rem); }
 .shop-section h2, .shop-process h2, .shop-ideas h2, .shop-close h2 { font-size: clamp(2.65rem, 5.3vw, 5rem); }
