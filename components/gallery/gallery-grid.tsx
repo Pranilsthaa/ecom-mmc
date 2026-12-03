@@ -9,11 +9,13 @@ import Zoom from "@lightgallery/react/plugins/zoom";
 import { ArrowLeft } from "lucide-react";
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
 const plugins = [Thumbnail, Zoom];
 const gridImageSizes = "(min-width: 960px) 20vw, (min-width: 640px) 33vw, 50vw";
 const tileGap = 6;
-const rowHeight = 180;
+const baseRowHeight = 180;
+const maxPerRow = 6;
 
 const nepaliLightbox = {
   galleryLabel: "तस्बिर ग्यालरी",
@@ -36,6 +38,46 @@ export default function GalleryGrid({
   licenseKey: string;
 }) {
   const { locale, t } = useLanguage();
+  const frame = useRef<HTMLDivElement>(null);
+  const [rowHeight, setRowHeight] = useState(baseRowHeight);
+
+  // JustifiedGrid has no per-row cap, so raise the target row height until the
+  // tightest run of maxPerRow + 1 photos can no longer fit on one row.
+  useEffect(() => {
+    const element = frame.current;
+    if (!element) return;
+
+    const ratios = photos.map(({ lgSize }) => {
+      const [width, height] = lgSize?.split("-").map(Number) ?? [];
+      return width && height ? width / height : 1;
+    });
+    const run = maxPerRow + 1;
+
+    let smallestRun = Infinity;
+    for (let start = 0; start + run <= ratios.length; start++) {
+      let sum = 0;
+      for (let index = start; index < start + run; index++) sum += ratios[index];
+      smallestRun = Math.min(smallestRun, sum);
+    }
+
+    const update = () => {
+      const style = getComputedStyle(element);
+      const width =
+        element.clientWidth -
+        parseFloat(style.paddingLeft) -
+        parseFloat(style.paddingRight);
+      if (width <= 0) return;
+      const limit = Number.isFinite(smallestRun)
+        ? ((width - tileGap * maxPerRow) / smallestRun) * 1.15
+        : 0;
+      setRowHeight(Math.round(Math.max(baseRowHeight, limit)));
+    };
+
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [photos]);
 
   return (
     <>
@@ -51,7 +93,7 @@ export default function GalleryGrid({
       </header>
 
       {photos.length ? (
-        <div className="shop-gallery-frame">
+        <div className="shop-gallery-frame" ref={frame}>
           <LightGallery
             licenseKey={licenseKey}
             plugins={plugins}

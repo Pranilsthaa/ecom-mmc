@@ -39,9 +39,7 @@
 .shop-gallery-frame {
   padding: 7px;
   overflow: clip;
-  border: 1px solid #323b45;
   border-radius: 1rem;
-  background: #171b1f;
 }
 
 .shop-gallery-frame .lg-justified {
