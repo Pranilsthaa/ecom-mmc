@@ -1,4 +1,4 @@
-# Magic Memory Crafts
+# Magic Memory Craft
 
 Next.js App Router foundation for the company branding and ecommerce website. The storefront at `/` showcases photo frames and flower keepsakes using the supplied product examples.
 
@@ -50,7 +50,7 @@ The navbar links to existing landing sections and includes a mobile menu with Es
 
 ## Current scope
 
-The quote builder prepares an email draft addressed to the existing Magic Memory Crafts contact inbox. Visitors send the draft themselves and can attach photos in their email app. Customer photo attachments are handled by the visitor’s email app. Orders and payments are outside the current scope.
+The quote builder prepares an email draft addressed to the existing Magic Memory Craft contact inbox. Visitors send the draft themselves and can attach photos in their email app. Customer photo attachments are handled by the visitor’s email app. Orders and payments are outside the current scope.
 
 ## Homepage image admin
 
@@ -84,3 +84,7 @@ The storefront uses the bundled photos when `DATABASE_URL` is unset. Sign-in req
 ## Gallery lightbox license
 
 The gallery uses lightGallery with its thumbnail and zoom plugins. Set `LIGHTGALLERY_LICENSE_KEY` to your commercial key for the deployed storefront. Local evaluation uses lightGallery’s documented temporary key when the variable is unset, which logs a license warning. [lightGallery licensing](https://www.lightgalleryjs.com/docs/license/)
+
+## Search metadata
+
+Canonical URLs use `https://magicmemorycraft.vercel.app`. Set `SITE_URL` to override it if the production domain changes. In production, `/robots.txt` points to `/sitemap.xml`, which lists the homepage, gallery, and quote form. Vercel previews and admin pages use `noindex`.

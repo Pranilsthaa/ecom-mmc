@@ -2,7 +2,7 @@ import { GallerySkeleton } from "@/components/gallery/gallery-heading";
 import GalleryGrid from "@/components/gallery/gallery-grid";
 import { getGalleryImageSize } from "@/lib/cms/gallery-photos";
 import { getStorefrontImages } from "@/lib/cms/images";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-seo";
 import { Suspense } from "react";
 import "lightgallery/css/lightgallery.css";
 import "lightgallery/css/lg-justified.css";
@@ -10,11 +10,12 @@ import "lightgallery/css/lg-thumbnail.css";
 import "lightgallery/css/lg-zoom.css";
 import "./lightbox.css";
 
-export const metadata: Metadata = {
-  title: "Gallery | Magic Memory Crafts",
-  description: "Browse photo frames and preserved flower keepsakes from Magic Memory Crafts.",
-  alternates: { canonical: "/gallery" },
-};
+export const metadata = pageMetadata(
+  "/gallery",
+  "Photo Frame & Flower Keepsake Gallery",
+  "Browse custom photo frames and preserved flower keepsakes from Magic Memory Craft in Nepal. Find ideas for your own piece before requesting a quote.",
+  "flowers",
+);
 
 const licenseKey = process.env.LIGHTGALLERY_LICENSE_KEY?.trim() || "0000-0000-000-0000";
 

@@ -5,35 +5,15 @@ import Hero from "@/components/home/hero";
 import HowItWorks from "@/components/home/how-it-works";
 import type { SiteImage } from "@/lib/cms/image-types";
 import { getStorefrontImages } from "@/lib/cms/images";
-import type { Metadata } from "next";
+import { homepageJsonLd, pageMetadata, siteDescription } from "@/lib/site-seo";
 import { Suspense } from "react";
 
-const title = "Magic Memory Crafts | Photo Frames & Flower Keepsakes";
-const description =
-  "Frame a favorite photo or preserve flowers from a day worth keeping. Browse the pieces and start a custom keepsake request.";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    siteName: "Magic Memory Crafts",
-    title,
-    description,
-    url: "/",
-  },
-  twitter: { card: "summary_large_image", title, description },
-};
-
-// Organization data only. No rating or review markup until the figures on the
-// page come from real, verifiable reviews.
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Magic Memory Crafts",
-  description,
-};
+export const metadata = pageMetadata(
+  "/",
+  "Custom Keepsakes in Butwal & Bhairahawa",
+  siteDescription,
+  "frame",
+);
 
 function HomepagePhotos({ images }: { images: SiteImage[] | null }) {
   return (
@@ -61,7 +41,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           // Escape "<" so the JSON can never close the script tag early.
-          __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(homepageJsonLd).replace(/</g, "\\u003c"),
         }}
       />
       <main id="main-content" tabIndex={-1} className="outline-none">

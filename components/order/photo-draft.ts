@@ -31,7 +31,7 @@ export async function downloadPhotoDraft(emailUrl: string, photo: File) {
   const body = draft.searchParams.get("body") ?? "";
   const subject = draft.searchParams.get("subject") ?? "";
   const subjectWords = subject.match(/.{1,10}/gu)?.map((word) => `=?UTF-8?B?${encodeText(word)}?=`);
-  const boundary = "magic-memory-crafts-quote";
+  const boundary = "magic-memory-craft-quote";
   const extension = photoExtensions[photo.type];
   const attachment = await readPhoto(photo);
   const message = [
@@ -59,7 +59,7 @@ export async function downloadPhotoDraft(emailUrl: string, photo: File) {
   const url = URL.createObjectURL(new Blob([message], { type: "message/rfc822" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = "magic-memory-crafts-quote.eml";
+  link.download = "magic-memory-craft-quote.eml";
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Image admin | Magic Memory Crafts",
+  title: "Image admin | Magic Memory Craft",
   robots: { index: false, follow: false },
 };
 

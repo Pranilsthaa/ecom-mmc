@@ -4,7 +4,7 @@ export const DEFAULT_LOCALE: Locale = "en";
 
 const en = {
   common: {
-    brandName: "Magic Memory Crafts",
+    brandName: "Magic Memory Craft",
     skipToContent: "Skip to content",
     optional: "Optional",
     loadingPhotos: "Loading photos…",
@@ -16,7 +16,7 @@ const en = {
   },
   nav: {
     ariaLabel: "Main navigation",
-    homeAriaLabel: "Magic Memory Crafts home",
+    homeAriaLabel: "Magic Memory Craft home",
     keepsakes: "Keepsakes",
     gallery: "Gallery",
     howItWorks: "How it works",
@@ -28,7 +28,7 @@ const en = {
   hero: {
     titleStart: "Keep the",
     titleHighlight: "good things.",
-    subtitle: "Turn your favorite photos and flowers into keepsakes you can hold.",
+    subtitle: "Custom resin photo frames and flower preservation for wedding garlands, varmala and maala in Butwal and Bhairahawa, Nepal.",
     primaryCta: "Start a keepsake",
     secondaryCta: "See the pieces",
     stackAriaLabel: "Featured keepsakes",
@@ -61,7 +61,7 @@ const en = {
   },
   keepsakeCollection: {
     heading: "Find your keepsake",
-    subtitle: "Explore examples, then choose what you’d like to make.",
+    subtitle: "Preserve wedding flowers, garlands, varmala or maala in resin, or turn a favourite photo into a frame.",
     preservedFlowersTitle: "Preserved flowers",
     preservedFlowersAlt: "Round keepsakes with red, white, and purple flowers preserved in resin",
     preservedFlowersLink: "Choose a flower keepsake",
@@ -127,7 +127,7 @@ const en = {
       },
       {
         title: "Flowers from your wedding day",
-        description: "Keep a few blooms from the bouquet you carried.",
+        description: "Preserve flowers from your wedding bouquet, garland, varmala or maala in a resin keepsake.",
         image: "/images/f4.webp",
         alt: "Three round resin keepsakes preserving deep red, cream, and magenta wedding flowers with couples’ names and dates",
         objectPosition: "center 52%",
@@ -146,16 +146,16 @@ const en = {
     ],
   },
   footer: {
-    tagline: "Photo frames and flower keepsakes.",
+    tagline: "Resin photo frames and flower preservation.",
     ariaLabel: "Footer",
     keepsakes: "Keepsakes",
     howItWorks: "How it works",
-    emailLink: "Email Magic Memory Crafts",
+    emailLink: "Email Magic Memory Craft",
   },
   orderPage: {
     heading: "Request a keepsake quote",
     subtitle:
-      "Choose a keepsake and add the details you know. We’ll prepare an email you can send for a quote.",
+      "Choose a resin photo frame or flower preservation for a wedding bouquet, garland, varmala or maala. Add your details to request a quote in Butwal or Bhairahawa.",
   },
   orderFlow: {
     groupAriaLabel: "Keepsake type",
@@ -194,7 +194,7 @@ const en = {
     prepareError: "Couldn’t prepare the email draft. Please try again.",
     notifications: "Quote notifications",
     prepareQuoteEmail: "Prepare quote email",
-    emailNote: "The request goes to Magic Memory Crafts when you send it from your email app.",
+    emailNote: "The request goes to Magic Memory Craft when you send it from your email app.",
   },
   frameForm: {
     serviceLabel: "Photo Frame",
@@ -284,7 +284,7 @@ const en = {
       },
     },
     subjectPrefix: "Quote request",
-    greeting: "Hi Magic Memory Crafts,",
+    greeting: "Hi Magic Memory Craft,",
     intro: (serviceLabel: string) => `I’d like a quote for this keepsake: ${serviceLabel}.`,
     closing: "Please let me know the price, timing, and what you need from me. Thank you!",
   },
@@ -294,7 +294,7 @@ export type Translations = typeof en;
 
 const ne: Translations = {
   common: {
-    brandName: "Magic Memory Crafts",
+    brandName: "Magic Memory Craft",
     skipToContent: "मुख्य सामग्रीमा जानुहोस्",
     optional: "ऐच्छिक",
     loadingPhotos: "तस्बिरहरू लोड हुँदैछन्…",
@@ -306,7 +306,7 @@ const ne: Translations = {
   },
   nav: {
     ariaLabel: "मुख्य नेभिगेसन",
-    homeAriaLabel: "Magic Memory Crafts गृहपृष्ठ",
+    homeAriaLabel: "Magic Memory Craft गृहपृष्ठ",
     keepsakes: "सम्झनाका वस्तुहरू",
     gallery: "तस्बिर ग्यालरी",
     howItWorks: "यो कसरी बन्छ",
@@ -318,7 +318,7 @@ const ne: Translations = {
   hero: {
     titleStart: "राम्रा पलहरू",
     titleHighlight: "सँधै साँचेर राख्नुहोस्।",
-    subtitle: "आफ्ना मनपर्ने तस्बिर र फूलहरूलाई हातमा लिन मिल्ने सुन्दर सम्झनामा बदल्नुहोस्।",
+    subtitle: "बुटवल र भैरहवामा रेजिन फोटो फ्रेम र फूल संरक्षण। विवाहको माला, वरमाला वा फूलको गुच्छालाई सम्झनाका रूपमा साँच्नुहोस्।",
     primaryCta: "सम्झना बनाउनुहोस्",
     secondaryCta: "नमुनाहरू हेर्नुहोस्",
     stackAriaLabel: "विशेष सम्झनाका नमुनाहरू",
@@ -351,7 +351,7 @@ const ne: Translations = {
   },
   keepsakeCollection: {
     heading: "आफ्नो सम्झना छान्नुहोस्",
-    subtitle: "नमुनाहरू हेर्नुहोस् र आफूलाई के बनाउन मन छ छान्नुहोस्।",
+    subtitle: "विवाहको माला, वरमाला वा फूलको गुच्छालाई रेजिनमा सुरक्षित राख्नुहोस्, वा मनपर्ने तस्बिरलाई फ्रेम गर्नुहोस्।",
     preservedFlowersTitle: "सुरक्षित फूलहरू",
     preservedFlowersAlt: "रातो, सेतो र बैजनी फूलहरू रेजिनमा सुरक्षित गरिएका गोलाकार सम्झनाका वस्तुहरू",
     preservedFlowersLink: "फूलको सम्झना छान्नुहोस्",
@@ -417,7 +417,7 @@ const ne: Translations = {
       },
       {
         title: "तपाईंको विवाहको दिनका फूलहरू",
-        description: "विवाहमा बोकेको फूलको गुच्छाबाट केही थुँगा सँधैका लागि सुरक्षित राख्नुहोस्।",
+        description: "विवाहको फूलको गुच्छा, माला वा वरमालाका फूललाई रेजिनमा सम्झनाका रूपमा सुरक्षित राख्नुहोस्।",
         image: "/images/f4.webp",
         alt: "दम्पतीको नाम र मितिसहित गाढा रातो, क्रिम र गुलाबी विवाहका फूलहरू सुरक्षित गरिएका तीन गोलाकार रेजिन सम्झनाहरू",
         objectPosition: "center 52%",
@@ -436,16 +436,16 @@ const ne: Translations = {
     ],
   },
   footer: {
-    tagline: "फोटो फ्रेम र फूलका सम्झनाहरू।",
+    tagline: "रेजिन फोटो फ्रेम र फूल संरक्षण।",
     ariaLabel: "फुटर",
     keepsakes: "सम्झनाका वस्तुहरू",
     howItWorks: "यो कसरी बन्छ",
-    emailLink: "Magic Memory Crafts लाई इमेल गर्नुहोस्",
+    emailLink: "Magic Memory Craft लाई इमेल गर्नुहोस्",
   },
   orderPage: {
     heading: "सम्झनाको मूल्य सोध्नुहोस्",
     subtitle:
-      "एउटा सम्झना छान्नुहोस् र थाहा भएका विवरण थप्नुहोस्। मूल्य सोध्न पठाउन मिल्ने इमेल हामी तयार पारिदिनेछौँ।",
+      "रेजिन फोटो फ्रेम वा विवाहको गुच्छा, माला अथवा वरमालाको फूल संरक्षण छान्नुहोस्। बुटवल वा भैरहवामा मूल्य सोध्न आफ्ना विवरण थप्नुहोस्।",
   },
   orderFlow: {
     groupAriaLabel: "सम्झनाको प्रकार",
@@ -484,7 +484,7 @@ const ne: Translations = {
     prepareError: "इमेल ड्राफ्ट तयार गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।",
     notifications: "मूल्य अनुरोधका सूचनाहरू",
     prepareQuoteEmail: "मूल्य अनुरोध इमेल तयार पार्नुहोस्",
-    emailNote: "आफ्नो इमेल एपबाट पठाएपछि यो अनुरोध Magic Memory Crafts मा पुग्छ।",
+    emailNote: "आफ्नो इमेल एपबाट पठाएपछि यो अनुरोध Magic Memory Craft मा पुग्छ।",
   },
   frameForm: {
     serviceLabel: "फोटो फ्रेम",
@@ -574,7 +574,7 @@ const ne: Translations = {
       },
     },
     subjectPrefix: "मूल्य अनुरोध",
-    greeting: "नमस्ते Magic Memory Crafts,",
+    greeting: "नमस्ते Magic Memory Craft,",
     intro: (serviceLabel: string) => `म यो सम्झनाको लागि मूल्य जान्न चाहन्छु: ${serviceLabel}।`,
     closing: "कृपया मूल्य, लाग्ने समय र मैले के पठाउनुपर्छ जानकारी दिनुहोला। धन्यवाद!",
   },

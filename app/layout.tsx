@@ -2,6 +2,7 @@ import Footer from "@/components/layout/footer";
 import Navbar from "@/components/layout/navbar";
 import SkipLink from "@/components/layout/skip-link";
 import MotionProvider from "@/components/providers/motion-provider";
+import { isPreview, siteDescription, siteName, siteUrl } from "@/lib/site-seo";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Mukta, Noto_Serif_Devanagari } from "next/font/google";
 import "./globals.css";
@@ -29,9 +30,10 @@ const nepaliSerif = Noto_Serif_Devanagari({
 });
 
 export const metadata: Metadata = {
-  title: "Magic Memory Crafts | Handcrafted Frames for Your Favorite Memories",
-  description:
-    "Preserve your favorite photos in handcrafted wood frames. Explore Magic Memory Crafts, our process, and the stories behind every keepsake.",
+  metadataBase: siteUrl,
+  title: siteName,
+  description: siteDescription,
+  robots: isPreview ? { index: false, follow: false } : undefined,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
