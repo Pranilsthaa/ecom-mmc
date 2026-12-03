@@ -1,5 +1,5 @@
-import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { cmsDatabase } from "./database";
 import { isPasswordHash } from "./password";
 
@@ -11,7 +11,12 @@ const maxAttempts = 12;
 export function authSettings() {
   const passwordHash = process.env.ADMIN_PASSWORD_HASH;
   const secret = process.env.ADMIN_SESSION_SECRET;
-  if (!isPasswordHash(passwordHash) || !secret || secret.length < 32 || !process.env.DATABASE_URL) {
+  if (
+    !isPasswordHash(passwordHash) ||
+    !secret ||
+    secret.length < 32 ||
+    !process.env.MMC_DATABASE_URL
+  ) {
     return null;
   }
   return { passwordHash, secret };
@@ -25,7 +30,10 @@ export const sessionCookieOptions = {
   maxAge: sessionAge,
 };
 
-function signature(payload: string, settings: NonNullable<ReturnType<typeof authSettings>>) {
+function signature(
+  payload: string,
+  settings: NonNullable<ReturnType<typeof authSettings>>,
+) {
   return createHmac("sha256", settings.secret)
     .update(settings.passwordHash)
     .update(".")
@@ -33,7 +41,9 @@ function signature(payload: string, settings: NonNullable<ReturnType<typeof auth
     .digest("hex");
 }
 
-export function createAdminSession(settings: NonNullable<ReturnType<typeof authSettings>>) {
+export function createAdminSession(
+  settings: NonNullable<ReturnType<typeof authSettings>>,
+) {
   const expiresAt = Math.floor(Date.now() / 1000) + sessionAge;
   const payload = `${expiresAt}.${randomBytes(16).toString("hex")}`;
   return `${payload}.${signature(payload, settings)}`;
@@ -42,7 +52,11 @@ export function createAdminSession(settings: NonNullable<ReturnType<typeof authS
 export async function hasAdminSession() {
   const session = (await cookies()).get(SESSION_COOKIE)?.value;
   const settings = authSettings();
-  if (!settings || !session || !/^\d{1,12}\.[a-f0-9]{32}\.[a-f0-9]{64}$/.test(session)) {
+  if (
+    !settings ||
+    !session ||
+    !/^\d{1,12}\.[a-f0-9]{32}\.[a-f0-9]{64}$/.test(session)
+  ) {
     return false;
   }
 
@@ -63,10 +77,11 @@ export function isSameOrigin(request: Request) {
   if (origin === new URL(request.url).origin) return true;
   // Next's request URL can use an internal host when it is behind a proxy.
   const host = request.headers.get("host");
-  return Boolean(host && (
-    origin === `https://${host}` ||
-    (process.env.NODE_ENV !== "production" && origin === `http://${host}`)
-  ));
+  return Boolean(
+    host &&
+    (origin === `https://${host}` ||
+      (process.env.NODE_ENV !== "production" && origin === `http://${host}`)),
+  );
 }
 
 export async function reserveLoginAttempt() {

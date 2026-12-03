@@ -54,7 +54,7 @@ The quote builder prepares an email draft addressed to the existing Magic Memory
 
 ## Homepage image admin
 
-Open `/admin` to sign in and manage the hero photo stack, Keepsake collection strip, and the homepage Gallery. The Gallery shows the first five photos in a bento layout and lets visitors expand the rest. The starter images are imported into the library in their original order. Blob stores newly uploaded public images, and PostgreSQL stores their placement, publishing state, captions, and alt text.
+Open `/admin` to sign in and manage the hero photo stack, Keepsake collection strip, and the homepage Gallery. The Gallery shows the first five photos in a bento layout and links to the full lightbox gallery at `/gallery`. The starter images are imported into the library in their original order. Blob stores newly uploaded public images, and PostgreSQL stores their placement, publishing state, captions, and alt text.
 
 1. Create a public Vercel Blob store and a PostgreSQL database. Use separate storage and database credentials for production and previews.
 2. Set these variables in Vercel for the target environment and in `.env.local` for local development.
@@ -79,3 +79,8 @@ Open `/admin` to sign in and manage the hero photo stack, Keepsake collection st
 4. Deploy or restart the app, then sign in at `/admin`. Use an HTTPS deployment to verify production cookies.
 
 The storefront uses the bundled photos when `DATABASE_URL` is unset. Sign-in requires the database and both admin secrets. Sessions last eight hours. Updating either admin secret and redeploying invalidates existing sessions. After twelve sign-in attempts in a five-minute window, further attempts are throttled until the next window.
+
+
+## Gallery lightbox license
+
+The gallery uses lightGallery with its thumbnail and zoom plugins. Set `LIGHTGALLERY_LICENSE_KEY` to your commercial key for the deployed storefront. Local evaluation uses lightGallery’s documented temporary key when the variable is unset, which logs a license warning. [lightGallery licensing](https://www.lightgalleryjs.com/docs/license/)

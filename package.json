@@ -12,7 +12,9 @@
     "cms:hash-password": "bun scripts/hash-admin-password.ts"
   },
   "dependencies": {
+    "@lightgallery/react": "^3.0.0",
     "@vercel/blob": "^2.9.0",
+    "lightgallery": "^3.0.0",
     "lucide-react": "^1.69.0",
     "motion": "^14.9.1",
     "next": "16.4.5",

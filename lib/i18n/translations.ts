@@ -88,7 +88,7 @@ const en = {
   photoGallery: {
     heading: "Gallery",
     viewAll: "View all photos",
-    viewFewer: "Show fewer photos",
+    backHome: "Back to homepage gallery",
     empty: "New photos will appear here.",
   },
   howItWorks: {
@@ -377,7 +377,7 @@ const ne: Translations = {
   photoGallery: {
     heading: "तस्बिर ग्यालरी",
     viewAll: "सबै तस्बिर हेर्नुहोस्",
-    viewFewer: "कम तस्बिर देखाउनुहोस्",
+    backHome: "गृहपृष्ठको ग्यालरीमा फर्कनुहोस्",
     empty: "नयाँ तस्बिरहरू यहाँ देखिनेछन्।",
   },
   howItWorks: {

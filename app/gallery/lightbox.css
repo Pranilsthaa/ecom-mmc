@@ -1,0 +1,83 @@
+.shop-gallery-lightbox .lg-outer .lg-thumb-outer {
+  background: var(--shop-hero);
+  border-top: 1px solid rgb(248 217 180 / 22%);
+}
+
+/* lightGallery and the global reduced-motion rule both zero these out; keep the strip animation. */
+.shop-gallery-lightbox .lg-outer .lg-thumb-outer:not(.lg-dragging):not(.lg-rebuilding-thumbnails) .lg-thumb {
+  transition-duration: 400ms !important;
+}
+
+.shop-gallery-lightbox .lg-outer .lg-thumb-item {
+  transition-duration: 220ms, 180ms, 180ms !important;
+}
+
+.shop-gallery-lightbox .lg-outer .lg-thumb {
+  padding-block: .65rem;
+}
+
+.shop-gallery-lightbox .lg-outer .lg-thumb-item {
+  border: 2px solid transparent;
+  border-radius: .5rem;
+  opacity: .72;
+  transform: scale(.92);
+  transition: transform 220ms ease-out, opacity 180ms ease-out, border-color 180ms ease-out;
+}
+
+.shop-gallery-lightbox .lg-outer .lg-thumb-item.active {
+  border-color: var(--shop-champagne);
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (hover: hover) {
+  .shop-gallery-lightbox .lg-outer .lg-thumb-item:hover {
+    opacity: 1;
+  }
+}
+
+.shop-gallery-frame {
+  padding: 7px;
+  overflow: clip;
+  border: 1px solid #323b45;
+  border-radius: 1rem;
+  background: #171b1f;
+}
+
+.shop-gallery-frame .lg-justified {
+  min-height: 10rem;
+  border-radius: .65rem;
+}
+
+.shop-gallery-frame .lg-justified-item {
+  background: #252a30;
+  outline-offset: -3px;
+}
+
+/* Hover/focus spotlight: dim every tile except the one being pointed at. */
+.shop-gallery-frame .lg-justified-item {
+  transition: filter 300ms ease, opacity 300ms ease !important;
+}
+
+.shop-gallery-frame .lg-justified-item img {
+  transition: opacity .35s ease, transform 400ms ease !important;
+}
+
+@media (hover: hover) {
+  .shop-gallery-frame .lg-justified:hover .lg-justified-item:not(:hover) {
+    filter: brightness(.45) saturate(.7);
+  }
+
+  .shop-gallery-frame .lg-justified-item:hover img {
+    transform: scale(1.05);
+  }
+}
+
+.shop-gallery-frame .lg-justified:has(.lg-justified-item:focus-visible) .lg-justified-item:not(:focus-visible) {
+  filter: brightness(.45) saturate(.7);
+}
+
+.shop-gallery-frame .lg-justified-item:focus-visible {
+  z-index: 1;
+  outline-color: var(--shop-focus-on-dark);
+}

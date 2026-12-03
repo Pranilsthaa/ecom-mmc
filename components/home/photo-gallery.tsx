@@ -3,8 +3,9 @@
 import { useLanguage } from "@/components/i18n/use-language";
 import { GALLERY_PREVIEW_COUNT, type SiteImage } from "@/lib/cms/image-types";
 import type { Locale } from "@/lib/i18n/translations";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import Link from "next/link";
 
 function GalleryPhoto({ photo, sizes, locale }: { photo: SiteImage; sizes: string; locale: Locale }) {
   const caption = photo[`caption_${locale}`] || photo.caption_en;
@@ -19,14 +20,18 @@ function GalleryPhoto({ photo, sizes, locale }: { photo: SiteImage; sizes: strin
 
 export default function PhotoGallery({ images }: { images: SiteImage[] }) {
   const { locale, t } = useLanguage();
-  const [expanded, setExpanded] = useState(false);
   const preview = images.slice(0, GALLERY_PREVIEW_COUNT);
-  const hasMore = images.length > preview.length;
 
   return (
     <section id="gallery" aria-labelledby="photo-gallery-title" className="shop-wrap shop-section scroll-mt-24">
-      <div className="shop-section-head">
+      <div className="shop-section-head flex flex-wrap items-end justify-between gap-4">
         <h2 id="photo-gallery-title">{t.photoGallery.heading}</h2>
+        {preview.length > 0 && (
+          <Link href="/gallery" className="shop-button gap-2">
+            {t.photoGallery.viewAll}
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        )}
       </div>
 
       {preview.length ? (
@@ -44,28 +49,6 @@ export default function PhotoGallery({ images }: { images: SiteImage[] }) {
         <p className="text-muted">{t.photoGallery.empty}</p>
       )}
 
-      {hasMore && (
-        <>
-          <button
-            type="button"
-            className="shop-text-link mt-4"
-            aria-expanded={expanded}
-            aria-controls="more-gallery-photos"
-            onClick={() => setExpanded(!expanded)}
-          >
-            {expanded ? t.photoGallery.viewFewer : t.photoGallery.viewAll}
-          </button>
-          <div id="more-gallery-photos" hidden={!expanded}>
-            {expanded && (
-              <div className="shop-gallery-more">
-                {images.slice(GALLERY_PREVIEW_COUNT).map((photo) => (
-                  <GalleryPhoto key={photo.id} photo={photo} locale={locale} sizes="(min-width: 1280px) 395px, (min-width: 768px) 33vw, 50vw" />
-                ))}
-              </div>
-            )}
-          </div>
-        </>
-      )}
     </section>
   );
 }

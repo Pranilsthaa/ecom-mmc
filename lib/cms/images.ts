@@ -10,7 +10,7 @@ export async function getStorefrontImages() {
   cacheLife("minutes");
   cacheTag(imageCacheTag);
 
-  if (!process.env.DATABASE_URL) return seedImages;
+  if (!process.env.MMC_DATABASE_URL) return seedImages;
 
   const rows = await cmsDatabase()<SiteImage[]>`
     SELECT id, placement, src, alt_en, alt_ne, caption_en, caption_ne

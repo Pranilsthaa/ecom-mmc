@@ -13,13 +13,14 @@ const nextConfig: NextConfig = {
       ? [
           {
             protocol: "https",
-            hostname: "pl2hlbda9l4ekqs5.public.blob.vercel-storage.com",
+            hostname: blobHost,
             pathname: "/cms/**",
             search: "",
           },
         ]
       : [],
   },
+  outputFileTracingIncludes: { "/gallery": ["./public/images/**/*"] },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

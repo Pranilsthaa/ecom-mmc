@@ -2,7 +2,7 @@ import { cmsDatabase } from "@/lib/cms/database";
 import { seedImages } from "@/lib/cms/seed-images";
 
 // Use the direct connection when one is available for the environment.
-const sql = cmsDatabase(process.env.DATABASE_URL_UNPOOLED);
+const sql = cmsDatabase(process.env.MMC_DATABASE_URL_UNPOOLED);
 
 try {
   await sql.begin(async (tx) => {
