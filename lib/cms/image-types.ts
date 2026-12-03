@@ -20,6 +20,13 @@ export type SiteImage = {
 
 export type AdminImage = SiteImage & { cleanupPending: boolean };
 
+export type AdminImagePage = {
+  images: AdminImage[];
+  nextCursor: string | null;
+};
+
+export type AdminImagePages = Record<Placement, AdminImagePage>;
+
 export const MAX_IMAGE_BYTES = 4_000_000;
 export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 

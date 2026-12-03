@@ -6,7 +6,7 @@ import {
   MAX_IMAGE_BYTES,
   type AdminImage,
 } from "@/lib/cms/image-types";
-import { getAdminImages, imageCacheTag } from "@/lib/cms/images";
+import { getAdminImagesPage, imageCacheTag } from "@/lib/cms/images";
 import { del, put } from "@vercel/blob";
 import { revalidateTag } from "next/cache";
 import { randomUUID } from "node:crypto";
@@ -16,8 +16,16 @@ export async function GET(request: Request) {
   const failure = await checkAdminRequest(request);
   if (failure) return failure;
 
+  const { searchParams } = new URL(request.url);
+  const placement = searchParams.get("placement") ?? "photo-gallery";
+  const before = searchParams.get("before");
+  if (!isPlacement(placement)) return adminJson({ error: "Choose a valid image section." }, 400);
+  if (before !== null && (!/^[1-9]\d{0,18}$/.test(before) || BigInt(before) > BigInt("9223372036854775807"))) {
+    return adminJson({ error: "Invalid image page." }, 400);
+  }
+
   try {
-    return adminJson({ images: await getAdminImages() });
+    return adminJson(await getAdminImagesPage(placement, before));
   } catch {
     return adminJson({ error: "Couldn’t load the image library." }, 503);
   }
@@ -49,7 +57,12 @@ export async function POST(request: Request) {
   if (!data) return adminJson({ error: "Choose an image to upload." }, 400);
 
   const placement = data.get("placement");
-  const file = data.get("image");
+  const [file, ...extraFiles] = data.getAll("image");
+  if (extraFiles.length) return adminJson({ error: "Send one photo per upload request." }, 400);
+  const uploadId = data.get("uploadId");
+  if (uploadId !== null && (typeof uploadId !== "string" || !/^[a-f0-9]{32}$/.test(uploadId))) {
+    return adminJson({ error: "Invalid upload ID." }, 400);
+  }
   const altEn = readText(data, "alt_en");
   const altNe = readText(data, "alt_ne");
   const captionEn = readText(data, "caption_en");
@@ -102,14 +115,33 @@ export async function POST(request: Request) {
   }
 
   const sql = cmsDatabase();
-  const id = randomUUID();
+  const id = uploadId ?? randomUUID();
   const pathname = `cms/${placement}/${id}.webp`;
 
+  let ownsUpload = false;
   try {
-    await sql`
+    const [queued] = await sql`
       INSERT INTO site_images (id, placement, src, alt_en, alt_ne, caption_en, caption_ne, blob_path)
       VALUES (${id}, ${placement}, '', ${altEn}, ${altNe}, ${captionEn}, ${captionNe}, ${pathname})
+      ON CONFLICT (id) DO UPDATE SET
+        placement = EXCLUDED.placement, alt_en = EXCLUDED.alt_en, alt_ne = EXCLUDED.alt_ne,
+        caption_en = EXCLUDED.caption_en, caption_ne = EXCLUDED.caption_ne,
+        blob_path = EXCLUDED.blob_path, removed_at = NULL, created_at = now()
+      WHERE site_images.published_at IS NULL AND site_images.removed_at IS NOT NULL
+        AND site_images.blob_path IS NULL
+      RETURNING id
     `;
+    if (!queued) {
+      const [existing] = await sql<AdminImage[]>`
+        SELECT id, placement, src, alt_en, alt_ne, caption_en, caption_ne, false AS "cleanupPending"
+        FROM site_images
+        WHERE id = ${id} AND published_at IS NOT NULL AND removed_at IS NULL
+      `;
+      return existing
+        ? adminJson({ image: existing })
+        : adminJson({ error: "This upload already exists. Check the image library before retrying." }, 409);
+    }
+    ownsUpload = true;
     const blob = await put(pathname, image, {
       access: "public",
       token,
@@ -128,18 +160,20 @@ export async function POST(request: Request) {
     revalidateTag(imageCacheTag, { expire: 0 });
     return adminJson({ image: published }, 201);
   } catch {
-    try {
-      const [pending] = await sql`
-        UPDATE site_images SET removed_at = now()
-        WHERE id = ${id} AND published_at IS NULL
-        RETURNING id
-      `;
-      if (pending) {
-        await del(pathname, { token });
-        await sql`UPDATE site_images SET blob_path = NULL WHERE id = ${id}`;
+    if (ownsUpload) {
+      try {
+        const [pending] = await sql`
+          UPDATE site_images SET removed_at = now()
+          WHERE id = ${id} AND published_at IS NULL
+          RETURNING id
+        `;
+        if (pending) {
+          await del(pathname, { token });
+          await sql`UPDATE site_images SET blob_path = NULL WHERE id = ${id}`;
+        }
+      } catch {
+        console.error("Could not clean up an incomplete CMS upload.");
       }
-    } catch {
-      console.error("Could not clean up an incomplete CMS upload.");
     }
     console.error("Could not publish a CMS image.");
     return adminJson(

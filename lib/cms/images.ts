@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { cmsDatabase } from "./database";
-import type { AdminImage, SiteImage } from "./image-types";
+import type { AdminImage, AdminImagePage, Placement, SiteImage } from "./image-types";
 import { seedImages } from "./seed-images";
 
 export const imageCacheTag = "storefront-images";
@@ -20,14 +20,27 @@ export async function getStorefrontImages() {
   return [...rows];
 }
 
-export async function getAdminImages() {
-  return cmsDatabase()<AdminImage[]>`
+const adminImagePageSize = 12;
+
+export async function getAdminImagesPage(placement: Placement, before: string | null = null): Promise<AdminImagePage> {
+  const rows = await cmsDatabase()<(AdminImage & { cursor: string })[]>`
     SELECT id, placement, src, alt_en, alt_ne, caption_en, caption_ne,
-           (removed_at IS NOT NULL OR published_at IS NULL) AS "cleanupPending"
+           (removed_at IS NOT NULL OR published_at IS NULL) AS "cleanupPending",
+           display_order::text AS cursor
     FROM site_images
-    WHERE (published_at IS NOT NULL AND removed_at IS NULL)
-       OR (blob_path IS NOT NULL AND removed_at IS NOT NULL)
-       OR (blob_path IS NOT NULL AND published_at IS NULL AND created_at < now() - INTERVAL '10 minutes')
-    ORDER BY display_order
+    WHERE placement = ${placement}
+      AND (${before}::bigint IS NULL OR display_order < ${before}::bigint)
+      AND (
+        (published_at IS NOT NULL AND removed_at IS NULL)
+        OR (blob_path IS NOT NULL AND removed_at IS NOT NULL)
+        OR (blob_path IS NOT NULL AND published_at IS NULL AND created_at < now() - INTERVAL '10 minutes')
+      )
+    ORDER BY display_order DESC
+    LIMIT ${adminImagePageSize + 1}
   `;
+  const page = rows.slice(0, adminImagePageSize);
+  return {
+    images: page,
+    nextCursor: rows.length > adminImagePageSize ? page[page.length - 1].cursor : null,
+  };
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { GALLERY_PREVIEW_COUNT, imagePlacements, type AdminImage } from "@/lib/cms/image-types";
+import { GALLERY_PREVIEW_COUNT, imagePlacements, type AdminImage, type AdminImagePage, type AdminImagePages, type Placement } from "@/lib/cms/image-types";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -8,12 +8,13 @@ import { toast, Toaster } from "sonner";
 import UploadImage from "./upload-image";
 
 export default function ImageLibrary({
-  initialImages,
+  initialPages,
 }: {
-  initialImages: AdminImage[];
+  initialPages: AdminImagePages;
 }) {
   const router = useRouter();
-  const [images, setImages] = useState(initialImages);
+  const [pages, setPages] = useState(initialPages);
+  const [loading, setLoading] = useState<Placement | null>(null);
   const [confirming, setConfirming] = useState<string | null>(null);
   const [removing, setRemoving] = useState<string | null>(null);
   const [signingOut, setSigningOut] = useState(false);
@@ -35,6 +36,42 @@ export default function ImageLibrary({
     }
   }
 
+  function publish(image: AdminImage) {
+    setPages((current) => {
+      const page = current[image.placement];
+      if (page.images.some(({ id }) => id === image.id)) return current;
+      return { ...current, [image.placement]: { ...page, images: [image, ...page.images] } };
+    });
+  }
+
+  async function loadMore(placement: Placement) {
+    const before = pages[placement].nextCursor;
+    if (!before || loading || removing) return;
+
+    setLoading(placement);
+    try {
+      const query = new URLSearchParams({ placement, before });
+      const response = await fetch(`/api/admin/images?${query}`);
+      if (response.status === 401) return openSignIn();
+      if (!response.ok) throw new Error();
+      const page: AdminImagePage = await response.json();
+      setPages((current) => {
+        const seenIds = new Set(current[placement].images.map(({ id }) => id));
+        return {
+          ...current,
+          [placement]: {
+            images: [...current[placement].images, ...page.images.filter(({ id }) => !seenIds.has(id))],
+            nextCursor: page.nextCursor,
+          },
+        };
+      });
+    } catch {
+      toast.error("Couldn’t load more photos. Try again.");
+    } finally {
+      setLoading(null);
+    }
+  }
+
   async function remove(image: AdminImage) {
     setRemoving(image.id);
     try {
@@ -45,13 +82,13 @@ export default function ImageLibrary({
       if (response.status === 401) return openSignIn();
       const result = await response.json();
       if (!response.ok) throw new Error(result.error);
-      setImages((current) =>
-        result.cleanupPending
-          ? current.map((item) =>
-              item.id === image.id ? { ...item, cleanupPending: true } : item,
-            )
-          : current.filter((item) => item.id !== image.id),
-      );
+      setPages((current) => {
+        const page = current[image.placement];
+        const images = result.cleanupPending
+          ? page.images.map((item) => item.id === image.id ? { ...item, cleanupPending: true } : item)
+          : page.images.filter((item) => item.id !== image.id);
+        return { ...current, [image.placement]: { ...page, images } };
+      });
       setConfirming(null);
 
       if (result.cleanupPending) {
@@ -75,7 +112,7 @@ export default function ImageLibrary({
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
       <Toaster
         position="bottom-center"
         containerAriaLabel="Image library notifications"
@@ -102,17 +139,15 @@ export default function ImageLibrary({
         </button>
       </header>
 
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(18rem,22rem)_1fr]">
+      <div className="grid items-start gap-8 lg:grid-cols-[19rem_minmax(0,1fr)]">
         <UploadImage
-          onPublish={(image) => setImages((current) => [...current, image])}
+          onPublish={publish}
           onUnauthorized={openSignIn}
         />
 
         <div className="min-w-0 space-y-8">
           {imagePlacements.map(({ value: placement, label }) => {
-            const group = images.filter(
-              (image) => image.placement === placement,
-            );
+            const { images: group, nextCursor } = pages[placement];
             return (
               <section key={placement} aria-labelledby={`admin-${placement}`}>
                 <h2
@@ -123,23 +158,23 @@ export default function ImageLibrary({
                 </h2>
                 {placement === "photo-gallery" && (
                   <p className="mb-3 text-sm text-muted">
-                    The first {GALLERY_PREVIEW_COUNT} photos appear in the landing page preview.
+                    The landing page previews the {GALLERY_PREVIEW_COUNT} earliest photos in this section.
                   </p>
                 )}
                 {group.length ? (
-                  <ul className="grid gap-3 sm:grid-cols-2">
+                  <ul className="grid grid-cols-3 items-start gap-2 sm:grid-cols-4 xl:grid-cols-6">
                     {group.map((image) => (
                       <li
                         key={image.id}
-                        className="overflow-hidden rounded-xl border border-border bg-surface"
+                        className="min-w-0 overflow-hidden rounded-lg border border-border bg-surface"
                       >
                         {image.src ? (
-                          <div className="relative aspect-[3/2] bg-background">
+                          <div className="relative aspect-[4/3] bg-background">
                             <Image
                               src={image.src}
                               alt={image.alt_en}
                               fill
-                              sizes="(min-width: 1024px) 360px, (min-width: 640px) 48vw, 90vw"
+                              sizes="(min-width: 1280px) 148px, (min-width: 1024px) 18vw, (min-width: 640px) 24vw, 30vw"
                               className="object-cover"
                             />
                           </div>
@@ -148,8 +183,8 @@ export default function ImageLibrary({
                             Upload incomplete.
                           </p>
                         )}
-                        <div className="p-3">
-                          <p className="break-words text-sm font-semibold">
+                        <div className="px-2 pt-2">
+                          <p className="line-clamp-2 break-words text-xs font-semibold" title={image.caption_en || image.alt_en}>
                             {image.caption_en || image.alt_en}
                           </p>
                           {image.cleanupPending ? (
@@ -159,7 +194,7 @@ export default function ImageLibrary({
                               </p>
                               <button
                                 type="button"
-                                disabled={removing !== null}
+                                disabled={removing !== null || loading !== null}
                                 className="shop-text-link text-sm"
                                 onClick={() => remove(image)}
                               >
@@ -174,7 +209,7 @@ export default function ImageLibrary({
                               <div className="flex flex-wrap gap-x-4">
                                 <button
                                   type="button"
-                                  disabled={removing !== null}
+                                  disabled={removing !== null || loading !== null}
                                   className="min-h-11 font-semibold text-rose-700 underline dark:text-rose-300"
                                   onClick={() => remove(image)}
                                 >
@@ -184,7 +219,7 @@ export default function ImageLibrary({
                                 </button>
                                 <button
                                   type="button"
-                                  disabled={removing !== null}
+                                  disabled={removing !== null || loading !== null}
                                   className="shop-text-link"
                                   onClick={() => setConfirming(null)}
                                 >
@@ -195,7 +230,7 @@ export default function ImageLibrary({
                           ) : (
                             <button
                               type="button"
-                              disabled={removing !== null}
+                              disabled={removing !== null || loading !== null}
                               className="shop-text-link text-sm"
                               onClick={() => setConfirming(image.id)}
                             >
@@ -208,10 +243,22 @@ export default function ImageLibrary({
                   </ul>
                 ) : (
                   <p className="rounded-xl border border-border p-4 text-sm text-muted">
-                    {placement === "hero"
-                      ? "The homepage is showing the default hero photo."
-                      : "Add a photo to show it in this section."}
+                    {nextCursor
+                      ? "Load more to see the remaining photos."
+                      : placement === "hero"
+                        ? "The homepage is showing the default hero photo."
+                        : "Add a photo to show it in this section."}
                   </p>
+                )}
+                {nextCursor && (
+                  <button
+                    type="button"
+                    className="shop-text-link mt-2 text-sm font-semibold"
+                    disabled={loading !== null || removing !== null}
+                    onClick={() => loadMore(placement)}
+                  >
+                    {loading === placement ? "Loading…" : "Load more photos"}
+                  </button>
                 )}
               </section>
             );
