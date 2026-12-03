@@ -4,7 +4,12 @@ import SkipLink from "@/components/layout/skip-link";
 import MotionProvider from "@/components/providers/motion-provider";
 import { isPreview, siteDescription, siteName, siteUrl } from "@/lib/site-seo";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Mukta, Noto_Serif_Devanagari } from "next/font/google";
+import {
+  Geist,
+  Geist_Mono,
+  Mukta,
+  Noto_Serif_Devanagari,
+} from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -34,6 +39,9 @@ export const metadata: Metadata = {
   title: siteName,
   description: siteDescription,
   robots: isPreview ? { index: false, follow: false } : undefined,
+  verification: {
+    google: "5Zbo3FX2xSogoEuPXUS-msPtnEJmQLcs8de22BTFgFk",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
