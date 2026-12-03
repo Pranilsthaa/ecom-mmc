@@ -2,7 +2,10 @@ import Features from "@/components/home/features";
 import Gallery from "@/components/home/gallery";
 import Hero from "@/components/home/hero";
 import HowItWorks from "@/components/home/how-it-works";
+import type { SiteImage } from "@/lib/cms/image-types";
+import { getStorefrontImages } from "@/lib/cms/images";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 const title = "Magic Memory Crafts | Photo Frames & Flower Keepsakes";
 const description =
@@ -31,6 +34,23 @@ const organizationJsonLd = {
   description,
 };
 
+function HomepagePhotos({ images }: { images: SiteImage[] }) {
+  return (
+    <>
+      <Hero images={images.filter((image) => image.placement === "hero")} />
+      <Gallery images={images.filter((image) => image.placement === "gallery")} />
+    </>
+  );
+}
+
+async function PublishedHomepagePhotos() {
+  const images = await getStorefrontImages().catch(() => {
+    console.error("Could not load the published homepage photos.");
+    return [];
+  });
+  return <HomepagePhotos images={images} />;
+}
+
 export default function Home() {
   return (
     <>
@@ -42,8 +62,9 @@ export default function Home() {
         }}
       />
       <main id="main-content" tabIndex={-1} className="outline-none">
-        <Hero />
-        <Gallery />
+        <Suspense fallback={<HomepagePhotos images={[]} />}>
+          <PublishedHomepagePhotos />
+        </Suspense>
         <HowItWorks />
         <Features />
       </main>

@@ -1,11 +1,12 @@
 "use client";
 
 import { useLanguage } from "@/components/i18n/use-language";
+import type { SiteImage } from "@/lib/cms/image-types";
 import Image from "next/image";
 import Link from "next/link";
 
-export default function Gallery() {
-  const { t } = useLanguage();
+export default function Gallery({ images }: { images: SiteImage[] }) {
+  const { locale, t } = useLanguage();
 
   return (
     <section id="gallery" className="shop-wrap shop-section">
@@ -49,21 +50,27 @@ export default function Gallery() {
         </figure>
       </div>
 
-      <div className="shop-photo-strip">
-        {t.gallery.details.map((piece) => (
-          <figure key={piece.src}>
-            <div className="shop-detail-image">
-              <Image
-                src={piece.src}
-                alt={piece.alt}
-                fill
-                sizes="(min-width: 1280px) 390px, (min-width: 640px) 31vw, 94vw"
-              />
-            </div>
-            <figcaption>{piece.title}</figcaption>
-          </figure>
-        ))}
-      </div>
+      {images.length > 0 && (
+        <div className="shop-photo-strip">
+          {images.map((piece) => (
+            <figure key={piece.id}>
+              <div className="shop-detail-image">
+                <Image
+                  src={piece.src}
+                  alt={piece[`alt_${locale}`]}
+                  fill
+                  sizes="(min-width: 1280px) 390px, (min-width: 640px) 31vw, 94vw"
+                />
+              </div>
+              {(piece[`caption_${locale}`] || piece.caption_en) && (
+                <figcaption>
+                  {piece[`caption_${locale}`] || piece.caption_en}
+                </figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

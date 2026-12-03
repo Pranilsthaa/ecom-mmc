@@ -1,12 +1,11 @@
 "use client";
 
 import { useLanguage } from "@/components/i18n/use-language";
+import type { SiteImage } from "@/lib/cms/image-types";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { motion, type Transition } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-
-const PHOTO_COUNT = 4;
 
 const photoLayers = [
   { x: "-2%", y: "1%", rotate: -4, scale: 1, opacity: 1 },
@@ -30,9 +29,9 @@ const tuckTransition: Transition = {
 
 type Slide = { index: number; outgoing: number | null; direction: number };
 
-function turnPhoto({ index }: Slide, direction: number): Slide {
+function turnPhoto({ index }: Slide, direction: number, count: number): Slide {
   return {
-    index: (index + direction + PHOTO_COUNT) % PHOTO_COUNT,
+    index: (index + direction + count) % count,
     outgoing: index,
     direction,
   };
@@ -55,9 +54,17 @@ function getServerSnapshot() {
   return true;
 }
 
-export default function HeroPhotoStack() {
-  const { t } = useLanguage();
-  const photos = t.hero.photos;
+export default function HeroPhotoStack({ images }: { images: SiteImage[] }) {
+  const { locale, t } = useLanguage();
+  const photos = images.length
+    ? images.map((image) => ({
+        id: image.id,
+        src: image.src,
+        alt: image[`alt_${locale}`],
+        caption: image[`caption_${locale}`] || image.caption_en,
+      }))
+    : [{ ...t.hero.photos[0], id: "fallback" }];
+  const count = photos.length;
   const [{ index: active, outgoing, direction }, setSlide] = useState<Slide>({
     index: 0,
     outgoing: null,
@@ -71,7 +78,7 @@ export default function HeroPhotoStack() {
     prefersReducedMotion,
     getServerSnapshot,
   );
-  const rotationEnabled = playbackOverride ?? !reducedMotion;
+  const rotationEnabled = count > 1 && (playbackOverride ?? !reducedMotion);
   const stackRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -85,7 +92,7 @@ export default function HeroPhotoStack() {
       window.clearInterval(timer);
       if (visible && !document.hidden) {
         timer = window.setInterval(() => {
-          setSlide((slide) => turnPhoto(slide, 1));
+          setSlide((slide) => turnPhoto(slide, 1, count));
         }, PHOTO_INTERVAL);
       }
     }
@@ -102,11 +109,11 @@ export default function HeroPhotoStack() {
       observer.disconnect();
       document.removeEventListener("visibilitychange", syncTimer);
     };
-  }, [rotationEnabled]);
+  }, [rotationEnabled, count]);
 
   function step(direction: number) {
     setPlaybackOverride(false);
-    setSlide((slide) => turnPhoto(slide, direction));
+    setSlide((slide) => turnPhoto(slide, direction, count));
   }
 
   return (
@@ -123,7 +130,7 @@ export default function HeroPhotoStack() {
           const exitX = direction > 0 ? "-48%" : "48%";
           return (
             <motion.div
-              key={photo.src}
+              key={photo.id}
               initial={false}
               animate={
                 isOutgoing
@@ -162,36 +169,40 @@ export default function HeroPhotoStack() {
         <span aria-live={rotationEnabled ? "off" : "polite"}>
           {photos[active].caption}
         </span>
-        <span className="shop-stack-controls">
-          <button
-            type="button"
-            aria-label={t.hero.previousPhoto}
-            onFocus={() => setPlaybackOverride(false)}
-            onClick={() => step(-1)}
-          >
-            <ChevronLeft size={18} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="shop-stack-play"
-            aria-label={rotationEnabled ? t.hero.pauseSlideshow : t.hero.playSlideshow}
-            onClick={() => setPlaybackOverride(!rotationEnabled)}
-          >
-            {rotationEnabled ? (
-              <Pause size={15} aria-hidden="true" />
-            ) : (
-              <Play size={15} aria-hidden="true" />
-            )}
-          </button>
-          <button
-            type="button"
-            aria-label={t.hero.nextPhoto}
-            onFocus={() => setPlaybackOverride(false)}
-            onClick={() => step(1)}
-          >
-            <ChevronRight size={18} aria-hidden="true" />
-          </button>
-        </span>
+        {count > 1 && (
+          <span className="shop-stack-controls">
+            <button
+              type="button"
+              aria-label={t.hero.previousPhoto}
+              onFocus={() => setPlaybackOverride(false)}
+              onClick={() => step(-1)}
+            >
+              <ChevronLeft size={18} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="shop-stack-play"
+              aria-label={
+                rotationEnabled ? t.hero.pauseSlideshow : t.hero.playSlideshow
+              }
+              onClick={() => setPlaybackOverride(!rotationEnabled)}
+            >
+              {rotationEnabled ? (
+                <Pause size={15} aria-hidden="true" />
+              ) : (
+                <Play size={15} aria-hidden="true" />
+              )}
+            </button>
+            <button
+              type="button"
+              aria-label={t.hero.nextPhoto}
+              onFocus={() => setPlaybackOverride(false)}
+              onClick={() => step(1)}
+            >
+              <ChevronRight size={18} aria-hidden="true" />
+            </button>
+          </span>
+        )}
       </figcaption>
     </figure>
   );
