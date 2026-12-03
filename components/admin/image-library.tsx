@@ -1,10 +1,11 @@
 "use client";
 
-import { GALLERY_PREVIEW_COUNT, imagePlacements, type AdminImage, type AdminImagePage, type AdminImagePages, type Placement } from "@/lib/cms/image-types";
+import { ADMIN_IMAGE_PAGE_SIZE, GALLERY_PREVIEW_COUNT, imagePlacements, type AdminImage, type AdminImagePage, type AdminImagePages, type Placement } from "@/lib/cms/image-types";
 import SkeletonImage from "@/components/skeleton-image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast, Toaster } from "sonner";
+import { AdminPhotoSkeletons, adminPhotoGridClass } from "./image-library-skeleton";
 import UploadImage from "./upload-image";
 
 export default function ImageLibrary({
@@ -148,6 +149,7 @@ export default function ImageLibrary({
         <div className="min-w-0 space-y-8">
           {imagePlacements.map(({ value: placement, label }) => {
             const { images: group, nextCursor } = pages[placement];
+            const loadingMore = loading === placement;
             return (
               <section key={placement} aria-labelledby={`admin-${placement}`}>
                 <h2
@@ -161,8 +163,8 @@ export default function ImageLibrary({
                     The landing page previews the {GALLERY_PREVIEW_COUNT} earliest photos in this section.
                   </p>
                 )}
-                {group.length ? (
-                  <ul className="grid grid-cols-3 items-start gap-2 sm:grid-cols-4 xl:grid-cols-6">
+                {group.length || loadingMore ? (
+                  <ul className={adminPhotoGridClass} aria-busy={loadingMore}>
                     {group.map((image) => (
                       <li
                         key={image.id}
@@ -240,6 +242,7 @@ export default function ImageLibrary({
                         </div>
                       </li>
                     ))}
+                    {loadingMore && <AdminPhotoSkeletons count={ADMIN_IMAGE_PAGE_SIZE} />}
                   </ul>
                 ) : (
                   <p className="rounded-xl border border-border p-4 text-sm text-muted">
@@ -257,7 +260,7 @@ export default function ImageLibrary({
                     disabled={loading !== null || removing !== null}
                     onClick={() => loadMore(placement)}
                   >
-                    {loading === placement ? "Loading…" : "Load more photos"}
+                    {loadingMore ? "Loading…" : "Load more photos"}
                   </button>
                 )}
               </section>

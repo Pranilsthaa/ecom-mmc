@@ -35,13 +35,13 @@ const organizationJsonLd = {
   description,
 };
 
-function HomepagePhotos({ images }: { images: SiteImage[] }) {
+function HomepagePhotos({ images }: { images: SiteImage[] | null }) {
   return (
     <>
-      <Hero images={images.filter((image) => image.placement === "hero")} />
-      <KeepsakeCollection images={images.filter((image) => image.placement === "gallery")} />
+      <Hero images={images?.filter((image) => image.placement === "hero") ?? null} />
+      <KeepsakeCollection images={images?.filter((image) => image.placement === "gallery") ?? null} />
       <HowItWorks />
-      <PhotoGallery images={images.filter((image) => image.placement === "photo-gallery")} />
+      <PhotoGallery images={images?.filter((image) => image.placement === "photo-gallery") ?? null} />
     </>
   );
 }
@@ -65,7 +65,7 @@ export default function Home() {
         }}
       />
       <main id="main-content" tabIndex={-1} className="outline-none">
-        <Suspense fallback={<HomepagePhotos images={[]} />}>
+        <Suspense fallback={<HomepagePhotos images={null} />}>
           <PublishedHomepagePhotos />
         </Suspense>
         <Features />

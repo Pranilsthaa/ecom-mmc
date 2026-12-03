@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { cmsDatabase } from "./database";
-import type { AdminImage, AdminImagePage, Placement, SiteImage } from "./image-types";
+import { ADMIN_IMAGE_PAGE_SIZE, type AdminImage, type AdminImagePage, type Placement, type SiteImage } from "./image-types";
 import { seedImages } from "./seed-images";
 
 export const imageCacheTag = "storefront-images";
@@ -20,8 +20,6 @@ export async function getStorefrontImages() {
   return [...rows];
 }
 
-const adminImagePageSize = 12;
-
 export async function getAdminImagesPage(placement: Placement, before: string | null = null): Promise<AdminImagePage> {
   const rows = await cmsDatabase()<(AdminImage & { cursor: string })[]>`
     SELECT id, placement, src, alt_en, alt_ne, caption_en, caption_ne,
@@ -36,11 +34,11 @@ export async function getAdminImagesPage(placement: Placement, before: string | 
         OR (blob_path IS NOT NULL AND published_at IS NULL AND created_at < now() - INTERVAL '10 minutes')
       )
     ORDER BY display_order DESC
-    LIMIT ${adminImagePageSize + 1}
+    LIMIT ${ADMIN_IMAGE_PAGE_SIZE + 1}
   `;
-  const page = rows.slice(0, adminImagePageSize);
+  const page = rows.slice(0, ADMIN_IMAGE_PAGE_SIZE);
   return {
     images: page,
-    nextCursor: rows.length > adminImagePageSize ? page[page.length - 1].cursor : null,
+    nextCursor: rows.length > ADMIN_IMAGE_PAGE_SIZE ? page[page.length - 1].cursor : null,
   };
 }

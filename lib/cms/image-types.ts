@@ -7,6 +7,7 @@ export const imagePlacements = [
 export type Placement = (typeof imagePlacements)[number]["value"];
 
 export const GALLERY_PREVIEW_COUNT = 5;
+export const ADMIN_IMAGE_PAGE_SIZE = 12;
 
 export type SiteImage = {
   id: string;

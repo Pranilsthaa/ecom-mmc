@@ -1,3 +1,4 @@
+import { GallerySkeleton } from "@/components/gallery/gallery-heading";
 import GalleryGrid from "@/components/gallery/gallery-grid";
 import { getGalleryImageSize } from "@/lib/cms/gallery-photos";
 import { getStorefrontImages } from "@/lib/cms/images";
@@ -32,7 +33,7 @@ async function PublishedGallery() {
 export default function GalleryPage() {
   return (
     <main id="main-content" className="shop-wrap shop-section flex-1" tabIndex={-1}>
-      <Suspense fallback={<div className="min-h-48" aria-hidden="true" />}>
+      <Suspense fallback={<GallerySkeleton />}>
         <PublishedGallery />
       </Suspense>
     </main>

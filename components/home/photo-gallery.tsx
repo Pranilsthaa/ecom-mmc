@@ -18,23 +18,30 @@ function GalleryPhoto({ photo, sizes, locale }: { photo: SiteImage; sizes: strin
   );
 }
 
-export default function PhotoGallery({ images }: { images: SiteImage[] }) {
+export default function PhotoGallery({ images }: { images: SiteImage[] | null }) {
   const { locale, t } = useLanguage();
-  const preview = images.slice(0, GALLERY_PREVIEW_COUNT);
+  const preview = images?.slice(0, GALLERY_PREVIEW_COUNT);
 
   return (
     <section id="gallery" aria-labelledby="photo-gallery-title" className="shop-wrap shop-section scroll-mt-24">
       <div className="shop-section-head flex flex-wrap items-end justify-between gap-4">
         <h2 id="photo-gallery-title">{t.photoGallery.heading}</h2>
-        {preview.length > 0 && (
+        {preview && preview.length > 0 && (
           <Link href="/gallery" className="shop-button gap-2">
             {t.photoGallery.viewAll}
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
         )}
+        {preview === undefined && <div className="shop-skeleton h-11 w-36 rounded-full" aria-hidden="true" />}
       </div>
 
-      {preview.length ? (
+      {preview === undefined ? (
+        <div className="shop-gallery-grid" data-count={GALLERY_PREVIEW_COUNT} aria-hidden="true">
+          {Array.from({ length: GALLERY_PREVIEW_COUNT }, (_, index) => (
+            <figure key={index} className="shop-gallery-photo shop-skeleton" />
+          ))}
+        </div>
+      ) : preview.length ? (
         <div className="shop-gallery-grid" data-count={preview.length}>
           {preview.map((photo, index) => {
             const wideDesktop = index === 0 || preview.length <= 3 || (preview.length === 4 && index === 1);

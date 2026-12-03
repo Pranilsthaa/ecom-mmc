@@ -1,3 +1,4 @@
+import ImageLibrarySkeleton from "@/components/admin/image-library-skeleton";
 import ImageLibrary from "@/components/admin/image-library";
 import { hasAdminSession } from "@/lib/cms/auth";
 import { imagePlacements, type AdminImagePages } from "@/lib/cms/image-types";
@@ -23,7 +24,7 @@ async function PrivateImageLibrary() {
 export default function AdminImagesPage() {
   return (
     <main id="main-content" tabIndex={-1} lang="en">
-      <Suspense fallback={<p className="mx-auto max-w-6xl p-8">Loading image library…</p>}>
+      <Suspense fallback={<ImageLibrarySkeleton />}>
         <PrivateImageLibrary />
       </Suspense>
     </main>

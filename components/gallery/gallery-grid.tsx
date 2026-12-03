@@ -6,11 +6,10 @@ import { LightGallery, LightGalleryItem } from "@lightgallery/react";
 import { JustifiedGrid } from "@lightgallery/react/plugins/justified";
 import Thumbnail from "@lightgallery/react/plugins/thumbnail";
 import Zoom from "@lightgallery/react/plugins/zoom";
-import { ArrowLeft } from "lucide-react";
 import SkeletonImage from "@/components/skeleton-image";
 import { getImageProps } from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { GalleryHeading } from "./gallery-heading";
 
 const plugins = [Thumbnail, Zoom];
 const gridImageSizes = "(min-width: 960px) 20vw, (min-width: 640px) 33vw, 50vw";
@@ -99,16 +98,7 @@ export default function GalleryGrid({
 
   return (
     <>
-      <header className="shop-section-head">
-        <Link
-          href="/#gallery"
-          className="shop-text-link mb-3 inline-flex items-center gap-2"
-        >
-          <ArrowLeft size={16} aria-hidden="true" />
-          {t.photoGallery.backHome}
-        </Link>
-        <h1 className="shop-gallery-heading">{t.photoGallery.heading}</h1>
-      </header>
+      <GalleryHeading />
 
       {photos.length ? (
         <div className="shop-gallery-frame" ref={frame}>

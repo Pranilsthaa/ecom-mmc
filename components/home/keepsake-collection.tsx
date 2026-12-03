@@ -5,7 +5,7 @@ import type { SiteImage } from "@/lib/cms/image-types";
 import SkeletonImage from "@/components/skeleton-image";
 import Link from "next/link";
 
-export default function KeepsakeCollection({ images }: { images: SiteImage[] }) {
+export default function KeepsakeCollection({ images }: { images: SiteImage[] | null }) {
   const { locale, t } = useLanguage();
 
   return (
@@ -50,7 +50,16 @@ export default function KeepsakeCollection({ images }: { images: SiteImage[] }) 
         </figure>
       </div>
 
-      {images.length > 0 && (
+      {images === null ? (
+        <div className="shop-photo-strip" aria-hidden="true">
+          {[0, 1, 2].map((index) => (
+            <figure key={index}>
+              <div className="shop-detail-image shop-skeleton" />
+              <div className="shop-skeleton mt-3 h-3 w-2/5 rounded-full" />
+            </figure>
+          ))}
+        </div>
+      ) : images.length > 0 && (
         <div className="shop-photo-strip">
           {images.map((piece) => (
             <figure key={piece.id}>
