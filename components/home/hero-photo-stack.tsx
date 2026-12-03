@@ -4,7 +4,7 @@ import { useLanguage } from "@/components/i18n/use-language";
 import type { SiteImage } from "@/lib/cms/image-types";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { motion, type Transition } from "motion/react";
-import Image from "next/image";
+import SkeletonImage from "@/components/skeleton-image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const photoLayers = [
@@ -153,7 +153,7 @@ export default function HeroPhotoStack({ images }: { images: SiteImage[] }) {
               aria-hidden={layer !== 0}
             >
               <div className="shop-stack-image">
-                <Image
+                <SkeletonImage
                   src={photo.src}
                   alt={photo.alt}
                   fill

@@ -1,11 +1,13 @@
 "use client";
 
 import { useLanguage } from "@/components/i18n/use-language";
-import { useEffect, useRef } from "react";
+import SkeletonImage from "@/components/skeleton-image";
+import { useEffect, useRef, useState } from "react";
 
 export default function ResinProcessVideo() {
   const { t } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [hasPlayed, setHasPlayed] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -40,19 +42,32 @@ export default function ResinProcessVideo() {
   }, []);
 
   return (
-    <video
-      ref={videoRef}
-      aria-label={t.howItWorks.videoAriaLabel}
-      aria-describedby="resin-process-description"
-      loop
-      muted
-      playsInline
-      preload="none"
-      poster="/media/resin-process.webp"
-      width={960}
-      height={720}
-    >
-      <source src="/media/resin-process.mp4" type="video/mp4" />
-    </video>
+    <div className="relative overflow-hidden rounded-2xl">
+      {!hasPlayed && (
+        <SkeletonImage
+          src="/media/resin-process.webp"
+          alt=""
+          fill
+          unoptimized
+          loading="eager"
+          className="pointer-events-none object-contain"
+        />
+      )}
+      <video
+        ref={videoRef}
+        aria-label={t.howItWorks.videoAriaLabel}
+        aria-describedby="resin-process-description"
+        className={hasPlayed ? undefined : "opacity-0"}
+        onPlaying={() => setHasPlayed(true)}
+        loop
+        muted
+        playsInline
+        preload="none"
+        width={960}
+        height={720}
+      >
+        <source src="/media/resin-process.mp4" type="video/mp4" />
+      </video>
+    </div>
   );
 }

@@ -7,7 +7,8 @@ import { JustifiedGrid } from "@lightgallery/react/plugins/justified";
 import Thumbnail from "@lightgallery/react/plugins/thumbnail";
 import Zoom from "@lightgallery/react/plugins/zoom";
 import { ArrowLeft } from "lucide-react";
-import Image, { getImageProps } from "next/image";
+import SkeletonImage from "@/components/skeleton-image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -79,6 +80,23 @@ export default function GalleryGrid({
     return () => observer.disconnect();
   }, [photos]);
 
+  useEffect(() => {
+    function settleThumbnail(event: Event) {
+      const image = event.target;
+      if (image instanceof HTMLImageElement && image.closest(".shop-gallery-lightbox .lg-thumb-item")) {
+        image.dataset.imageState = event.type === "load" ? "loaded" : "error";
+      }
+    }
+
+    // lightGallery renders the thumbnail strip in a portal.
+    document.addEventListener("load", settleThumbnail, true);
+    document.addEventListener("error", settleThumbnail, true);
+    return () => {
+      document.removeEventListener("load", settleThumbnail, true);
+      document.removeEventListener("error", settleThumbnail, true);
+    };
+  }, []);
+
   return (
     <>
       <header className="shop-section-head">
@@ -124,7 +142,7 @@ export default function GalleryGrid({
                 const alt = photo[`alt_${locale}`];
                 const caption = photo[`caption_${locale}`] || photo.caption_en;
                 const content = (
-                  <Image
+                  <SkeletonImage
                     src={photo.src}
                     alt={alt}
                     sizes={gridImageSizes}

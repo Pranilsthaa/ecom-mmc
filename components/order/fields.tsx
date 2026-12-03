@@ -2,7 +2,7 @@
 
 import { useLanguage } from "@/components/i18n/use-language";
 import type { LucideIcon } from "lucide-react";
-import Image from "next/image";
+import SkeletonImage from "@/components/skeleton-image";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { createContext, useContext, useId, type ComponentPropsWithRef, type ReactNode } from "react";
 
@@ -171,7 +171,7 @@ export function ChoiceGroup({
               className="block min-h-11 cursor-pointer overflow-hidden rounded-lg border border-border bg-background hover:border-shop-link has-[:checked]:border-shop-link"
             >
               {option.image && (
-                <Image
+                <SkeletonImage
                   src={option.image}
                   alt=""
                   width={360}

@@ -4,7 +4,7 @@ import { useLanguage } from "@/components/i18n/use-language";
 import { GALLERY_PREVIEW_COUNT, type SiteImage } from "@/lib/cms/image-types";
 import type { Locale } from "@/lib/i18n/translations";
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
+import SkeletonImage from "@/components/skeleton-image";
 import Link from "next/link";
 
 function GalleryPhoto({ photo, sizes, locale }: { photo: SiteImage; sizes: string; locale: Locale }) {
@@ -12,7 +12,7 @@ function GalleryPhoto({ photo, sizes, locale }: { photo: SiteImage; sizes: strin
 
   return (
     <figure className="shop-gallery-photo">
-      <Image src={photo.src} alt={photo[`alt_${locale}`]} sizes={sizes} fill />
+      <SkeletonImage src={photo.src} alt={photo[`alt_${locale}`]} sizes={sizes} fill />
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );

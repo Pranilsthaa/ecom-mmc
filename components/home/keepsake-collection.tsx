@@ -2,7 +2,7 @@
 
 import { useLanguage } from "@/components/i18n/use-language";
 import type { SiteImage } from "@/lib/cms/image-types";
-import Image from "next/image";
+import SkeletonImage from "@/components/skeleton-image";
 import Link from "next/link";
 
 export default function KeepsakeCollection({ images }: { images: SiteImage[] }) {
@@ -18,7 +18,7 @@ export default function KeepsakeCollection({ images }: { images: SiteImage[] }) 
       <div className="shop-collection">
         <figure className="shop-product">
           <div className="shop-product-image">
-            <Image
+            <SkeletonImage
               src="/images/f4.webp"
               alt={t.keepsakeCollection.preservedFlowersAlt}
               fill
@@ -34,7 +34,7 @@ export default function KeepsakeCollection({ images }: { images: SiteImage[] }) 
         </figure>
         <figure className="shop-product shop-product-small">
           <div className="shop-product-image">
-            <Image
+            <SkeletonImage
               src="/images/f5.jpg"
               alt={t.keepsakeCollection.photoFramesAlt}
               fill
@@ -55,7 +55,7 @@ export default function KeepsakeCollection({ images }: { images: SiteImage[] }) 
           {images.map((piece) => (
             <figure key={piece.id}>
               <div className="shop-detail-image">
-                <Image
+                <SkeletonImage
                   src={piece.src}
                   alt={piece[`alt_${locale}`]}
                   fill

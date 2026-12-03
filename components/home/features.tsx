@@ -1,7 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/components/i18n/use-language";
-import Image from "next/image";
+import SkeletonImage from "@/components/skeleton-image";
 import Link from "next/link";
 
 export default function Features() {
@@ -17,7 +17,7 @@ export default function Features() {
         {t.features.ideas.map((idea) => (
           <li key={idea.href} className="shop-idea">
             <div className="shop-idea-media">
-              <Image
+              <SkeletonImage
                 src={idea.image}
                 alt={idea.alt}
                 fill

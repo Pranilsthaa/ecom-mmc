@@ -393,3 +393,38 @@ button:disabled { background-color: var(--surface); color: var(--muted); cursor:
   .shop-photo-strip figure:first-child { grid-column: 1 / -1; }
   .shop-photo-strip figure:first-child .shop-detail-image { aspect-ratio: 1.5; }
 }
+
+:root {
+  --image-skeleton-base: color-mix(in srgb, var(--surface), var(--muted) 19%);
+  --image-skeleton-highlight: color-mix(in srgb, var(--surface), var(--muted) 5%);
+}
+
+@keyframes image-skeleton-shimmer {
+  from { background-position: 100% center; }
+  to { background-position: 0 center; }
+}
+
+img[data-image-state="error"] {
+  background-color: var(--image-skeleton-base);
+}
+
+img[data-image-state="loading"],
+.shop-gallery-frame .lg-justified-item:has(img[data-image-state="loading"]),
+.shop-gallery-lightbox .lg-thumb-item img:not([data-image-state]),
+.shop-gallery-lightbox .lg-item.lg-current:not(.lg-complete, :has(.lg-error-msg))::after {
+  background-color: var(--image-skeleton-base);
+  background-image: linear-gradient(105deg, var(--image-skeleton-base) 35%, var(--image-skeleton-highlight) 50%, var(--image-skeleton-base) 65%);
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  animation: image-skeleton-shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img[data-image-state="loading"],
+  .shop-gallery-frame .lg-justified-item:has(img[data-image-state="loading"]),
+  .shop-gallery-lightbox .lg-thumb-item img:not([data-image-state]),
+  .shop-gallery-lightbox .lg-item.lg-current:not(.lg-complete, :has(.lg-error-msg))::after {
+    animation: none;
+    background-image: none;
+  }
+}

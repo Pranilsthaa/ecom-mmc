@@ -8,7 +8,7 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import Image from "next/image";
+import SkeletonImage from "@/components/skeleton-image";
 import { useRef } from "react";
 
 export default function Testimonials() {
@@ -146,7 +146,7 @@ export default function Testimonials() {
 
                 {/* Customer Info */}
                 <div className="flex items-center space-x-4 pt-4 border-t border-gray-100 dark:border-gray-800">
-                  <Image
+                  <SkeletonImage
                     width={48}
                     height={48}
                     src={testimonial.image || "/placeholder.svg"}

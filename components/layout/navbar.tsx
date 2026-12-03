@@ -4,7 +4,7 @@ import LanguageToggle from "@/components/i18n/language-toggle";
 import { useLanguage } from "@/components/i18n/use-language";
 import ThemeToggle from "@/components/theme/theme-toggle";
 import { Menu, X } from "lucide-react";
-import Image from "next/image";
+import SkeletonImage from "@/components/skeleton-image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 
@@ -34,7 +34,7 @@ export default function Navbar() {
       >
         <div className="flex h-16 sm:h-[4.5rem] items-center justify-between gap-3">
           <Link href="/#home" onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label={t.nav.homeAriaLabel}>
-            <Image
+            <SkeletonImage
               src="/images/IMG_1649.JPG"
               alt=""
               width={44}

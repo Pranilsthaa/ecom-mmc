@@ -79,3 +79,19 @@
   z-index: 1;
   outline-color: var(--shop-focus-on-dark);
 }
+
+.shop-gallery-lightbox .lg-outer .lg-item:not(.lg-start-end-progress) {
+  background-image: none;
+}
+
+.shop-gallery-lightbox .lg-item.lg-current:not(.lg-complete, :has(.lg-error-msg))::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(80%, 34rem);
+  height: min(72%, 28rem);
+  border-radius: 1rem;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}

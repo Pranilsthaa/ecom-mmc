@@ -6,7 +6,7 @@ import {
   MAX_IMAGE_BYTES,
   type AdminImage,
 } from "@/lib/cms/image-types";
-import Image from "next/image";
+import SkeletonImage from "@/components/skeleton-image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
@@ -152,7 +152,7 @@ export default function UploadImage({
                 <li key={draft.id} className="space-y-3 rounded-xl border border-border p-3">
                   <div className="flex items-center gap-2">
                     <div className="relative size-12 shrink-0 overflow-hidden rounded-md bg-background">
-                      <Image src={draft.preview} alt="" fill sizes="48px" unoptimized className="object-cover" />
+                      <SkeletonImage src={draft.preview} alt="" fill sizes="48px" unoptimized className="object-cover" />
                     </div>
                     <p className="min-w-0 flex-1 truncate text-sm font-semibold" title={draft.file.name}>{draft.file.name}</p>
                     <button

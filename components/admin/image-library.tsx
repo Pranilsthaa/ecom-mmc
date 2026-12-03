@@ -1,7 +1,7 @@
 "use client";
 
 import { GALLERY_PREVIEW_COUNT, imagePlacements, type AdminImage, type AdminImagePage, type AdminImagePages, type Placement } from "@/lib/cms/image-types";
-import Image from "next/image";
+import SkeletonImage from "@/components/skeleton-image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast, Toaster } from "sonner";
@@ -170,7 +170,7 @@ export default function ImageLibrary({
                       >
                         {image.src ? (
                           <div className="relative aspect-[4/3] bg-background">
-                            <Image
+                            <SkeletonImage
                               src={image.src}
                               alt={image.alt_en}
                               fill
