@@ -17,6 +17,7 @@ const en = {
     ariaLabel: "Main navigation",
     homeAriaLabel: "Magic Memory Crafts home",
     keepsakes: "Keepsakes",
+    gallery: "Gallery",
     howItWorks: "How it works",
     contact: "Contact",
     startKeepsake: "Start a keepsake",
@@ -57,7 +58,7 @@ const en = {
       },
     ],
   },
-  gallery: {
+  keepsakeCollection: {
     heading: "Find your keepsake",
     subtitle: "Explore examples, then choose what you’d like to make.",
     preservedFlowersTitle: "Preserved flowers",
@@ -83,6 +84,12 @@ const en = {
         title: "A little piece of the coast",
       },
     ],
+  },
+  photoGallery: {
+    heading: "Gallery",
+    viewAll: "View all photos",
+    viewFewer: "Show fewer photos",
+    empty: "New photos will appear here.",
   },
   howItWorks: {
     heading: "From memory to keepsake",
@@ -299,6 +306,7 @@ const ne: Translations = {
     ariaLabel: "मुख्य नेभिगेसन",
     homeAriaLabel: "Magic Memory Crafts गृहपृष्ठ",
     keepsakes: "सम्झनाका वस्तुहरू",
+    gallery: "तस्बिर ग्यालरी",
     howItWorks: "यो कसरी बन्छ",
     contact: "सम्पर्क",
     startKeepsake: "सम्झना बनाउनुहोस्",
@@ -339,7 +347,7 @@ const ne: Translations = {
       },
     ],
   },
-  gallery: {
+  keepsakeCollection: {
     heading: "आफ्नो सम्झना छान्नुहोस्",
     subtitle: "नमुनाहरू हेर्नुहोस् र आफूलाई के बनाउन मन छ छान्नुहोस्।",
     preservedFlowersTitle: "सुरक्षित फूलहरू",
@@ -365,6 +373,12 @@ const ne: Translations = {
         title: "समुद्री किनारको सानो झल्को",
       },
     ],
+  },
+  photoGallery: {
+    heading: "तस्बिर ग्यालरी",
+    viewAll: "सबै तस्बिर हेर्नुहोस्",
+    viewFewer: "कम तस्बिर देखाउनुहोस्",
+    empty: "नयाँ तस्बिरहरू यहाँ देखिनेछन्।",
   },
   howItWorks: {
     heading: "सम्झनाबाट कलाकृतिसम्म",

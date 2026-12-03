@@ -241,6 +241,59 @@ html[lang="ne"] .shop-idea h3 {
 .shop-photo-strip img { object-position: center 57%; }
 .shop-photo-strip figure:last-child img { object-fit: contain; background: var(--shop-photo); padding: .45rem; }
 .shop-photo-strip figcaption { margin-top: .65rem; color: var(--muted); }
+.shop-gallery-grid, .shop-gallery-more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.5rem, 1.4vw, 1rem);
+}
+.shop-gallery-photo {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: clip;
+  aspect-ratio: 1.15;
+  border-radius: 1rem;
+  background: var(--shop-photo);
+}
+.shop-gallery-photo img { object-fit: cover; }
+.shop-gallery-photo figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.5rem clamp(.65rem, 1.6vw, 1.2rem) clamp(.65rem, 1.6vw, 1.2rem);
+  color: #fff;
+  background: linear-gradient(transparent, rgb(26 13 18 / .88));
+  font-size: clamp(.8rem, 1.25vw, 1.05rem);
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.shop-gallery-grid figure:first-child,
+.shop-gallery-grid[data-count="2"] figure:last-child,
+.shop-gallery-grid[data-count="4"] figure:last-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 1.6;
+}
+.shop-gallery-more { margin-block-start: .75rem; }
+@media (min-width: 48rem) {
+  .shop-gallery-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: clamp(9rem, 16vw, 15rem);
+  }
+  .shop-gallery-grid .shop-gallery-photo { aspect-ratio: auto; }
+  .shop-gallery-grid figure:first-child,
+  .shop-gallery-grid[data-count="2"] figure:last-child,
+  .shop-gallery-grid[data-count="4"] figure:last-child {
+    grid-column: span 2;
+    aspect-ratio: auto;
+  }
+  .shop-gallery-grid figure:first-child { grid-row: span 2; }
+  .shop-gallery-grid[data-count="1"] figure:first-child { grid-column: 1 / -1; }
+  .shop-gallery-grid[data-count="2"] figure:last-child { grid-row: span 2; }
+  .shop-gallery-grid[data-count="3"] figure:nth-child(n + 2),
+  .shop-gallery-grid[data-count="4"] figure:nth-child(2) { grid-column: span 2; }
+  .shop-gallery-grid[data-count="4"] figure:last-child { grid-column: span 1; }
+  .shop-gallery-more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .shop-process { background: var(--shop-soft); }
 .shop-process-inner { padding-block: clamp(3.5rem, 7vw, 6rem); }
 .shop-process-content {

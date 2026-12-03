@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  imagePlacements,
   IMAGE_TYPES,
   MAX_IMAGE_BYTES,
   type AdminImage,
@@ -132,8 +133,9 @@ export default function UploadImage({
           <label className="block space-y-2 text-sm font-semibold">
             <span>Show in</span>
             <select name="placement" className={inputStyle}>
-              <option value="hero">Hero photo stack</option>
-              <option value="gallery">Gallery photo strip</option>
+              {imagePlacements.map(({ value, label }) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
             </select>
           </label>
 

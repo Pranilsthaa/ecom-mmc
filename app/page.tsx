@@ -1,5 +1,6 @@
 import Features from "@/components/home/features";
-import Gallery from "@/components/home/gallery";
+import PhotoGallery from "@/components/home/photo-gallery";
+import KeepsakeCollection from "@/components/home/keepsake-collection";
 import Hero from "@/components/home/hero";
 import HowItWorks from "@/components/home/how-it-works";
 import type { SiteImage } from "@/lib/cms/image-types";
@@ -38,7 +39,9 @@ function HomepagePhotos({ images }: { images: SiteImage[] }) {
   return (
     <>
       <Hero images={images.filter((image) => image.placement === "hero")} />
-      <Gallery images={images.filter((image) => image.placement === "gallery")} />
+      <KeepsakeCollection images={images.filter((image) => image.placement === "gallery")} />
+      <HowItWorks />
+      <PhotoGallery images={images.filter((image) => image.placement === "photo-gallery")} />
     </>
   );
 }
@@ -65,7 +68,6 @@ export default function Home() {
         <Suspense fallback={<HomepagePhotos images={[]} />}>
           <PublishedHomepagePhotos />
         </Suspense>
-        <HowItWorks />
         <Features />
       </main>
     </>

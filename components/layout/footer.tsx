@@ -16,7 +16,7 @@ export default function Footer() {
           <p>{t.footer.tagline}</p>
         </div>
         <nav aria-label={t.footer.ariaLabel}>
-          <Link href="/#gallery">{t.footer.keepsakes}</Link>
+          <Link href="/#keepsakes">{t.footer.keepsakes}</Link>
           <Link href="/#how-it-works">{t.footer.howItWorks}</Link>
           <a href="mailto:pranilstha322@gmail.com">{t.footer.emailLink}</a>
         </nav>

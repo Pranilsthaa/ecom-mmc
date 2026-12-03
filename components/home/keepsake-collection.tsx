@@ -5,14 +5,14 @@ import type { SiteImage } from "@/lib/cms/image-types";
 import Image from "next/image";
 import Link from "next/link";
 
-export default function Gallery({ images }: { images: SiteImage[] }) {
+export default function KeepsakeCollection({ images }: { images: SiteImage[] }) {
   const { locale, t } = useLanguage();
 
   return (
-    <section id="gallery" className="shop-wrap shop-section">
+    <section id="keepsakes" className="shop-wrap shop-section scroll-mt-24">
       <div className="shop-section-head">
-        <h2>{t.gallery.heading}</h2>
-        <p>{t.gallery.subtitle}</p>
+        <h2>{t.keepsakeCollection.heading}</h2>
+        <p>{t.keepsakeCollection.subtitle}</p>
       </div>
 
       <div className="shop-collection">
@@ -20,15 +20,15 @@ export default function Gallery({ images }: { images: SiteImage[] }) {
           <div className="shop-product-image">
             <Image
               src="/images/f4.webp"
-              alt={t.gallery.preservedFlowersAlt}
+              alt={t.keepsakeCollection.preservedFlowersAlt}
               fill
               sizes="(min-width: 1280px) 720px, (min-width: 768px) 56vw, 94vw"
             />
           </div>
           <figcaption className="shop-product-caption">
-            <span>{t.gallery.preservedFlowersTitle}</span>
+            <span>{t.keepsakeCollection.preservedFlowersTitle}</span>
             <Link className="shop-text-link" href="/order?type=flowers">
-              {t.gallery.preservedFlowersLink}
+              {t.keepsakeCollection.preservedFlowersLink}
             </Link>
           </figcaption>
         </figure>
@@ -36,15 +36,15 @@ export default function Gallery({ images }: { images: SiteImage[] }) {
           <div className="shop-product-image">
             <Image
               src="/images/f5.jpg"
-              alt={t.gallery.photoFramesAlt}
+              alt={t.keepsakeCollection.photoFramesAlt}
               fill
               sizes="(min-width: 1280px) 460px, (min-width: 768px) 38vw, 94vw"
             />
           </div>
           <figcaption className="shop-product-caption">
-            <span>{t.gallery.photoFramesTitle}</span>
+            <span>{t.keepsakeCollection.photoFramesTitle}</span>
             <Link className="shop-text-link" href="/order?type=frame">
-              {t.gallery.photoFramesLink}
+              {t.keepsakeCollection.photoFramesLink}
             </Link>
           </figcaption>
         </figure>

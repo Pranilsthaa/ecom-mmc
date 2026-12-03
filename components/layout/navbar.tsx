@@ -14,8 +14,9 @@ export default function Navbar() {
   const { t } = useLanguage();
 
   const links = [
-    { href: "/#gallery", label: t.nav.keepsakes },
+    { href: "/#keepsakes", label: t.nav.keepsakes },
     { href: "/#how-it-works", label: t.nav.howItWorks },
+    { href: "/#gallery", label: t.nav.gallery },
     { href: "/#contact", label: t.nav.contact },
   ];
 

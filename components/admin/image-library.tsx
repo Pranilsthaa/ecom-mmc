@@ -1,16 +1,11 @@
 "use client";
 
-import type { AdminImage, Placement } from "@/lib/cms/image-types";
+import { GALLERY_PREVIEW_COUNT, imagePlacements, type AdminImage } from "@/lib/cms/image-types";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast, Toaster } from "sonner";
 import UploadImage from "./upload-image";
-
-const sections: { placement: Placement; title: string }[] = [
-  { placement: "hero", title: "Hero photo stack" },
-  { placement: "gallery", title: "Gallery photo strip" },
-];
 
 export default function ImageLibrary({
   initialImages,
@@ -114,7 +109,7 @@ export default function ImageLibrary({
         />
 
         <div className="min-w-0 space-y-8">
-          {sections.map(({ placement, title }) => {
+          {imagePlacements.map(({ value: placement, label }) => {
             const group = images.filter(
               (image) => image.placement === placement,
             );
@@ -124,8 +119,13 @@ export default function ImageLibrary({
                   id={`admin-${placement}`}
                   className="mb-3 text-xl font-semibold"
                 >
-                  {title}
+                  {label}
                 </h2>
+                {placement === "photo-gallery" && (
+                  <p className="mb-3 text-sm text-muted">
+                    The first {GALLERY_PREVIEW_COUNT} photos appear in the landing page preview.
+                  </p>
+                )}
                 {group.length ? (
                   <ul className="grid gap-3 sm:grid-cols-2">
                     {group.map((image) => (
@@ -170,13 +170,7 @@ export default function ImageLibrary({
                             </>
                           ) : confirming === image.id ? (
                             <div className="mt-2 text-sm">
-                              <p>
-                                Remove this photo from the{" "}
-                                {placement === "hero"
-                                  ? "hero stack"
-                                  : "gallery strip"}
-                                ?
-                              </p>
+                              <p>Remove this photo from {label.toLowerCase()}?</p>
                               <div className="flex flex-wrap gap-x-4">
                                 <button
                                   type="button"
@@ -216,7 +210,7 @@ export default function ImageLibrary({
                   <p className="rounded-xl border border-border p-4 text-sm text-muted">
                     {placement === "hero"
                       ? "The homepage is showing the default hero photo."
-                      : "The gallery strip is hidden until you add a photo."}
+                      : "Add a photo to show it in this section."}
                   </p>
                 )}
               </section>

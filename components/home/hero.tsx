@@ -19,7 +19,7 @@ export default function Hero({ images }: { images: SiteImage[] }) {
           <Link href="/order" className="shop-button">
             {t.hero.primaryCta}
           </Link>
-          <a href="#gallery" className="shop-text-link">
+          <a href="#keepsakes" className="shop-text-link">
             {t.hero.secondaryCta}
           </a>
         </div>

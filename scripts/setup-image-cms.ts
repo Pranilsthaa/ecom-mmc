@@ -1,14 +1,15 @@
 import { cmsDatabase } from "@/lib/cms/database";
 import { seedImages } from "@/lib/cms/seed-images";
 
-const sql = cmsDatabase();
+// Use the direct connection when one is available for the environment.
+const sql = cmsDatabase(process.env.DATABASE_URL_UNPOOLED);
 
 try {
   await sql.begin(async (tx) => {
     await tx`
       CREATE TABLE IF NOT EXISTS site_images (
         id text PRIMARY KEY,
-        placement text NOT NULL CHECK (placement IN ('hero', 'gallery')),
+        placement text NOT NULL,
         src text NOT NULL,
         alt_en text NOT NULL,
         alt_ne text NOT NULL,
@@ -20,6 +21,12 @@ try {
         removed_at timestamptz,
         created_at timestamptz NOT NULL DEFAULT now()
       )
+    `;
+    await tx`
+      ALTER TABLE site_images
+        DROP CONSTRAINT IF EXISTS site_images_placement_check,
+        ADD CONSTRAINT site_images_placement_check
+          CHECK (placement IN ('hero', 'gallery', 'photo-gallery'))
     `;
     await tx`
       CREATE TABLE IF NOT EXISTS cms_login_attempts (

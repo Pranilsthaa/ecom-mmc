@@ -1,4 +1,12 @@
-export type Placement = "hero" | "gallery";
+export const imagePlacements = [
+  { value: "hero", label: "Hero photo stack" },
+  { value: "gallery", label: "Keepsake collection strip" },
+  { value: "photo-gallery", label: "Gallery" },
+] as const;
+
+export type Placement = (typeof imagePlacements)[number]["value"];
+
+export const GALLERY_PREVIEW_COUNT = 5;
 
 export type SiteImage = {
   id: string;
@@ -16,5 +24,5 @@ export const MAX_IMAGE_BYTES = 4_000_000;
 export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 export function isPlacement(value: unknown): value is Placement {
-  return value === "hero" || value === "gallery";
+  return imagePlacements.some((placement) => placement.value === value);
 }
