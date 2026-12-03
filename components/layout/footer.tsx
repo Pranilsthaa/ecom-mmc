@@ -2,9 +2,13 @@
 
 import { useLanguage } from "@/components/i18n/use-language";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Footer() {
   const { t } = useLanguage();
+  const pathname = usePathname();
+
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return null;
 
   return (
     <footer id="contact" className="shop-footer">
