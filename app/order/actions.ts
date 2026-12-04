@@ -15,7 +15,7 @@ type QuoteResult =
     }
   | { status: "draft"; emailUrl: string };
 
-const QUOTE_RECIPIENT = "pranilstha322@gmail.com";
+const QUOTE_RECIPIENT = "magicmemory38@gmail.com";
 
 export async function prepareQuote(formData: FormData): Promise<QuoteResult> {
   const rawLocale = quoteText(formData.get("locale"));

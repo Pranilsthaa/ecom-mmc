@@ -31,9 +31,7 @@ const siteLinks = [
   { label: "Our Process", href: "/#how-it-works" },
   { label: "Highlights", href: "/#gallery" },
   { label: "Full Gallery", href: "/gallery" },
-  { label: "Customer Love", href: "/#testimonials" },
   { label: "Place an Order", href: "/order" },
-  { label: "Contact Us", href: "/#contact" },
 ];
 
 export default function Footer() {
@@ -45,7 +43,11 @@ export default function Footer() {
   return (
     <footer id="contact" className="shop-footer">
       <div className="shop-wrap mmc-footer">
-        <Link href="/" aria-label={t.common.brandName} className="mmc-footer-logo">
+        <Link
+          href="/"
+          aria-label={t.common.brandName}
+          className="mmc-footer-logo"
+        >
           <Image
             src="/images/mmc-logo2.jpg"
             alt={t.common.brandName}
@@ -79,7 +81,13 @@ export default function Footer() {
                 aria-label={s.name}
                 title={s.name}
               >
-                <svg viewBox="0 0 24 24" width={16} height={16} fill="currentColor" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width={16}
+                  height={16}
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
                   <path d={s.path} />
                 </svg>
               </a>
