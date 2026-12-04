@@ -28,7 +28,8 @@ const en = {
   hero: {
     titleStart: "Keep the",
     titleHighlight: "good things.",
-    subtitle: "Custom resin photo frames and flower preservation for wedding garlands, varmala and maala in Butwal and Bhairahawa, Nepal.",
+    subtitle:
+      "Keep your memories forever. Custom resin photo frames and varmala preservation, made in Butwal and delivered across Nepal.",
     primaryCta: "Start a keepsake",
     secondaryCta: "See the pieces",
     stackAriaLabel: "Featured keepsakes",
@@ -61,12 +62,15 @@ const en = {
   },
   keepsakeCollection: {
     heading: "Find your keepsake",
-    subtitle: "Preserve wedding flowers, garlands, varmala or maala in resin, or turn a favourite photo into a frame.",
+    subtitle:
+      "Preserve wedding flowers, garlands, varmala or maala in resin, or turn a favourite photo into a frame.",
     preservedFlowersTitle: "Preserved flowers",
-    preservedFlowersAlt: "Round keepsakes with red, white, and purple flowers preserved in resin",
+    preservedFlowersAlt:
+      "Round keepsakes with red, white, and purple flowers preserved in resin",
     preservedFlowersLink: "Choose a flower keepsake",
     photoFramesTitle: "Photo frames",
-    photoFramesAlt: "Scalloped family photo frame with decorative flowers and a gold stand",
+    photoFramesAlt:
+      "Scalloped family photo frame with decorative flowers and a gold stand",
     photoFramesLink: "Choose a photo frame",
     details: [
       {
@@ -118,7 +122,8 @@ const en = {
     ideas: [
       {
         title: "A family photo they’ll keep",
-        description: "Turn a favorite family photo into something they can display.",
+        description:
+          "Turn a favorite family photo into something they can display.",
         image: "/images/f5.jpg",
         alt: "Scalloped white resin photo frame on a gold stand displaying a smiling family group photo, edged with dried flowers and dark crystals",
         objectPosition: "center 62%",
@@ -127,7 +132,8 @@ const en = {
       },
       {
         title: "Flowers from your wedding day",
-        description: "Preserve flowers from your wedding bouquet, garland, varmala or maala in a resin keepsake.",
+        description:
+          "Preserve flowers from your wedding bouquet, garland, varmala or maala in a resin keepsake.",
         image: "/images/f4.webp",
         alt: "Three round resin keepsakes preserving deep red, cream, and magenta wedding flowers with couples’ names and dates",
         objectPosition: "center 52%",
@@ -136,7 +142,8 @@ const en = {
       },
       {
         title: "A gift for someone who was there",
-        description: "Start with a shared photo or petals from a day you both remember.",
+        description:
+          "Start with a shared photo or petals from a day you both remember.",
         image: "/images/f6.jpg",
         alt: "Clear resin sphere held between fingertips with a pink and white bloom suspended inside",
         objectPosition: "center 46%",
@@ -165,19 +172,36 @@ const en = {
     designHint: "These photos are examples to help you choose.",
     designs: {
       frame: [
-        { value: "Photo keepsake", label: "Photo keepsake", image: "/images/f5.jpg" },
-        { value: "Ocean resin", label: "Ocean resin", image: "/images/f3.webp" },
+        {
+          value: "Photo keepsake",
+          label: "Photo keepsake",
+          image: "/images/f5.jpg",
+        },
+        {
+          value: "Ocean resin",
+          label: "Ocean resin",
+          image: "/images/f3.webp",
+        },
       ],
       flowers: [
-        { value: "Round floral keepsake", label: "Round floral keepsake", image: "/images/f4.webp" },
-        { value: "Single bloom", label: "Single bloom", image: "/images/f6.jpg" },
+        {
+          value: "Round floral keepsake",
+          label: "Round floral keepsake",
+          image: "/images/f4.webp",
+        },
+        {
+          value: "Single bloom",
+          label: "Single bloom",
+          image: "/images/f6.jpg",
+        },
       ],
     },
     whatsappLabel: "WhatsApp number",
     locationLabel: "City or area",
     eventDateLabel: "Date of your event",
     frameTextLabel: "Text to include in the frame",
-    frameTextHint: "Add names, a date, or a short message. Enter it as you’d like it to appear.",
+    frameTextHint:
+      "Add names, a date, or a short message. Enter it as you’d like it to appear.",
     photoLabel: "Photo to frame",
     photoHint: "JPG, PNG or WebP, up to 5 MB.",
     photoError: "Choose a JPG, PNG or WebP image up to 5 MB.",
@@ -185,16 +209,20 @@ const en = {
   },
   wizard: {
     draftReadyTitle: "Your email draft is ready.",
-    draftReadyBody: "Open the draft in your email app, then send it to request a quote.",
+    draftReadyBody:
+      "Open the draft in your email app, then send it to request a quote.",
     downloadPhotoDraft: "Download draft with photo",
-    photoDraftHelp: "Open the downloaded file in your email app to send it with the photo. If your app cannot edit the file, open the email draft below and attach the photo manually.",
-    photoDraftError: "The download didn’t start. Open the email draft and attach your photo there.",
+    photoDraftHelp:
+      "Open the downloaded file in your email app to send it with the photo. If your app cannot edit the file, open the email draft below and attach the photo manually.",
+    photoDraftError:
+      "The download didn’t start. Open the email draft and attach your photo there.",
     openEmailDraft: "Open email draft",
     preparing: "Preparing…",
     prepareError: "Couldn’t prepare the email draft. Please try again.",
     notifications: "Quote notifications",
     prepareQuoteEmail: "Prepare quote email",
-    emailNote: "The request goes to Magic Memory Craft when you send it from your email app.",
+    emailNote:
+      "The request goes to Magic Memory Craft when you send it from your email app.",
   },
   frameForm: {
     serviceLabel: "Photo Frame",
@@ -209,46 +237,84 @@ const en = {
     ],
     finishLegend: "Wood finish",
     finishes: [
-      { value: "Natural Oak", label: "Natural Oak", description: "Light and warm" },
-      { value: "Rich Walnut", label: "Rich Walnut", description: "Deep, classic brown" },
+      {
+        value: "Natural Oak",
+        label: "Natural Oak",
+        description: "Light and warm",
+      },
+      {
+        value: "Rich Walnut",
+        label: "Rich Walnut",
+        description: "Deep, classic brown",
+      },
       { value: "Ebony", label: "Ebony", description: "Bold and modern" },
-      { value: "Whitewash", label: "Whitewash", description: "Soft farmhouse feel" },
+      {
+        value: "Whitewash",
+        label: "Whitewash",
+        description: "Soft farmhouse feel",
+      },
     ],
     quantityLabel: "How many?",
-    notSureTip: "Not sure? Keep the defaults and ask about your options in the email.",
+    notSureTip:
+      "Not sure? Keep the defaults and ask about your options in the email.",
   },
   flowerForm: {
     serviceLabel: "Flower Preservation",
     stepFlowersTitle: "Your flowers",
-    stepFlowersDesc: "Tell us a little about your blooms and the moment behind them.",
+    stepFlowersDesc:
+      "Tell us a little about your blooms and the moment behind them.",
     occasionLegend: "What are the flowers from?",
     occasions: [
-      { value: "Wedding bouquet", label: "Wedding", description: "Bridal or bridesmaid bouquets" },
-      { value: "Anniversary / special occasion", label: "Special occasion", description: "Anniversary, prom, graduation…" },
-      { value: "Other", label: "Something else", description: "Any other occasion" },
+      {
+        value: "Wedding bouquet",
+        label: "Wedding",
+        description: "Bridal or bridesmaid bouquets",
+      },
+      {
+        value: "Anniversary / special occasion",
+        label: "Special occasion",
+        description: "Anniversary, prom, graduation…",
+      },
+      {
+        value: "Other",
+        label: "Something else",
+        description: "Any other occasion",
+      },
     ],
     timingStrong: "Timing matters.",
     timingDefault:
       " Flowers preserve best when they reach us within 3–5 days of your event, so ask about timing before the big day if you can.",
-    timingFuture: "Tell us your event date when you request a quote so we can discuss timing.",
-    timingRecent: "Ask for care and shipping instructions before you send your flowers.",
+    timingFuture:
+      "Tell us your event date when you request a quote so we can discuss timing.",
+    timingRecent:
+      "Ask for care and shipping instructions before you send your flowers.",
     timingOld:
       "Flowers older than about 5 days may have started to wilt. We'll still do our very best. Mention their condition in the quote request.",
     arrivalLegend: "How will your flowers get to us?",
     arrivals: [
-      { value: "Shipping", label: "Shipping", description: "You send the flowers to us." },
-      { value: "Local pickup", label: "Local pickup", description: "We collect them if you’re in our pickup area." },
+      {
+        value: "Shipping",
+        label: "Shipping",
+        description: "You send the flowers to us.",
+      },
+      {
+        value: "Local pickup",
+        label: "Local pickup",
+        description: "We collect them if you’re in our pickup area.",
+      },
     ],
   },
   quoteAction: {
-    chooseServiceError: "Please choose a photo frame or flower preservation first.",
+    chooseServiceError:
+      "Please choose a photo frame or flower preservation first.",
     quantityRangeError: "Choose between 1 and 50 frames.",
     formError: "Check the highlighted fields and try again.",
     serviceLabels: {
       frame: "Photo frame",
       flowers: "Flower preservation",
     },
-    phoneError: "Enter a valid WhatsApp number, including the country code if needed.",
+    phoneError:
+      "Enter a valid WhatsApp number, including the country code if needed.",
     sharedRequired: {
       whatsapp: "Enter your WhatsApp number.",
       location: "Enter your city or area.",
@@ -285,8 +351,10 @@ const en = {
     },
     subjectPrefix: "Quote request",
     greeting: "Hi Magic Memory Craft,",
-    intro: (serviceLabel: string) => `I’d like a quote for this keepsake: ${serviceLabel}.`,
-    closing: "Please let me know the price, timing, and what you need from me. Thank you!",
+    intro: (serviceLabel: string) =>
+      `I’d like a quote for this keepsake: ${serviceLabel}.`,
+    closing:
+      "Please let me know the price, timing, and what you need from me. Thank you!",
   },
 };
 
@@ -318,7 +386,8 @@ const ne: Translations = {
   hero: {
     titleStart: "राम्रा पलहरू",
     titleHighlight: "सँधै साँचेर राख्नुहोस्।",
-    subtitle: "बुटवल र भैरहवामा रेजिन फोटो फ्रेम र फूल संरक्षण। विवाहको माला, वरमाला वा फूलको गुच्छालाई सम्झनाका रूपमा साँच्नुहोस्।",
+    subtitle:
+      "बुटवल र भैरहवामा रेजिन फोटो फ्रेम र फूल संरक्षण। विवाहको माला, वरमाला वा फूलको गुच्छालाई सम्झनाका रूपमा साँच्नुहोस्।",
     primaryCta: "सम्झना बनाउनुहोस्",
     secondaryCta: "नमुनाहरू हेर्नुहोस्",
     stackAriaLabel: "विशेष सम्झनाका नमुनाहरू",
@@ -351,12 +420,15 @@ const ne: Translations = {
   },
   keepsakeCollection: {
     heading: "आफ्नो सम्झना छान्नुहोस्",
-    subtitle: "विवाहको माला, वरमाला वा फूलको गुच्छालाई रेजिनमा सुरक्षित राख्नुहोस्, वा मनपर्ने तस्बिरलाई फ्रेम गर्नुहोस्।",
+    subtitle:
+      "विवाहको माला, वरमाला वा फूलको गुच्छालाई रेजिनमा सुरक्षित राख्नुहोस्, वा मनपर्ने तस्बिरलाई फ्रेम गर्नुहोस्।",
     preservedFlowersTitle: "सुरक्षित फूलहरू",
-    preservedFlowersAlt: "रातो, सेतो र बैजनी फूलहरू रेजिनमा सुरक्षित गरिएका गोलाकार सम्झनाका वस्तुहरू",
+    preservedFlowersAlt:
+      "रातो, सेतो र बैजनी फूलहरू रेजिनमा सुरक्षित गरिएका गोलाकार सम्झनाका वस्तुहरू",
     preservedFlowersLink: "फूलको सम्झना छान्नुहोस्",
     photoFramesTitle: "फोटो फ्रेमहरू",
-    photoFramesAlt: "सजावटी फूल र सुनौलो स्ट्यान्डसहितको बुट्टेदार पारिवारिक फोटो फ्रेम",
+    photoFramesAlt:
+      "सजावटी फूल र सुनौलो स्ट्यान्डसहितको बुट्टेदार पारिवारिक फोटो फ्रेम",
     photoFramesLink: "फोटो फ्रेम छान्नुहोस्",
     details: [
       {
@@ -408,7 +480,8 @@ const ne: Translations = {
     ideas: [
       {
         title: "सँधै साँचेर राख्ने पारिवारिक तस्बिर",
-        description: "मनपर्ने पारिवारिक तस्बिरलाई सजाएर राख्न मिल्ने सुन्दर फ्रेममा बदल्नुहोस्।",
+        description:
+          "मनपर्ने पारिवारिक तस्बिरलाई सजाएर राख्न मिल्ने सुन्दर फ्रेममा बदल्नुहोस्।",
         image: "/images/f5.jpg",
         alt: "सुकाएका फूल र गाढा क्रिस्टल किनारासहित सुनौलो स्ट्यान्डमा राखिएको बुट्टेदार सेतो रेजिन पारिवारिक फोटो फ्रेम",
         objectPosition: "center 62%",
@@ -417,7 +490,8 @@ const ne: Translations = {
       },
       {
         title: "तपाईंको विवाहको दिनका फूलहरू",
-        description: "विवाहको फूलको गुच्छा, माला वा वरमालाका फूललाई रेजिनमा सम्झनाका रूपमा सुरक्षित राख्नुहोस्।",
+        description:
+          "विवाहको फूलको गुच्छा, माला वा वरमालाका फूललाई रेजिनमा सम्झनाका रूपमा सुरक्षित राख्नुहोस्।",
         image: "/images/f4.webp",
         alt: "दम्पतीको नाम र मितिसहित गाढा रातो, क्रिम र गुलाबी विवाहका फूलहरू सुरक्षित गरिएका तीन गोलाकार रेजिन सम्झनाहरू",
         objectPosition: "center 52%",
@@ -426,7 +500,8 @@ const ne: Translations = {
       },
       {
         title: "त्यो दिन सँगै भएका कसैका लागि उपहार",
-        description: "दुवैले सम्झिरहने दिनको साझा तस्बिर वा फूलका पत्रबाट सुरु गर्नुहोस्।",
+        description:
+          "दुवैले सम्झिरहने दिनको साझा तस्बिर वा फूलका पत्रबाट सुरु गर्नुहोस्।",
         image: "/images/f6.jpg",
         alt: "औँलाको बीचमा समातिएको सफा रेजिनको गोलाकार बलभित्र सुरक्षित गुलाबी र सेतो फूल",
         objectPosition: "center 46%",
@@ -455,11 +530,23 @@ const ne: Translations = {
     designHint: "यी तस्बिरहरू डिजाइन छान्नका लागि नमुना हुन्।",
     designs: {
       frame: [
-        { value: "Photo keepsake", label: "तस्बिरको सम्झना", image: "/images/f5.jpg" },
-        { value: "Ocean resin", label: "समुद्री रेजिन", image: "/images/f3.webp" },
+        {
+          value: "Photo keepsake",
+          label: "तस्बिरको सम्झना",
+          image: "/images/f5.jpg",
+        },
+        {
+          value: "Ocean resin",
+          label: "समुद्री रेजिन",
+          image: "/images/f3.webp",
+        },
       ],
       flowers: [
-        { value: "Round floral keepsake", label: "गोलो फूलको सम्झना", image: "/images/f4.webp" },
+        {
+          value: "Round floral keepsake",
+          label: "गोलो फूलको सम्झना",
+          image: "/images/f4.webp",
+        },
         { value: "Single bloom", label: "एउटा फूल", image: "/images/f6.jpg" },
       ],
     },
@@ -467,7 +554,8 @@ const ne: Translations = {
     locationLabel: "सहर वा क्षेत्र",
     eventDateLabel: "कार्यक्रमको मिति",
     frameTextLabel: "फ्रेममा राख्ने लेखाइ",
-    frameTextHint: "नाम, मिति वा छोटो सन्देश फ्रेममा देखाउन चाहेकै तरिकाले लेख्नुहोस्।",
+    frameTextHint:
+      "नाम, मिति वा छोटो सन्देश फ्रेममा देखाउन चाहेकै तरिकाले लेख्नुहोस्।",
     photoLabel: "फ्रेममा राख्ने तस्बिर",
     photoHint: "JPG, PNG वा WebP, बढीमा ५ MB।",
     photoError: "५ MB सम्मको JPG, PNG वा WebP तस्बिर छान्नुहोस्।",
@@ -477,14 +565,17 @@ const ne: Translations = {
     draftReadyTitle: "तपाईंको इमेल ड्राफ्ट तयार छ।",
     draftReadyBody: "मूल्य सोध्न ड्राफ्ट आफ्नो इमेल एपमा खोलेर पठाउनुहोस्।",
     downloadPhotoDraft: "तस्बिरसहितको ड्राफ्ट डाउनलोड गर्नुहोस्",
-    photoDraftHelp: "तस्बिरसहित पठाउन डाउनलोड भएको फाइल आफ्नो इमेल एपमा खोल्नुहोस्। एपमा फाइल सम्पादन गर्न नमिले तलको इमेल ड्राफ्ट खोलेर तस्बिर आफैँ संलग्न गर्नुहोस्।",
-    photoDraftError: "डाउनलोड सुरु भएन। इमेल ड्राफ्ट खोलेर तस्बिर संलग्न गर्नुहोस्।",
+    photoDraftHelp:
+      "तस्बिरसहित पठाउन डाउनलोड भएको फाइल आफ्नो इमेल एपमा खोल्नुहोस्। एपमा फाइल सम्पादन गर्न नमिले तलको इमेल ड्राफ्ट खोलेर तस्बिर आफैँ संलग्न गर्नुहोस्।",
+    photoDraftError:
+      "डाउनलोड सुरु भएन। इमेल ड्राफ्ट खोलेर तस्बिर संलग्न गर्नुहोस्।",
     openEmailDraft: "इमेल ड्राफ्ट खोल्नुहोस्",
     preparing: "तयार हुँदैछ…",
     prepareError: "इमेल ड्राफ्ट तयार गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।",
     notifications: "मूल्य अनुरोधका सूचनाहरू",
     prepareQuoteEmail: "मूल्य अनुरोध इमेल तयार पार्नुहोस्",
-    emailNote: "आफ्नो इमेल एपबाट पठाएपछि यो अनुरोध Magic Memory Craft मा पुग्छ।",
+    emailNote:
+      "आफ्नो इमेल एपबाट पठाएपछि यो अनुरोध Magic Memory Craft मा पुग्छ।",
   },
   frameForm: {
     serviceLabel: "फोटो फ्रेम",
@@ -499,13 +590,22 @@ const ne: Translations = {
     ],
     finishLegend: "काठको फिनिस",
     finishes: [
-      { value: "Natural Oak", label: "नेचुरल ओक", description: "हल्का र न्यानो रङ" },
-      { value: "Rich Walnut", label: "रिच वालनट", description: "गाढा, क्लासिक खैरो" },
+      {
+        value: "Natural Oak",
+        label: "नेचुरल ओक",
+        description: "हल्का र न्यानो रङ",
+      },
+      {
+        value: "Rich Walnut",
+        label: "रिच वालनट",
+        description: "गाढा, क्लासिक खैरो",
+      },
       { value: "Ebony", label: "एबोनी", description: "गाढा र आधुनिक" },
       { value: "Whitewash", label: "ह्वाइटवास", description: "नरम, सफा लुक" },
     ],
     quantityLabel: "कति वटा?",
-    notSureTip: "निश्चित हुनुहुन्न? पूर्वनिर्धारित छनोट नै राख्नुहोस् र इमेलमा विकल्पबारे सोध्नुहोस्।",
+    notSureTip:
+      "निश्चित हुनुहुन्न? पूर्वनिर्धारित छनोट नै राख्नुहोस् र इमेलमा विकल्पबारे सोध्नुहोस्।",
   },
   flowerForm: {
     serviceLabel: "फूल संरक्षण",
@@ -513,8 +613,16 @@ const ne: Translations = {
     stepFlowersDesc: "फूल र त्यससँग जोडिएको पलको बारेमा थोरै बताउनुहोस्।",
     occasionLegend: "फूल कुन अवसरको हो?",
     occasions: [
-      { value: "Wedding bouquet", label: "विवाह", description: "दुलही वा विवाहको फूलको गुच्छा" },
-      { value: "Anniversary / special occasion", label: "विशेष अवसर", description: "वार्षिकोत्सव, दीक्षान्त वा उत्सव…" },
+      {
+        value: "Wedding bouquet",
+        label: "विवाह",
+        description: "दुलही वा विवाहको फूलको गुच्छा",
+      },
+      {
+        value: "Anniversary / special occasion",
+        label: "विशेष अवसर",
+        description: "वार्षिकोत्सव, दीक्षान्त वा उत्सव…",
+      },
       { value: "Other", label: "अन्य", description: "अन्य कुनै अवसर" },
     ],
     timingStrong: "समय महत्त्वपूर्ण छ।",
@@ -526,8 +634,16 @@ const ne: Translations = {
       "करिब ५ दिनभन्दा पुराना फूल ओइलाउन थालेका हुन सक्छन्। तैपनि हामी सकेसम्म राम्रो बनाउने प्रयास गर्नेछौँ। अनुरोधमा फूलको अवस्था उल्लेख गर्नुहोस्।",
     arrivalLegend: "फूल हामीकहाँ कसरी आइपुग्छ?",
     arrivals: [
-      { value: "Shipping", label: "कुरियर / हुलाकबाट", description: "तपाईंले फूल हामीलाई पठाउनुहुन्छ।" },
-      { value: "Local pickup", label: "लोकल पिकअप", description: "हाम्रो पिकअप क्षेत्रमा भए हामी लिन आउँछौँ।" },
+      {
+        value: "Shipping",
+        label: "कुरियर / हुलाकबाट",
+        description: "तपाईंले फूल हामीलाई पठाउनुहुन्छ।",
+      },
+      {
+        value: "Local pickup",
+        label: "लोकल पिकअप",
+        description: "हाम्रो पिकअप क्षेत्रमा भए हामी लिन आउँछौँ।",
+      },
     ],
   },
   quoteAction: {
@@ -538,7 +654,8 @@ const ne: Translations = {
       frame: "फोटो फ्रेम",
       flowers: "फूल संरक्षण",
     },
-    phoneError: "मान्य WhatsApp नम्बर लेख्नुहोस्। आवश्यक परे देशको कोड पनि राख्नुहोस्।",
+    phoneError:
+      "मान्य WhatsApp नम्बर लेख्नुहोस्। आवश्यक परे देशको कोड पनि राख्नुहोस्।",
     sharedRequired: {
       whatsapp: "WhatsApp नम्बर लेख्नुहोस्।",
       location: "सहर वा क्षेत्र लेख्नुहोस्।",
@@ -575,8 +692,10 @@ const ne: Translations = {
     },
     subjectPrefix: "मूल्य अनुरोध",
     greeting: "नमस्ते Magic Memory Craft,",
-    intro: (serviceLabel: string) => `म यो सम्झनाको लागि मूल्य जान्न चाहन्छु: ${serviceLabel}।`,
-    closing: "कृपया मूल्य, लाग्ने समय र मैले के पठाउनुपर्छ जानकारी दिनुहोला। धन्यवाद!",
+    intro: (serviceLabel: string) =>
+      `म यो सम्झनाको लागि मूल्य जान्न चाहन्छु: ${serviceLabel}।`,
+    closing:
+      "कृपया मूल्य, लाग्ने समय र मैले के पठाउनुपर्छ जानकारी दिनुहोला। धन्यवाद!",
   },
 };
 
