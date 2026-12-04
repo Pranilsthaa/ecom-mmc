@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const siteName = "Magic Memory Craft";
 export const siteDescription =
-  "Custom resin photo frames and flower preservation for wedding garlands, varmala and maala in Butwal and Bhairahawa, Nepal. Browse frame samples and connect with us.";
+  "Keep your wedding memories forever. Custom resin photo frames and varmala preservation, made in Butwal and delivered across Nepal.";
 
 const productionOrigin = "https://magicmemorycraft.vercel.app";
 const parsedUrl = new URL(process.env.SITE_URL?.trim() || productionOrigin);
