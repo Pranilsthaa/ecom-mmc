@@ -1,8 +1,8 @@
 import Features from "@/components/home/features";
-import PhotoGallery from "@/components/home/photo-gallery";
-import KeepsakeCollection from "@/components/home/keepsake-collection";
 import Hero from "@/components/home/hero";
 import HowItWorks from "@/components/home/how-it-works";
+import KeepsakeCollection from "@/components/home/keepsake-collection";
+import PhotoGallery from "@/components/home/photo-gallery";
 import type { SiteImage } from "@/lib/cms/image-types";
 import { getStorefrontImages } from "@/lib/cms/images";
 import { homepageJsonLd, pageMetadata, siteDescription } from "@/lib/site-seo";
@@ -10,7 +10,7 @@ import { Suspense } from "react";
 
 export const metadata = pageMetadata(
   "/",
-  "Custom Keepsakes in Butwal & Bhairahawa",
+  "Resin Flower & Photo Preservation in Nepal",
   siteDescription,
   "frame",
 );
@@ -18,10 +18,20 @@ export const metadata = pageMetadata(
 function HomepagePhotos({ images }: { images: SiteImage[] | null }) {
   return (
     <>
-      <Hero images={images?.filter((image) => image.placement === "hero") ?? null} />
-      <KeepsakeCollection images={images?.filter((image) => image.placement === "gallery") ?? null} />
+      <Hero
+        images={images?.filter((image) => image.placement === "hero") ?? null}
+      />
+      <KeepsakeCollection
+        images={
+          images?.filter((image) => image.placement === "gallery") ?? null
+        }
+      />
       <HowItWorks />
-      <PhotoGallery images={images?.filter((image) => image.placement === "photo-gallery") ?? null} />
+      <PhotoGallery
+        images={
+          images?.filter((image) => image.placement === "photo-gallery") ?? null
+        }
+      />
     </>
   );
 }
