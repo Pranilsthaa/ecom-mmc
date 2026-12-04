@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: { "/gallery": ["./public/images/**/*"] },
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "50mb",
+    },
+  },
   turbopack: {
     rules: {
       "*.css": {

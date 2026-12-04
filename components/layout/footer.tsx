@@ -2,6 +2,7 @@
 
 import { useLanguage } from "@/components/i18n/use-language";
 import Image from "next/image";
+import { scrollToSection } from "@/lib/scroll-to-section";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -64,7 +65,9 @@ export default function Footer() {
           <ul className="mmc-footer-links">
             {siteLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href}>{l.label}</Link>
+                <Link href={l.href} onClick={(event) => scrollToSection(event, l.href)}>
+                  {l.label}
+                </Link>
               </li>
             ))}
           </ul>

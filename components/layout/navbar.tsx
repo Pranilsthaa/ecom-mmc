@@ -5,6 +5,7 @@ import { useLanguage } from "@/components/i18n/use-language";
 import ThemeToggle from "@/components/theme/theme-toggle";
 import { Menu, X } from "lucide-react";
 import SkeletonImage from "@/components/skeleton-image";
+import { scrollToSection } from "@/lib/scroll-to-section";
 import Link from "next/link";
 import { useRef, useState } from "react";
 
@@ -33,7 +34,7 @@ export default function Navbar() {
         }}
       >
         <div className="flex h-16 sm:h-[4.5rem] items-center justify-between gap-3">
-          <Link href="/#home" onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label={t.nav.homeAriaLabel}>
+          <Link href="/#home" onClick={(event) => { scrollToSection(event, "/#home"); setOpen(false); }} className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label={t.nav.homeAriaLabel}>
             <SkeletonImage
               src="/images/IMG_1649.JPG"
               alt=""
@@ -45,7 +46,7 @@ export default function Navbar() {
           </Link>
           <div className="hidden items-center gap-6 lg:flex">
             {links.map((link) => (
-              <Link key={link.href} href={link.href} className="text-sm font-medium text-muted transition-colors hover:text-shop-link">
+              <Link key={link.href} href={link.href} onClick={(event) => scrollToSection(event, link.href)} className="text-sm font-medium text-muted transition-colors hover:text-shop-link">
                 {link.label}
               </Link>
             ))}
@@ -71,7 +72,7 @@ export default function Navbar() {
         </div>
         <div id="mobile-navigation" className={`${open ? "flex lg:hidden" : "hidden"} flex-col gap-1 border-t border-border py-4`}>
           {links.map((link) => (
-            <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 font-medium text-muted hover:bg-surface hover:text-shop-link">
+            <Link key={link.href} href={link.href} onClick={(event) => { scrollToSection(event, link.href); setOpen(false); }} className="rounded-xl px-3 py-3 font-medium text-muted hover:bg-surface hover:text-shop-link">
               {link.label}
             </Link>
           ))}

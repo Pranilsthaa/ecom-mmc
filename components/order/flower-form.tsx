@@ -7,12 +7,15 @@ import { ChoiceGroup } from "./fields";
 
 export default function FlowerFields({ register }: { register: UseFormRegister<OrderFields> }) {
   const { t } = useLanguage();
-  const f = t.flowerForm;
+  const copy = t.orderFlow;
 
   return (
-    <>
-      <ChoiceGroup name="occasion" registration={register("occasion")} legend={f.occasionLegend} columns={3} required options={f.occasions} />
-      <ChoiceGroup name="arrival" registration={register("arrival")} legend={f.arrivalLegend} options={f.arrivals} required />
-    </>
+    <ChoiceGroup
+      name="arrival"
+      registration={register("arrival")}
+      legend={copy.arrivalLegend}
+      options={copy.arrivals}
+      required
+    />
   );
 }

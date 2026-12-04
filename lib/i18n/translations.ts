@@ -168,128 +168,20 @@ const en = {
     groupAriaLabel: "Keepsake type",
     frameTitle: "Photo Frame",
     flowersTitle: "Flower Preservation",
-    designLabel: "Choose a design",
-    designHint: "These photos are examples to help you choose.",
-    designs: {
-      frame: [
-        {
-          value: "Photo keepsake",
-          label: "Photo keepsake",
-          image: "/images/f5.jpg",
-        },
-        {
-          value: "Ocean resin",
-          label: "Ocean resin",
-          image: "/images/f3.webp",
-        },
-      ],
-      flowers: [
-        {
-          value: "Round floral keepsake",
-          label: "Round floral keepsake",
-          image: "/images/f4.webp",
-        },
-        {
-          value: "Single bloom",
-          label: "Single bloom",
-          image: "/images/f6.jpg",
-        },
-      ],
-    },
     whatsappLabel: "WhatsApp number",
     locationLabel: "City or area",
     eventDateLabel: "Date of your event",
     frameTextLabel: "Text to include in the frame",
     frameTextHint:
       "Add names, a date, or a short message. Enter it as you’d like it to appear.",
-    photoLabel: "Photo to frame",
-    photoHint: "JPG, PNG or WebP, up to 5 MB.",
-    photoError: "Choose a JPG, PNG or WebP image up to 5 MB.",
-    removePhoto: "Remove photo",
-  },
-  wizard: {
-    draftReadyTitle: "Your email draft is ready.",
-    draftReadyBody:
-      "Open the draft in your email app, then send it to request a quote.",
-    downloadPhotoDraft: "Download draft with photo",
-    photoDraftHelp:
-      "Open the downloaded file in your email app to send it with the photo. If your app cannot edit the file, open the email draft below and attach the photo manually.",
-    photoDraftError:
-      "The download didn’t start. Open the email draft and attach your photo there.",
-    openEmailDraft: "Open email draft",
-    preparing: "Preparing…",
-    prepareError: "Couldn’t prepare the email draft. Please try again.",
-    notifications: "Quote notifications",
-    prepareQuoteEmail: "Prepare quote email",
-    emailNote:
-      "The request goes to Magic Memory Craft when you send it from your email app.",
-  },
-  frameForm: {
-    serviceLabel: "Photo Frame",
-    stepDesignTitle: "Design your frame",
-    stepDesignDesc: "Pick the size and finish. You can't go wrong.",
-    frameSizeLegend: "Frame size",
-    sizes: [
-      { value: "5 × 7 in", label: "5 × 7" },
-      { value: "8 × 10 in", label: "8 × 10" },
-      { value: "11 × 14 in", label: "11 × 14" },
-      { value: "16 × 20 in", label: "16 × 20" },
-    ],
-    finishLegend: "Wood finish",
-    finishes: [
-      {
-        value: "Natural Oak",
-        label: "Natural Oak",
-        description: "Light and warm",
-      },
-      {
-        value: "Rich Walnut",
-        label: "Rich Walnut",
-        description: "Deep, classic brown",
-      },
-      { value: "Ebony", label: "Ebony", description: "Bold and modern" },
-      {
-        value: "Whitewash",
-        label: "Whitewash",
-        description: "Soft farmhouse feel",
-      },
-    ],
-    quantityLabel: "How many?",
-    notSureTip:
-      "Not sure? Keep the defaults and ask about your options in the email.",
-  },
-  flowerForm: {
-    serviceLabel: "Flower Preservation",
-    stepFlowersTitle: "Your flowers",
-    stepFlowersDesc:
-      "Tell us a little about your blooms and the moment behind them.",
-    occasionLegend: "What are the flowers from?",
-    occasions: [
-      {
-        value: "Wedding bouquet",
-        label: "Wedding",
-        description: "Bridal or bridesmaid bouquets",
-      },
-      {
-        value: "Anniversary / special occasion",
-        label: "Special occasion",
-        description: "Anniversary, prom, graduation…",
-      },
-      {
-        value: "Other",
-        label: "Something else",
-        description: "Any other occasion",
-      },
-    ],
-    timingStrong: "Timing matters.",
-    timingDefault:
-      " Flowers preserve best when they reach us within 3–5 days of your event, so ask about timing before the big day if you can.",
-    timingFuture:
-      "Tell us your event date when you request a quote so we can discuss timing.",
-    timingRecent:
-      "Ask for care and shipping instructions before you send your flowers.",
-    timingOld:
-      "Flowers older than about 5 days may have started to wilt. We'll still do our very best. Mention their condition in the quote request.",
+    photosLabel: "Photos to frame",
+    photosDropLabel: "Drag and drop photos here, or click to browse",
+    photosHint:
+      "JPG, PNG, WebP or GIF, up to 4 MB each (max 10 photos).",
+    photosError: "Choose up to 10 JPG, PNG, WebP or GIF images, 4 MB each.",
+    removePhoto: "Remove",
+    removeAllPhotos: "Remove all photos",
+    addMorePhotos: "Choose photos",
     arrivalLegend: "How will your flowers get to us?",
     arrivals: [
       {
@@ -304,10 +196,21 @@ const en = {
       },
     ],
   },
+  wizard: {
+    sendRequest: "Send quote request",
+    sending: "Sending…",
+    notifications: "Quote notifications",
+    sentTitle: "Your request has been sent.",
+    sentBody:
+      "Thank you! Magic Memory Craft received your details and will contact you on WhatsApp soon.",
+    sendError: "Couldn’t send your request. Please try again.",
+    sendAnother: "Send another request",
+    emailNote:
+      "Your details are emailed straight to Magic Memory Craft. Nothing else to do.",
+  },
   quoteAction: {
     chooseServiceError:
       "Please choose a photo frame or flower preservation first.",
-    quantityRangeError: "Choose between 1 and 50 frames.",
     formError: "Check the highlighted fields and try again.",
     serviceLabels: {
       frame: "Photo frame",
@@ -318,43 +221,12 @@ const en = {
     sharedRequired: {
       whatsapp: "Enter your WhatsApp number.",
       location: "Enter your city or area.",
-      design: "Choose a design.",
     },
     required: {
-      frame: {
-        frameSize: "Pick a frame size.",
-        finish: "Pick a wood finish.",
-        quantity: "How many frames would you like?",
-      },
       flowers: {
-        occasion: "Let us know what the flowers are from.",
         arrival: "Choose how your flowers will get to us.",
       },
     },
-    sharedFields: {
-      whatsapp: "WhatsApp number",
-      location: "City or area",
-      design: "Reference design",
-      eventDate: "Event date",
-      frameText: "Text for the frame",
-    },
-    fields: {
-      frame: {
-        frameSize: "Frame size",
-        finish: "Finish",
-        quantity: "Quantity",
-      },
-      flowers: {
-        occasion: "Occasion",
-        arrival: "How the flowers will reach us",
-      },
-    },
-    subjectPrefix: "Quote request",
-    greeting: "Hi Magic Memory Craft,",
-    intro: (serviceLabel: string) =>
-      `I’d like a quote for this keepsake: ${serviceLabel}.`,
-    closing:
-      "Please let me know the price, timing, and what you need from me. Thank you!",
   },
 };
 
@@ -526,112 +398,21 @@ const ne: Translations = {
     groupAriaLabel: "सम्झनाको प्रकार",
     frameTitle: "फोटो फ्रेम",
     flowersTitle: "फूल संरक्षण",
-    designLabel: "डिजाइन छान्नुहोस्",
-    designHint: "यी तस्बिरहरू डिजाइन छान्नका लागि नमुना हुन्।",
-    designs: {
-      frame: [
-        {
-          value: "Photo keepsake",
-          label: "तस्बिरको सम्झना",
-          image: "/images/f5.jpg",
-        },
-        {
-          value: "Ocean resin",
-          label: "समुद्री रेजिन",
-          image: "/images/f3.webp",
-        },
-      ],
-      flowers: [
-        {
-          value: "Round floral keepsake",
-          label: "गोलो फूलको सम्झना",
-          image: "/images/f4.webp",
-        },
-        { value: "Single bloom", label: "एउटा फूल", image: "/images/f6.jpg" },
-      ],
-    },
     whatsappLabel: "WhatsApp नम्बर",
     locationLabel: "सहर वा क्षेत्र",
     eventDateLabel: "कार्यक्रमको मिति",
     frameTextLabel: "फ्रेममा राख्ने लेखाइ",
     frameTextHint:
       "नाम, मिति वा छोटो सन्देश फ्रेममा देखाउन चाहेकै तरिकाले लेख्नुहोस्।",
-    photoLabel: "फ्रेममा राख्ने तस्बिर",
-    photoHint: "JPG, PNG वा WebP, बढीमा ५ MB।",
-    photoError: "५ MB सम्मको JPG, PNG वा WebP तस्बिर छान्नुहोस्।",
-    removePhoto: "तस्बिर हटाउनुहोस्",
-  },
-  wizard: {
-    draftReadyTitle: "तपाईंको इमेल ड्राफ्ट तयार छ।",
-    draftReadyBody: "मूल्य सोध्न ड्राफ्ट आफ्नो इमेल एपमा खोलेर पठाउनुहोस्।",
-    downloadPhotoDraft: "तस्बिरसहितको ड्राफ्ट डाउनलोड गर्नुहोस्",
-    photoDraftHelp:
-      "तस्बिरसहित पठाउन डाउनलोड भएको फाइल आफ्नो इमेल एपमा खोल्नुहोस्। एपमा फाइल सम्पादन गर्न नमिले तलको इमेल ड्राफ्ट खोलेर तस्बिर आफैँ संलग्न गर्नुहोस्।",
-    photoDraftError:
-      "डाउनलोड सुरु भएन। इमेल ड्राफ्ट खोलेर तस्बिर संलग्न गर्नुहोस्।",
-    openEmailDraft: "इमेल ड्राफ्ट खोल्नुहोस्",
-    preparing: "तयार हुँदैछ…",
-    prepareError: "इमेल ड्राफ्ट तयार गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।",
-    notifications: "मूल्य अनुरोधका सूचनाहरू",
-    prepareQuoteEmail: "मूल्य अनुरोध इमेल तयार पार्नुहोस्",
-    emailNote:
-      "आफ्नो इमेल एपबाट पठाएपछि यो अनुरोध Magic Memory Craft मा पुग्छ।",
-  },
-  frameForm: {
-    serviceLabel: "फोटो फ्रेम",
-    stepDesignTitle: "आफ्नो फ्रेम डिजाइन गर्नुहोस्",
-    stepDesignDesc: "साइज र फिनिस छान्नुहोस्। हरेक विकल्प सुन्दर देखिन्छ।",
-    frameSizeLegend: "फ्रेमको साइज",
-    sizes: [
-      { value: "5 × 7 in", label: "५ × ७ इन्च" },
-      { value: "8 × 10 in", label: "८ × १० इन्च" },
-      { value: "11 × 14 in", label: "११ × १४ इन्च" },
-      { value: "16 × 20 in", label: "१६ × २० इन्च" },
-    ],
-    finishLegend: "काठको फिनिस",
-    finishes: [
-      {
-        value: "Natural Oak",
-        label: "नेचुरल ओक",
-        description: "हल्का र न्यानो रङ",
-      },
-      {
-        value: "Rich Walnut",
-        label: "रिच वालनट",
-        description: "गाढा, क्लासिक खैरो",
-      },
-      { value: "Ebony", label: "एबोनी", description: "गाढा र आधुनिक" },
-      { value: "Whitewash", label: "ह्वाइटवास", description: "नरम, सफा लुक" },
-    ],
-    quantityLabel: "कति वटा?",
-    notSureTip:
-      "निश्चित हुनुहुन्न? पूर्वनिर्धारित छनोट नै राख्नुहोस् र इमेलमा विकल्पबारे सोध्नुहोस्।",
-  },
-  flowerForm: {
-    serviceLabel: "फूल संरक्षण",
-    stepFlowersTitle: "तपाईंको फूलहरू",
-    stepFlowersDesc: "फूल र त्यससँग जोडिएको पलको बारेमा थोरै बताउनुहोस्।",
-    occasionLegend: "फूल कुन अवसरको हो?",
-    occasions: [
-      {
-        value: "Wedding bouquet",
-        label: "विवाह",
-        description: "दुलही वा विवाहको फूलको गुच्छा",
-      },
-      {
-        value: "Anniversary / special occasion",
-        label: "विशेष अवसर",
-        description: "वार्षिकोत्सव, दीक्षान्त वा उत्सव…",
-      },
-      { value: "Other", label: "अन्य", description: "अन्य कुनै अवसर" },
-    ],
-    timingStrong: "समय महत्त्वपूर्ण छ।",
-    timingDefault:
-      " कार्यक्रम भएको ३–५ दिनभित्र हामीकहाँ आइपुगे फूल सबैभन्दा राम्रोसँग सुरक्षित हुन्छ, त्यसैले सकेसम्म पहिले नै समयबारे बुझ्नुहोस्।",
-    timingFuture: "समय मिलाउन मूल्य अनुरोध गर्दा कार्यक्रमको मिति बताउनुहोस्।",
-    timingRecent: "फूल पठाउनुअघि हेरचाह र प्याकिङ निर्देशन माग्नुहोस्।",
-    timingOld:
-      "करिब ५ दिनभन्दा पुराना फूल ओइलाउन थालेका हुन सक्छन्। तैपनि हामी सकेसम्म राम्रो बनाउने प्रयास गर्नेछौँ। अनुरोधमा फूलको अवस्था उल्लेख गर्नुहोस्।",
+    photosLabel: "फ्रेममा राख्ने तस्बिरहरू",
+    photosDropLabel: "तस्बिर यहाँ तान्नुहोस् वा छान्न क्लिक गर्नुहोस्",
+    photosHint:
+      "JPG, PNG, WebP वा GIF, प्रत्येक बढीमा ४ MB (अधिकतम १० वटा)।",
+    photosError:
+      "४ MB सम्मका अधिकतम १० वटा JPG, PNG, WebP वा GIF तस्बिर छान्नुहोस्।",
+    removePhoto: "हटाउनुहोस्",
+    removeAllPhotos: "सबै तस्बिर हटाउनुहोस्",
+    addMorePhotos: "तस्बिर छान्नुहोस्",
     arrivalLegend: "फूल हामीकहाँ कसरी आइपुग्छ?",
     arrivals: [
       {
@@ -646,9 +427,20 @@ const ne: Translations = {
       },
     ],
   },
+  wizard: {
+    sendRequest: "मूल्य अनुरोध पठाउनुहोस्",
+    sending: "पठाइँदैछ…",
+    notifications: "मूल्य अनुरोधका सूचनाहरू",
+    sentTitle: "तपाईंको अनुरोध पठाइयो।",
+    sentBody:
+      "धन्यवाद! Magic Memory Craft ले तपाईंको विवरण पायो र छिट्टै WhatsApp मा सम्पर्क गर्नेछ।",
+    sendError: "अनुरोध पठाउन सकिएन। कृपया फेरि प्रयास गर्नुहोस्।",
+    sendAnother: "अर्को अनुरोध पठाउनुहोस्",
+    emailNote:
+      "तपाईंको विवरण सिधै Magic Memory Craft को इमेलमा पुग्छ। अरू केही गर्नु पर्दैन।",
+  },
   quoteAction: {
     chooseServiceError: "कृपया पहिले फोटो फ्रेम वा फूल संरक्षण छान्नुहोस्।",
-    quantityRangeError: "कृपया १ देखि ५० बीचको संख्या छान्नुहोस्।",
     formError: "केही विवरण फेरि जाँच्नुहोस्।",
     serviceLabels: {
       frame: "फोटो फ्रेम",
@@ -659,43 +451,12 @@ const ne: Translations = {
     sharedRequired: {
       whatsapp: "WhatsApp नम्बर लेख्नुहोस्।",
       location: "सहर वा क्षेत्र लेख्नुहोस्।",
-      design: "डिजाइन छान्नुहोस्।",
     },
     required: {
-      frame: {
-        frameSize: "फ्रेमको साइज छान्नुहोस्।",
-        finish: "काठको फिनिस छान्नुहोस्।",
-        quantity: "कति वटा फ्रेम चाहिन्छ?",
-      },
       flowers: {
-        occasion: "फूल कुन अवसरको हो बताउनुहोस्।",
         arrival: "फूल हामीकहाँ कसरी आइपुग्छ छान्नुहोस्।",
       },
     },
-    sharedFields: {
-      whatsapp: "WhatsApp नम्बर",
-      location: "सहर वा क्षेत्र",
-      design: "नमुना डिजाइन",
-      eventDate: "कार्यक्रमको मिति",
-      frameText: "फ्रेममा राख्ने लेखाइ",
-    },
-    fields: {
-      frame: {
-        frameSize: "फ्रेमको साइज",
-        finish: "फिनिस",
-        quantity: "संख्या",
-      },
-      flowers: {
-        occasion: "अवसर",
-        arrival: "पठाउने तरिका",
-      },
-    },
-    subjectPrefix: "मूल्य अनुरोध",
-    greeting: "नमस्ते Magic Memory Craft,",
-    intro: (serviceLabel: string) =>
-      `म यो सम्झनाको लागि मूल्य जान्न चाहन्छु: ${serviceLabel}।`,
-    closing:
-      "कृपया मूल्य, लाग्ने समय र मैले के पठाउनुपर्छ जानकारी दिनुहोला। धन्यवाद!",
   },
 };
 

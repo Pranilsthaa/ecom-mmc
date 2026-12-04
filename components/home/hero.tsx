@@ -2,6 +2,7 @@
 
 import { useLanguage } from "@/components/i18n/use-language";
 import type { SiteImage } from "@/lib/cms/image-types";
+import { scrollToSection } from "@/lib/scroll-to-section";
 import Link from "next/link";
 import HeroPhotoStack from "./hero-photo-stack";
 
@@ -19,7 +20,10 @@ export default function Hero({ images }: { images: SiteImage[] | null }) {
           <Link href="/order" className="shop-button">
             {t.hero.primaryCta}
           </Link>
-          <a href="#keepsakes" className="shop-text-link">
+          <a
+            href="#keepsakes"
+            onClick={(event) => scrollToSection(event, "#keepsakes")}
+            className="shop-text-link">
             {t.hero.secondaryCta}
           </a>
         </div>
